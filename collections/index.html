@@ -15,25 +15,33 @@ h2{font-size:17px;margin:22px 0 10px}.row{display:flex;justify-content:space-bet
 .bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--accent)}
 .up{color:var(--green)}.down{color:var(--red)}svg{width:100%;height:auto}
 .note{font-size:12px;color:var(--muted);line-height:1.7}.rank{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;margin-inline-end:8px}
+
+html{scroll-behavior:smooth}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h2,header{scroll-margin-top:12px}
+.bottomnav{position:fixed;bottom:0;right:0;left:0;z-index:50;display:flex;gap:2px;background:var(--card);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.08);overflow-x:auto;scrollbar-width:none}
+.bottomnav::-webkit-scrollbar{display:none}
+.bottomnav a{flex:1 0 auto;min-width:62px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:700}
+.bottomnav a svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottomnav a.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 </style></head><body><div class="wrap">
-<header><div><h1>لوحة متابعة التحصيل</h1><div class="sub">مدارس أجيال المعرفة — القويعية والمزاحمية</div><div class="sub" id="updated"></div></div>
+<header id="sec-home"><div><h1>لوحة متابعة التحصيل</h1><div class="sub">مدارس أجيال المعرفة — القويعية والمزاحمية</div><div class="sub" id="updated"></div></div>
 <button id="theme">الوضع الليلي</button></header>
 <div class="grid" id="kpis"></div>
 <h2>هدف الجولة والعدّاد</h2><div class="card" id="goal"></div>
-<h2>تنبيه قرب الشريحة</h2><div class="card" id="neartier"></div>
-<h2>ترتيب المحصلين — الجولة الحالية</h2><div class="card" id="ranking"></div>
+<h2 id="sec-bonus">تنبيه قرب الشريحة</h2><div class="card" id="neartier"></div>
+<h2 id="sec-collectors">ترتيب المحصلين — الجولة الحالية</h2><div class="card" id="ranking"></div>
 <h2>المديونية والمحافظ</h2><div class="card" id="debt"></div>
-<h2>مقارنة الفرعين — القويعية والمزاحمية</h2><div class="card" id="branches"></div>
+<h2 id="sec-branches">مقارنة الفرعين — القويعية والمزاحمية</h2><div class="card" id="branches"></div>
 <h2>نسبة التحصيل من المحفظة — الجولة السابقة</h2><div class="card" id="portfolio"></div>
 <h2>مكافآت الجولة السابقة وشرائحها</h2><div class="card" id="bonus"></div>
 <h2>كفاءة المحصل الحقيقية — نسبة من المحفظة</h2><div class="card" id="efficiency"></div>
 <h2>توقّع إقفال الجولة</h2><div class="card" id="projection"></div>
-<h2>الثانوي — معيار كامل الإنجاز</h2><div id="secondary"></div>
-<h2>مقارنة الجولات</h2><div class="card" id="rounds"></div>
+<h2 id="sec-secondary">الثانوي — معيار كامل الإنجاز</h2><div id="secondary"></div>
+<h2 id="sec-rounds">مقارنة الجولات</h2><div class="card" id="rounds"></div>
 <h2>مقارنة الجولات بالعام السابق</h2><div class="card" id="prioryear"></div>
 <h2>آخر أيام التحصيل المسجلة</h2><div class="card" id="daily"></div>
 <h2>التحصيل حسب المرحلة (من تبويبات المتابعة اليومية)</h2><div class="card" id="stages"></div>
-<h2>طلبات الخصم</h2><div class="card" id="discounts"></div>
+<h2 id="sec-discounts">طلبات الخصم</h2><div class="card" id="discounts"></div>
 <p><button id="copy">نسخ ملخص واتساب</button></p>
 <p class="note" id="limits"></p>
 </div>
@@ -180,4 +188,10 @@ document.getElementById('copy').onclick=async()=>{
  ...(sec?['الثانوي: إنجاز السنة '+sec.year.pct+'% ('+fmt(sec.year.collected)+' من '+fmt(sec.year.total)+' ريال)، عجز عن المستهدف '+fmt(sec.targetToDate.deficit)+' ريال، سدد '+sec.studentsPaid.paid+'/'+sec.studentsPaid.total+' طالب']:[]),'الهدف المبدئي: '+fmt(D.roundGoal.target)+' ريال، المتبقي '+fmt(D.roundGoal.remaining)+' ريال في '+D.roundGoal.daysRemaining+' أيام','توقع الإقفال: بين '+fmt(D.projection.scenarioRoundAvg)+' و'+fmt(D.projection.scenarioLast7)+' ريال','آخر يوم مسجل '+latest.date+': '+fmt(latest.total)+' ريال','ترتيب المحصلين:'].concat(sorted.map((c,i)=>(i+1)+'. '+c.name+': '+fmt(c.amount)+' ريال')).join('\n');
  await navigator.clipboard.writeText(txt);document.getElementById('copy').textContent='اتنسخ ✓';
 };
+</script><nav class="bottomnav" aria-label="التنقل السريع"><a href="#sec-home" data-sec="sec-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a><a href="#sec-collectors" data-sec="sec-collectors"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.5M17.5 15.3c2 .6 3.5 2.2 4 4.7"/></svg><span>المحصلون</span></a><a href="#sec-rounds" data-sec="sec-rounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>الجولات</span></a><a href="#sec-branches" data-sec="sec-branches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h4M8 11h4M8 15h4"/></svg><span>الفروع</span></a><a href="#sec-bonus" data-sec="sec-bonus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><span>المكافآت</span></a><a href="#sec-secondary" data-sec="sec-secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg><span>الثانوي</span></a><a href="#sec-discounts" data-sec="sec-discounts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.6"/></svg><span>الخصومات</span></a><a href="https://elhanbaly-dot.github.io/osol-dashboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><rect x="4" y="4" width="16" height="16" rx="4"/></svg><span>الصيدلية</span></a></nav><script>
+(function(){var links=[].slice.call(document.querySelectorAll('.bottomnav a[data-sec]'));
+function setActive(id){links.forEach(function(a){a.classList.toggle('active',a.dataset.sec===id)})}
+if('IntersectionObserver' in window){var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id)})},{rootMargin:'-20% 0px -65% 0px'});
+links.forEach(function(a){var el=document.getElementById(a.dataset.sec);if(el)obs.observe(el)});}
+setActive('sec-home');})();
 </script></body></html>
