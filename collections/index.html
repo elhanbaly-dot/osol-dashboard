@@ -20,7 +20,12 @@ h2{font-size:17px;margin:22px 0 10px}.row{display:flex;justify-content:space-bet
 <button id="theme">الوضع الليلي</button></header>
 <div class="grid" id="kpis"></div>
 <h2>ترتيب المحصلين — الجولة الحالية</h2><div class="card" id="ranking"></div>
+<h2>المديونية والمحافظ</h2><div class="card" id="debt"></div>
+<h2>مقارنة الفرعين — القويعية والمزاحمية</h2><div class="card" id="branches"></div>
+<h2>نسبة التحصيل من المحفظة — الجولة السابقة</h2><div class="card" id="portfolio"></div>
+<h2>مكافآت الجولة السابقة وشرائحها</h2><div class="card" id="bonus"></div>
 <h2>مقارنة الجولات</h2><div class="card" id="rounds"></div>
+<h2>مقارنة الجولات بالعام السابق</h2><div class="card" id="prioryear"></div>
 <h2>آخر أيام التحصيل المسجلة</h2><div class="card" id="daily"></div>
 <h2>التحصيل حسب المرحلة (من تبويبات المتابعة اليومية)</h2><div class="card" id="stages"></div>
 <h2>طلبات الخصم</h2><div class="card" id="discounts"></div>
@@ -39,7 +44,10 @@ function render(){
  const comp=D.comparison[D.comparison.length-1];
  const yoy=comp?(comp.cumThis/comp.cumPrev-1)*100:0;
  document.getElementById('updated').textContent='آخر تحديث: '+new Date(D.updatedAt).toLocaleString('ar-SA');
+ const cs=D.claudeSnapshot;
  document.getElementById('kpis').innerHTML=`
+  <div class="card kpi"><div class="v">${fmt(cs.debtOutstanding)} ريال</div><div class="l">المديونية القائمة (${cs.asOf})</div></div>
+  <div class="card kpi"><div class="v">${fmt(D.cum25Sheet)} ريال</div><div class="l">تراكمي الجولات 2–5 (${cs.cum25Pct}% من المديونية)</div></div>`+`
   <div class="card kpi"><div class="v">${fmt(cur.total)} ريال</div><div class="l">الجولة الحالية (${cur.label.replace('الجولة الثانية ','')})</div></div>
   <div class="card kpi"><div class="v">${fmt(latest.total)} ريال</div><div class="l">آخر يوم مسجل ${latest.date}</div></div>
   <div class="card kpi"><div class="v">${fmt(comp.cumThis)} ريال</div><div class="l">من 1 أغسطس حتى 17 ديسمبر</div></div>
@@ -70,6 +78,37 @@ function render(){
   `<div class="row"><span>قيمة الخصومات المعتمدة</span><span class="amt">${fmt(dc.approvedAmount)} ريال</span></div>
    <div class="row"><span>معتمدة ولم يُسجل سدادها في الملف</span><span class="amt">${dc.unpaidApproved}</span></div>
    <div class="muted">آخر طلب بتاريخ ${dc.latestDate}</div>`;
+
+ // merged Claude features
+ document.getElementById('debt').innerHTML=
+  `<div class="row"><span>المديونية القائمة قبل الخصومات</span><span class="amt">${fmt(cs.debtOutstanding)} ريال</span></div>
+   <div class="row"><span>تحصيل الجولة الحالية من المديونية</span><span class="amt">${cs.round5Pct}%</span></div>
+   <div class="row"><span>تراكمي الجولات 2–5</span><span class="amt">${fmt(D.cum25Sheet)} ريال (${cs.cum25Pct}%)</span></div>
+   <div class="muted">المديونية والنسب من ${cs.source} بتاريخ ${cs.asOf}، والتراكمي محسوب من ملف الفريق ويطابقها.</div>`;
+ document.getElementById('branches').innerHTML=Object.entries(cs.branches).map(([name,b])=>{
+  const curB=cur.branches?cur.branches[name]:b.round5;
+  return `<div class="row"><div style="flex:1"><b>${name}</b><div class="bar"><i style="width:${b.debtShare}%"></i></div>
+   <div class="muted">مديونية ${fmt(b.debt)} ريال (${b.debtShare}%) · جولة حالية ${fmt(curB)} (${b.round5Pct}%) · سابقة ${fmt(b.round4)} · تراكمي 2–5 ${fmt(b.cum25)} (${b.cum25Pct}%)</div></div></div>`}).join('')+
+  `<div class="muted">تقسيم الجولة الحالية من ملف الفريق، والمديونية من ${cs.source} ${cs.asOf}.</div>`;
+ const pf=Object.entries(D.portfolio).sort((a,b)=>b[1].round4Pct-a[1].round4Pct);
+ document.getElementById('portfolio').innerHTML=pf.map(([name,v])=>
+  `<div class="row"><div style="flex:1"><b>${name}</b><div class="bar"><i style="width:${v.round4Pct*18}%"></i></div>
+   <div class="muted">محفظة تقريبية ${fmt(v.portfolio)} ريال · حصّل ${fmt(v.round4Amount)} في الجولة السابقة</div></div>
+   <div class="amt">${v.round4Pct.toFixed(2)}%</div></div>`).join('')+
+  `<div class="muted">النسب من ${cs.source}، والمحفظة مشتقة منها ومن مبلغ الجولة في ملف الفريق، فهي تقريبية.</div>`;
+ const bn=cs.round4Bonus;
+ document.getElementById('bonus').innerHTML=
+  `<div class="row"><span>مكافآت الجولة السابقة حسب السياسة</span><span class="amt">${fmt(bn.total)} ريال</span></div>
+   <div class="row"><span>شرائح محققة</span><span class="amt">${bn.tiersAchieved} من ${bn.tiersTotal}</span></div>
+   <div class="row"><span>فروقات مع المسجل في الملف</span><span class="amt">${bn.discrepancies} أشخاص</span></div>
+   <div class="row"><div style="flex:1"><b>الأقرب للشريحة التالية: ${bn.closest.name}</b>
+   <div class="bar"><i style="width:${bn.closest.progressPct}%"></i></div>
+   <div class="muted">${bn.closest.progressPct}% ويتبقى ${fmt(bn.closest.remaining)} ريال</div></div></div>
+   <div class="muted">تحتاج اعتماد مدير التحصيل. المصدر: ${cs.source} ${cs.asOf}.</div>`;
+ document.getElementById('prioryear').innerHTML=D.comparison.map(c=>{
+  const d=(c.thisYear/c.prevYear-1)*100;
+  return `<div class="row"><span>${c.period}</span><span class="muted">العام السابق ${fmt(c.prevYear)}</span>
+   <span class="amt">${fmt(c.thisYear)} ريال <span class="${d>=0?'up':'down'}">${d>=0?'+':''}${d.toFixed(1)}%</span></span></div>`}).join('');
  document.getElementById('limits').textContent=D.limits;
 }
 document.getElementById('copy').onclick=async()=>{
