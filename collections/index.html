@@ -1,0 +1,81 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة متابعة التحصيل — مدارس أجيال المعرفة</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--text:#14202b;--muted:#687482;--accent:#0e7c66;--accent2:#c99700;--red:#c0392b;--green:#1e8449;--border:#e3e8ec}
+[data-theme=dark]{--bg:#0e151c;--card:#17222d;--text:#eef3f7;--muted:#9fb0bf;--border:#263645}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:980px;margin:auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:22px;margin:4px 0}.sub{color:var(--muted);font-size:13px}
+button{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+.kpi .v{font-size:27px;font-weight:800;color:var(--accent)}.kpi .l{color:var(--muted);font-size:13px;margin-top:4px}
+h2{font-size:17px;margin:22px 0 10px}.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border:0}.amt{font-weight:800}.muted{color:var(--muted);font-size:12px}
+.bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--accent)}
+.up{color:var(--green)}.down{color:var(--red)}svg{width:100%;height:auto}
+.note{font-size:12px;color:var(--muted);line-height:1.7}.rank{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;margin-inline-end:8px}
+</style></head><body><div class="wrap">
+<header><div><h1>لوحة متابعة التحصيل</h1><div class="sub">مدارس أجيال المعرفة — القويعية والمزاحمية</div><div class="sub" id="updated"></div></div>
+<button id="theme">الوضع الليلي</button></header>
+<div class="grid" id="kpis"></div>
+<h2>ترتيب المحصلين — الجولة الحالية</h2><div class="card" id="ranking"></div>
+<h2>مقارنة الجولات</h2><div class="card" id="rounds"></div>
+<h2>آخر أيام التحصيل المسجلة</h2><div class="card" id="daily"></div>
+<h2>التحصيل حسب المرحلة (من تبويبات المتابعة اليومية)</h2><div class="card" id="stages"></div>
+<h2>طلبات الخصم</h2><div class="card" id="discounts"></div>
+<p><button id="copy">نسخ ملخص واتساب</button></p>
+<p class="note" id="limits"></p>
+</div>
+<script>
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+let D=null;
+const saved=localStorage.getItem('coll-theme');if(saved)document.documentElement.dataset.theme=saved;
+document.getElementById('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('coll-theme',t)};
+fetch('./data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{document.getElementById('kpis').innerHTML='<div class="card">تعذر تحميل البيانات</div>'});
+function render(){
+ const cur=D.rounds[D.rounds.length-1],prev=D.rounds[D.rounds.length-2];
+ const latest=D.daily[D.daily.length-1];
+ const comp=D.comparison[D.comparison.length-1];
+ const yoy=comp?(comp.cumThis/comp.cumPrev-1)*100:0;
+ document.getElementById('updated').textContent='آخر تحديث: '+new Date(D.updatedAt).toLocaleString('ar-SA');
+ document.getElementById('kpis').innerHTML=`
+  <div class="card kpi"><div class="v">${fmt(cur.total)} ريال</div><div class="l">الجولة الحالية (${cur.label.replace('الجولة الثانية ','')})</div></div>
+  <div class="card kpi"><div class="v">${fmt(latest.total)} ريال</div><div class="l">آخر يوم مسجل ${latest.date}</div></div>
+  <div class="card kpi"><div class="v">${fmt(comp.cumThis)} ريال</div><div class="l">من 1 أغسطس حتى 17 ديسمبر</div></div>
+  <div class="card kpi"><div class="v" style="color:${yoy<0?'var(--red)':'var(--green)'}">${yoy.toFixed(1)}%</div><div class="l">مقارنة بنفس الفترة العام الماضي (${fmt(comp.cumPrev)} ريال)</div></div>`;
+ const prevMap={};(prev?prev.collectors:[]).forEach(c=>prevMap[c.name]=c.amount);
+ const sorted=[...cur.collectors].sort((a,b)=>b.amount-a.amount);
+ document.getElementById('ranking').innerHTML=sorted.map((c,i)=>{
+  const share=c.amount/cur.total*100, pv=prevMap[c.name], diff=pv?((c.amount/pv-1)*100):null;
+  return `<div class="row"><div style="flex:1"><span class="rank">${i+1}</span><b>${c.name}</b>
+   <div class="bar"><i style="width:${share}%"></i></div>
+   <div class="muted">${share.toFixed(1)}% من الجولة ${diff!==null?`· <span class="${diff>=0?'up':'down'}">${diff>=0?'+':''}${diff.toFixed(0)}% عن الجولة السابقة</span>`:''}</div></div>
+   <div class="amt">${fmt(c.amount)} ريال</div></div>`}).join('');
+ const max=Math.max(...D.rounds.map(r=>r.total));
+ document.getElementById('rounds').innerHTML='<svg viewBox="0 0 600 220">'+D.rounds.map((r,i)=>{
+  const h=r.total/max*150,x=40+i*115;
+  return `<rect x="${x}" y="${180-h}" width="70" height="${h}" rx="8" fill="${i===D.rounds.length-1?'#c99700':'#0e7c66'}"/>
+  <text x="${x+35}" y="${170-h}" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${fmt(r.total)}</text>
+  <text x="${x+35}" y="205" text-anchor="middle" font-size="14" fill="currentColor">جولة ${r.n}</text>`}).join('')+'</svg>'+
+  D.rounds.map(r=>`<div class="row"><span>${r.label}</span><span class="amt">${fmt(r.total)} ريال</span></div>`).join('');
+ document.getElementById('daily').innerHTML=[...D.daily].slice(-7).reverse().map(x=>
+  `<div class="row"><span>${x.date}</span><span class="muted">${Object.entries(x.byCollector).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n,v])=>n+' '+fmt(v)).join(' · ')}</span><span class="amt">${fmt(x.total)} ريال</span></div>`).join('');
+ const smax=Math.max(...D.stages.map(s=>s.amount));
+ document.getElementById('stages').innerHTML=D.stages.map(s=>`<div class="row"><div style="flex:1"><b>${s.stage}</b><div class="bar"><i style="width:${s.amount/smax*100}%"></i></div></div><div class="amt">${fmt(s.amount)} ريال</div></div>`).join('');
+ const dc=D.discounts;
+ document.getElementById('discounts').innerHTML=
+  `<div class="row"><span>إجمالي الطلبات</span><span class="amt">${dc.total} طلب</span></div>`+
+  Object.entries(dc.byResult).map(([k,v])=>`<div class="row"><span>${k}</span><span class="amt">${v}</span></div>`).join('')+
+  `<div class="row"><span>قيمة الخصومات المعتمدة</span><span class="amt">${fmt(dc.approvedAmount)} ريال</span></div>
+   <div class="row"><span>معتمدة ولم يُسجل سدادها في الملف</span><span class="amt">${dc.unpaidApproved}</span></div>
+   <div class="muted">آخر طلب بتاريخ ${dc.latestDate}</div>`;
+ document.getElementById('limits').textContent=D.limits;
+}
+document.getElementById('copy').onclick=async()=>{
+ if(!D)return;const cur=D.rounds[D.rounds.length-1],latest=D.daily[D.daily.length-1];
+ const sorted=[...cur.collectors].sort((a,b)=>b.amount-a.amount);
+ const txt=['ملخص التحصيل','الجولة الحالية: '+fmt(cur.total)+' ريال','آخر يوم مسجل '+latest.date+': '+fmt(latest.total)+' ريال','ترتيب المحصلين:'].concat(sorted.map((c,i)=>(i+1)+'. '+c.name+': '+fmt(c.amount)+' ريال')).join('\n');
+ await navigator.clipboard.writeText(txt);document.getElementById('copy').textContent='اتنسخ ✓';
+};
+</script></body></html>
