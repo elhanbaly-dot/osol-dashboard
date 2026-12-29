@@ -19,11 +19,15 @@ h2{font-size:17px;margin:22px 0 10px}.row{display:flex;justify-content:space-bet
 <header><div><h1>لوحة متابعة التحصيل</h1><div class="sub">مدارس أجيال المعرفة — القويعية والمزاحمية</div><div class="sub" id="updated"></div></div>
 <button id="theme">الوضع الليلي</button></header>
 <div class="grid" id="kpis"></div>
+<h2>هدف الجولة والعدّاد</h2><div class="card" id="goal"></div>
+<h2>تنبيه قرب الشريحة</h2><div class="card" id="neartier"></div>
 <h2>ترتيب المحصلين — الجولة الحالية</h2><div class="card" id="ranking"></div>
 <h2>المديونية والمحافظ</h2><div class="card" id="debt"></div>
 <h2>مقارنة الفرعين — القويعية والمزاحمية</h2><div class="card" id="branches"></div>
 <h2>نسبة التحصيل من المحفظة — الجولة السابقة</h2><div class="card" id="portfolio"></div>
 <h2>مكافآت الجولة السابقة وشرائحها</h2><div class="card" id="bonus"></div>
+<h2>كفاءة المحصل الحقيقية — نسبة من المحفظة</h2><div class="card" id="efficiency"></div>
+<h2>توقّع إقفال الجولة</h2><div class="card" id="projection"></div>
 <h2>مقارنة الجولات</h2><div class="card" id="rounds"></div>
 <h2>مقارنة الجولات بالعام السابق</h2><div class="card" id="prioryear"></div>
 <h2>آخر أيام التحصيل المسجلة</h2><div class="card" id="daily"></div>
@@ -109,12 +113,42 @@ function render(){
   const d=(c.thisYear/c.prevYear-1)*100;
   return `<div class="row"><span>${c.period}</span><span class="muted">العام السابق ${fmt(c.prevYear)}</span>
    <span class="amt">${fmt(c.thisYear)} ريال <span class="${d>=0?'up':'down'}">${d>=0?'+':''}${d.toFixed(1)}%</span></span></div>`}).join('');
+
+ // five approved improvements 2026-12-30
+ const g=D.roundGoal,nt=D.nearTier,pr=D.projection,da=D.debtAudit;
+ document.getElementById('goal').innerHTML=
+  `<div class="row"><div style="flex:1"><b>${fmt(g.current)} من ${fmt(g.target)} ريال</b>
+   <div class="bar"><i style="width:${Math.min(100,g.progressPct)}%"></i></div>
+   <div class="muted">${g.progressPct}% · ${g.targetLabel} · الجولة ${g.round} تنتهي ${g.end}</div></div></div>
+   <div class="row"><span>المتبقي للهدف</span><span class="amt">${fmt(g.remaining)} ريال</span></div>
+   <div class="row"><span>أيام متبقية (شاملة اليوم)</span><span class="amt">${g.daysRemaining} يوم</span></div>
+   <div class="row"><span>المطلوب يوميًا</span><span class="amt">${fmt(g.requiredDaily)} ريال</span></div>
+   <div class="row"><span>متوسط الجولة حتى الآن</span><span class="amt">${fmt(g.dailyAvgSoFar)} ريال/يوم</span></div>`;
+ document.getElementById('neartier').innerHTML=nt.items.map(x=>
+  `<div class="row"><div style="flex:1"><b>${x.name}</b><div class="bar"><i style="width:${x.progressPct}%"></i></div>
+   <div class="muted">${x.progressPct}% من الشريحة التالية ويتبقى ${fmt(x.remaining)} ريال</div></div></div>`).join('')+
+  `<div class="muted">شرائح محققة ${nt.tiersAchieved} من ${nt.tiersTotal}، تحتاج اعتماد مدير التحصيل. ${nt.note} المصدر: ${nt.source} ${nt.asOf}.</div>`;
+ document.getElementById('efficiency').innerHTML=D.efficiency.map((x,i)=>
+  `<div class="row"><div style="flex:1"><span class="rank">${i+1}</span><b>${x.name}</b>
+   <div class="bar"><i style="width:${Math.min(100,x.currentPct*25)}%"></i></div>
+   <div class="muted">محفظة تقريبية ${fmt(x.portfolio)} ريال · حالي ${fmt(x.currentAmount)} · سابق ${fmt(x.prevAmount)} (${x.prevPct.toFixed(2)}%)</div></div>
+   <div class="amt">${x.currentPct.toFixed(2)}%</div></div>`).join('')+
+  `<div class="muted">النسبة من محفظة مشتقة من لقطة كلود ${cs.asOf}؛ عمر الدين غير متاح في المصادر فلا يُعرض.</div>`;
+ document.getElementById('projection').innerHTML=
+  `<div class="row"><span>الحالي حتى الآن</span><span class="amt">${fmt(pr.current)} ريال</span></div>
+   <div class="row"><span>سيناريو متوسط الجولة (${fmt(pr.roundToDateAvg)}/يوم × ${pr.daysRemaining} أيام)</span><span class="amt">${fmt(pr.scenarioRoundAvg)} ريال</span></div>
+   <div class="row"><span>سيناريو آخر 7 أيام مسجلة (${fmt(pr.last7Avg)}/يوم)</span><span class="amt">${fmt(pr.scenarioLast7)} ريال</span></div>
+   <div class="row"><span>الجولة السابقة</span><span class="amt">${fmt(pr.prevRoundTotal)} ريال</span></div>
+   <div class="muted">${pr.assumptions} ${pr.priorYearNote}</div>`;
+ document.getElementById('debt').innerHTML+=
+  `<div class="row"><span>فحص تحديث المديونية تلقائيًا (${da.checkedAt})</span><span class="amt">غير قابل للجمع المباشر</span></div>
+   <div class="muted">${da.conclusion} الجمع الساذج لتبويبات المحصلين يعطي ${fmt(da.naiveGrandTotal||0)} ريال مقابل ${fmt(da.snapshotDebt||cs.debtOutstanding)} في اللقطة، بسبب التكرار.</div>`;
  document.getElementById('limits').textContent=D.limits;
 }
 document.getElementById('copy').onclick=async()=>{
  if(!D)return;const cur=D.rounds[D.rounds.length-1],latest=D.daily[D.daily.length-1];
  const sorted=[...cur.collectors].sort((a,b)=>b.amount-a.amount);
- const txt=['ملخص التحصيل','الجولة الحالية: '+fmt(cur.total)+' ريال','آخر يوم مسجل '+latest.date+': '+fmt(latest.total)+' ريال','ترتيب المحصلين:'].concat(sorted.map((c,i)=>(i+1)+'. '+c.name+': '+fmt(c.amount)+' ريال')).join('\n');
+ const txt=['ملخص التحصيل','الجولة الحالية: '+fmt(cur.total)+' ريال','الهدف المبدئي: '+fmt(D.roundGoal.target)+' ريال، المتبقي '+fmt(D.roundGoal.remaining)+' ريال في '+D.roundGoal.daysRemaining+' أيام','توقع الإقفال: بين '+fmt(D.projection.scenarioRoundAvg)+' و'+fmt(D.projection.scenarioLast7)+' ريال','آخر يوم مسجل '+latest.date+': '+fmt(latest.total)+' ريال','ترتيب المحصلين:'].concat(sorted.map((c,i)=>(i+1)+'. '+c.name+': '+fmt(c.amount)+' ريال')).join('\n');
  await navigator.clipboard.writeText(txt);document.getElementById('copy').textContent='اتنسخ ✓';
 };
 </script></body></html>
