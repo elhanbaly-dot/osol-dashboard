@@ -84,10 +84,23 @@ export function App() {
     saveTheme(theme)
   }, [theme])
 
-  // Hydrate from IndexedDB or seed demo data
+  // Hydrate from live data.json (updated daily from Dawatech), else IndexedDB, else demo
   useEffect(() => {
     let active = true
-    loadPersistedData().then((stored) => {
+    fetch('./data.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((live) => {
+        if (!active) return
+        if (live && Array.isArray(live.sales) && live.sales.length > 0) {
+          setSales(live.sales)
+          setInventory(Array.isArray(live.inventory) ? live.inventory : [])
+          setMeta(live.meta)
+          savePersistedAll(live.sales, live.inventory || [], live.meta).catch(() => {})
+          setHydrated(true)
+          return
+        }
+        return loadPersistedData().then((stored) => {
       if (!active) return
       if (stored.meta && (stored.sales.length > 0 || stored.inventory.length > 0)) {
         setSales(stored.sales)
@@ -107,8 +120,9 @@ export function App() {
           setMeta(demo.meta)
         }
       }
-      setHydrated(true)
-    })
+          setHydrated(true)
+        })
+      })
     return () => {
       active = false
     }
