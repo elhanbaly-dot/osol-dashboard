@@ -28,6 +28,7 @@ h2{font-size:17px;margin:22px 0 10px}.row{display:flex;justify-content:space-bet
 <h2>مكافآت الجولة السابقة وشرائحها</h2><div class="card" id="bonus"></div>
 <h2>كفاءة المحصل الحقيقية — نسبة من المحفظة</h2><div class="card" id="efficiency"></div>
 <h2>توقّع إقفال الجولة</h2><div class="card" id="projection"></div>
+<h2>الثانوي — معيار كامل الإنجاز</h2><div id="secondary"></div>
 <h2>مقارنة الجولات</h2><div class="card" id="rounds"></div>
 <h2>مقارنة الجولات بالعام السابق</h2><div class="card" id="prioryear"></div>
 <h2>آخر أيام التحصيل المسجلة</h2><div class="card" id="daily"></div>
@@ -143,12 +144,40 @@ function render(){
  document.getElementById('debt').innerHTML+=
   `<div class="row"><span>فحص تحديث المديونية تلقائيًا (${da.checkedAt})</span><span class="amt">غير قابل للجمع المباشر</span></div>
    <div class="muted">${da.conclusion} الجمع الساذج لتبويبات المحصلين يعطي ${fmt(da.naiveGrandTotal||0)} ريال مقابل ${fmt(da.snapshotDebt||cs.debtOutstanding)} في اللقطة، بسبب التكرار.</div>`;
+ // secondary school full-achievement benchmark (labelled Claude snapshot)
+ const sec=D.secondary;
+ if(sec){
+  const kpi=(v,l)=>`<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+  const barRow=(label,pct,detail)=>`<div class="row"><div style="flex:1"><b>${label}</b>
+   <div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div>
+   <div class="muted">${detail}</div></div><div class="amt">${pct}%</div></div>`;
+  document.getElementById('secondary').innerHTML=
+   `<div class="grid" style="margin-top:0">
+    ${kpi(sec.year.pct+'%','إنجاز السنة '+fmt(sec.year.collected)+' من '+fmt(sec.year.total)+' ريال')}
+    ${kpi(sec.firstTerm.pct+'%','إنجاز الترم الأول، متبقي '+fmt(sec.firstTerm.remaining)+' ريال')}
+    ${kpi(sec.targetToDate.pct+'%','من المستهدف حتى اليوم '+fmt(sec.targetToDate.target)+' ريال')}
+    ${kpi(fmt(sec.targetToDate.deficit)+' ريال','العجز عن المستهدف ('+sec.targetToDate.deficitPct+'%)')}
+    ${kpi(sec.studentsPaid.paid+' / '+sec.studentsPaid.total,'طالب سدد ('+sec.studentsPaid.pct+'%)')}
+    ${kpi(sec.graduates1447.pct+'%','خريجين 1447: '+fmt(sec.graduates1447.collected)+' من '+fmt(sec.graduates1447.total)+' ريال، سدد '+sec.graduates1447.paid+'/'+sec.graduates1447.students)}
+   </div><div class="card">`+
+   barRow(sec.grade12.label,sec.grade12.pct,fmt(sec.grade12.collected)+' من '+fmt(sec.grade12.total)+' ريال')+
+   barRow(sec.grades1011.label,sec.grades1011.pct,fmt(sec.grades1011.collected)+' من '+fmt(sec.grades1011.total)+' ريال')+
+   barRow('الترم الأول',sec.firstTerm.pct,fmt(sec.firstTerm.collected)+' من '+fmt(sec.firstTerm.total)+' ريال · متبقي '+fmt(sec.firstTerm.remaining))+
+   `<div class="muted" style="margin-top:8px">ترتيب المحصلين بإجمالي السنة:</div>`+
+   sec.collectors.map((c,i)=>`<div class="row"><div style="flex:1"><span class="rank">${i+1}</span><b>${c.name}</b> <span class="muted">${c.branch}</span>
+    <div class="bar"><i style="width:${Math.min(100,c.pct*4)}%"></i></div>
+    <div class="muted">${fmt(c.collected)} من ${fmt(c.total)} ريال · ${c.targetPct}% من المستهدف حتى اليوم</div></div>
+    <div class="amt">${c.pct}%</div></div>`).join('')+
+   `<div class="muted">المصدر: ${sec.source} بتاريخ ${sec.asOf}. ${sec.note}</div></div>`;
+ }
  document.getElementById('limits').textContent=D.limits;
 }
 document.getElementById('copy').onclick=async()=>{
  if(!D)return;const cur=D.rounds[D.rounds.length-1],latest=D.daily[D.daily.length-1];
  const sorted=[...cur.collectors].sort((a,b)=>b.amount-a.amount);
- const txt=['ملخص التحصيل','الجولة الحالية: '+fmt(cur.total)+' ريال','الهدف المبدئي: '+fmt(D.roundGoal.target)+' ريال، المتبقي '+fmt(D.roundGoal.remaining)+' ريال في '+D.roundGoal.daysRemaining+' أيام','توقع الإقفال: بين '+fmt(D.projection.scenarioRoundAvg)+' و'+fmt(D.projection.scenarioLast7)+' ريال','آخر يوم مسجل '+latest.date+': '+fmt(latest.total)+' ريال','ترتيب المحصلين:'].concat(sorted.map((c,i)=>(i+1)+'. '+c.name+': '+fmt(c.amount)+' ريال')).join('\n');
+ const sec=D.secondary;
+ const txt=['ملخص التحصيل','الجولة الحالية: '+fmt(cur.total)+' ريال',
+ ...(sec?['الثانوي: إنجاز السنة '+sec.year.pct+'% ('+fmt(sec.year.collected)+' من '+fmt(sec.year.total)+' ريال)، عجز عن المستهدف '+fmt(sec.targetToDate.deficit)+' ريال، سدد '+sec.studentsPaid.paid+'/'+sec.studentsPaid.total+' طالب']:[]),'الهدف المبدئي: '+fmt(D.roundGoal.target)+' ريال، المتبقي '+fmt(D.roundGoal.remaining)+' ريال في '+D.roundGoal.daysRemaining+' أيام','توقع الإقفال: بين '+fmt(D.projection.scenarioRoundAvg)+' و'+fmt(D.projection.scenarioLast7)+' ريال','آخر يوم مسجل '+latest.date+': '+fmt(latest.total)+' ريال','ترتيب المحصلين:'].concat(sorted.map((c,i)=>(i+1)+'. '+c.name+': '+fmt(c.amount)+' ريال')).join('\n');
  await navigator.clipboard.writeText(txt);document.getElementById('copy').textContent='اتنسخ ✓';
 };
 </script></body></html>
