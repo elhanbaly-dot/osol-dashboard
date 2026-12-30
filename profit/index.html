@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الربحية — صيدلية أصول الدواء</title>
 <style>
-:root{--bg:#f4f7f5;--card:#fff;--ink:#17352a;--muted:#6b7d74;--line:#e2eae5;--green:#0e7a55;--blue:#175cd3;--amber:#dc6803}
+:root{--bg:#f4f7f5;--card:#fff;--ink:#17352a;--muted:#6b7d74;--line:#e2eae5;--green:#0e7a55;--blue:#0f766e;--amber:#d97706;--gold:#b45309;--red:#dc2626}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:96px}
-header{background:linear-gradient(135deg,#0b5c40,#0e7a55);color:#fff;padding:20px 18px 16px;border-radius:0 0 22px 22px}
+header{background:linear-gradient(135deg,#064e3b,#0e7a55 55%,#14b8a6);box-shadow:0 6px 18px rgba(6,78,59,.25);color:#fff;padding:20px 18px 16px;border-radius:0 0 22px 22px}
 header h1{margin:0;font-size:30px}header p{margin:5px 0 0;opacity:.92;font-size:14px}
 main{max-width:820px;margin:0 auto;padding:14px}
 .years{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
@@ -15,17 +15,27 @@ main{max-width:820px;margin:0 auto;padding:14px}
 .toggle button{flex:1;border:0;background:transparent;padding:11px 6px;border-radius:999px;font:inherit;font-weight:800;color:var(--muted);cursor:pointer}
 .toggle button.on{background:#fff;color:var(--green);box-shadow:0 1px 5px rgba(0,0,0,.12)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center}
+.card{border:1px solid var(--line);border-radius:20px;padding:14px 10px;text-align:center;box-shadow:0 4px 14px rgba(23,53,42,.08)}
+.card.sales{background:linear-gradient(160deg,#ecfdf5,#d1fae5)}.card.purch{background:linear-gradient(160deg,#fffbeb,#fef3c7)}.card.profit{background:linear-gradient(160deg,#f0fdfa,#ccfbf1)}
+.card .ico{font-size:22px;line-height:1}
 .card .t{color:var(--muted);font-size:13px;font-weight:800}
 .card .n{font-size:clamp(19px,5.4vw,30px);font-weight:800;margin-top:5px;direction:ltr}
 .card .s{color:var(--muted);font-size:12px;margin-top:3px;font-weight:700}
 .card.sales .n{color:var(--green)}.card.purch .n{color:var(--amber)}.card.profit .n{color:var(--blue)}
-.month{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 14px;margin-bottom:9px;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;color:var(--muted);font-size:12.5px;font-weight:700;margin:-4px 0 12px}
+.month{background:#fff;border:1px solid var(--line);border-radius:20px;padding:13px 14px;margin-bottom:9px;cursor:pointer;box-shadow:0 3px 10px rgba(23,53,42,.06);transition:transform .15s}
+.month.up{background:linear-gradient(160deg,#f0fdf4,#fff);border-color:#bbf7d0}
+.month.down{background:linear-gradient(160deg,#fef2f2,#fff);border-color:#fecaca}
+.month.best{border:2px solid #f59e0b;background:linear-gradient(160deg,#fffbeb,#fff7ed);box-shadow:0 6px 18px rgba(245,158,11,.22)}
 .month.cur{border:2px solid var(--green);background:#f2faf6}
 .month.dim{opacity:.42;cursor:default}
 .month .top{display:flex;justify-content:space-between;align-items:center}
 .month .name{font-size:18px;font-weight:800}
 .month .curtag{background:var(--green);color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800}
+.tags{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.besttag{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#451a03;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800}
+.delta{border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;direction:ltr}
+.delta.up{background:#dcfce7;color:#15803d}.delta.down{background:#fee2e2;color:#b91c1c}
 .month .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px;text-align:center}
 .month .nums .t{color:var(--muted);font-size:12px;font-weight:800}
 .month .nums .n{font-size:clamp(16px,4.6vw,22px);font-weight:800;direction:ltr}
@@ -46,6 +56,7 @@ nav a.on{background:#e7f4ee;color:var(--green)}
 <button data-b="branch1">الفرع الأول</button><button data-b="branch2">الفرع الثاني</button><button data-b="all">الفرعين</button>
 </div>
 <div class="cards" id="cards"></div>
+<div class="legend"><span>📈 مبيعات</span><span>🛒 مشتريات</span><span>✨ بروفت</span><span>🏆 أفضل شهر</span><span>▲ صاعد عن اللي قبله</span><span>▼ نازل عن اللي قبله</span></div>
 <div id="months"></div>
 <div class="note">اضغط أي شهر للتفاصيل. البروفت قبل 9 نوفمبر 2026 فعلي من ABC (فرع أول) ودفترة (فرع ثانٍ)، وبعده تقديري من دوا تك بهامش 27.8% من المبيعات، لا يشمل الرواتب والإيجار. نوفمبر 2026 مجمّع من النظامين وقد يوجد تداخل بسيط في 9 نوفمبر.</div>
 </main>
@@ -90,19 +101,23 @@ function render(){
   }
   const tot=rows.reduce((a,r)=>({sales:a.sales+r.sales,profit:a.profit+r.profit,purch:a.purch+r.purch}),{sales:0,profit:0,purch:0});
   $('cards').innerHTML=`
-   <div class="card sales"><div class="t">مبيعات ${year}</div><div class="n">${fmt(tot.sales)}</div><div class="s">ريال</div></div>
-   <div class="card purch"><div class="t">مشتريات ${year}</div><div class="n">${fmt(tot.purch)}</div><div class="s">${pct(tot.purch,tot.sales)} من المبيعات</div></div>
-   <div class="card profit"><div class="t">بروفت ${year}</div><div class="n">${fmt(tot.profit)}</div><div class="s">هامش ${pct(tot.profit,tot.sales)}</div></div>`;
+   <div class="card sales"><div class="ico">📈</div><div class="t">مبيعات ${year}</div><div class="n">${fmt(tot.sales)}</div><div class="s">ريال</div></div>
+   <div class="card purch"><div class="ico">🛒</div><div class="t">مشتريات ${year}</div><div class="n">${fmt(tot.purch)}</div><div class="s">${pct(tot.purch,tot.sales)} من المبيعات</div></div>
+   <div class="card profit"><div class="ico">✨</div><div class="t">بروفت ${year}</div><div class="n">${fmt(tot.profit)}</div><div class="s">هامش ${pct(tot.profit,tot.sales)}</div></div>`;
   const now=new Date(), curKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
-  $('months').innerHTML=rows.map(r=>{
+  const bestSales=Math.max(...rows.map(r=>r.sales));
+  $('months').innerHTML=rows.map((r,i)=>{
+    const prev=i>0?rows[i-1]:null;
+    const delta=(prev&&prev.sales&&r.sales)?(100*(r.sales-prev.sales)/prev.sales):null;
+    const best=r.sales>0&&r.sales===bestSales;
     const empty=!r.sales&&!r.purch;
     const cur=r.month===curKey;
-    return `<div class="month ${cur?'cur':''} ${empty?'dim':''} ${openMonth===r.month?'open':''}" data-m="${r.month}">
-     <div class="top"><span class="name">${MONTHS[+r.month.slice(5,7)-1]}</span>${cur?'<span class="curtag">الشهر الحالي</span>':''}</div>
+    return `<div class="month ${cur?'cur':''} ${best?'best':delta>0?'up':delta<0?'down':''} ${empty?'dim':''} ${openMonth===r.month?'open':''}" data-m="${r.month}">
+     <div class="top"><span class="name">${MONTHS[+r.month.slice(5,7)-1]}</span><span class="tags">${best?'<span class="besttag">🏆 أفضل شهر</span>':''}${delta!==null?`<span class="delta ${delta>=0?'up':'down'}">${delta>=0?'▲':'▼'} ${Math.abs(delta).toFixed(1)}%</span>`:''}${cur?'<span class="curtag">الشهر الحالي</span>':''}</span></div>
      <div class="nums">
-      <div><div class="t">مبيعات</div><div class="n sales">${r.sales?fmt(r.sales):'—'}</div></div>
-      <div><div class="t">مشتريات</div><div class="n purch">${r.purch?fmt(r.purch):'—'}</div></div>
-      <div><div class="t">بروفت</div><div class="n profit">${r.sales?fmt(r.profit):'—'}</div></div>
+      <div><div class="t">📈 مبيعات</div><div class="n sales">${r.sales?fmt(r.sales):'—'}</div></div>
+      <div><div class="t">🛒 مشتريات</div><div class="n purch">${r.purch?fmt(r.purch):'—'}</div></div>
+      <div><div class="t">✨ بروفت</div><div class="n profit">${r.sales?fmt(r.profit):'—'}</div></div>
      </div>
      ${empty?'':`<div class="detail">
        الطلبات: <b>${fmt(r.orders)}</b> &nbsp;•&nbsp; متوسط الفاتورة: <b>${r.orders?fmt(r.sales/r.orders):'—'} ريال</b><br>
