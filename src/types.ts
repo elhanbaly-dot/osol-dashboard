@@ -197,5 +197,6 @@ export interface ProfitabilityData {
   marginPreVat?: number
   methodNote?: string
   abcHistory?: {year:string;salesPreVat:number;profit:number;marginPreVat:number;orders:number}[]
-  purchases?: {month:string;branchId?:BranchId|null;totalInclVat:number;count:number}[]
+  purchases?: {month:string;branchId?:BranchId|null;totalInclVat:number;count:number;source?:string}[]
+  historicalSales?: {month:string;branchId:BranchId;totalInclVat:number;profit:number;orders:number;days:number;source:string}[]
 }
