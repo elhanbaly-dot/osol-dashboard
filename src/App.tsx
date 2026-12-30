@@ -10,6 +10,7 @@ import {
   Trash2,
   Upload,
   Users,
+  TrendingUp,
 } from 'lucide-react'
 import { ConfirmModal } from './components/ConfirmModal'
 import { DemoBanner } from './components/DemoBanner'
@@ -31,10 +32,12 @@ import { HomeScreen } from './screens/HomeScreen'
 import { InventoryScreen } from './screens/InventoryScreen'
 import { PharmacistsScreen } from './screens/PharmacistsScreen'
 import { ReportsScreen } from './screens/ReportsScreen'
+import { ProfitabilityScreen } from './screens/ProfitabilityScreen'
 import type {
   DatasetMeta,
   ImportSummary,
   InventoryItem,
+  ProfitabilityData,
   SalesRecord,
   ScreenId,
   ThemeMode,
@@ -48,6 +51,7 @@ const NAV_ITEMS: { id: ScreenId; label: string; icon: typeof Home }[] = [
   { id: 'pharmacists', label: 'الصيادلة', icon: Users },
   { id: 'comparisons', label: 'المقارنات', icon: Scale },
   { id: 'inventory', label: 'المخزون', icon: Package },
+  { id: 'profitability', label: 'الربحية', icon: TrendingUp },
   { id: 'reports', label: 'التقارير', icon: FileText },
 ]
 
@@ -72,6 +76,7 @@ export function App() {
   const [sales, setSales] = useState<SalesRecord[]>([])
   const [inventory, setInventory] = useState<InventoryItem[]>([])
   const [meta, setMeta] = useState<DatasetMeta>(EMPTY_META)
+  const [profitability, setProfitability] = useState<ProfitabilityData | null>(null)
 
   const [uploadOpen, setUploadOpen] = useState(false)
   const [uploadKind, setUploadKind] = useState<UploadKind>('sales')
@@ -96,6 +101,7 @@ export function App() {
           setSales(live.sales)
           setInventory(Array.isArray(live.inventory) ? live.inventory : [])
           setMeta(live.meta)
+          setProfitability(live.profitability || null)
           savePersistedAll(live.sales, live.inventory || [], live.meta).catch(() => {})
           setHydrated(true)
           return
@@ -455,6 +461,7 @@ export function App() {
                 onUploadInventory={() => openUpload('inventory')}
               />
             )}
+            {screen === 'profitability' && (<ProfitabilityScreen sales={sales} inventory={inventory} profitability={profitability} />)}
             {screen === 'reports' && (
               <ReportsScreen
                 sales={sales}
