@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الشهور — مبيعات وبروفت ومشتريات | صيدلية أصول الدواء</title>
 <style>
@@ -95,7 +95,7 @@ function render(){
    :'<tr><td colspan="5" class="empty">لا بيانات لهذه السنة</td></tr>';
 }
 document.querySelectorAll('#branchToggle button').forEach(b=>b.onclick=()=>{branch=b.dataset.b;year=null;render();});
-fetch('../data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d;
+fetch('../data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d;
  const t=d.meta&&(d.meta.salesUpdatedAt||d.meta.inventoryUpdatedAt);
  $('updated').textContent=t?'آخر تحديث: '+new Date(t).toLocaleString('en-GB'):'';
  render();}).catch(()=>{$('rows').innerHTML='<tr><td colspan="5" class="empty">تعذر تحميل البيانات</td></tr>';});
