@@ -1,6 +1,6 @@
 export type BranchId = 'branch1' | 'branch2'
 
-export type ScreenId = 'home' | 'pharmacists' | 'comparisons' | 'inventory' | 'reports'
+export type ScreenId = 'home' | 'pharmacists' | 'comparisons' | 'inventory' | 'reports' | 'profitability'
 
 export type ThemeMode = 'light' | 'dark'
 
@@ -190,4 +190,12 @@ export interface ImportSummary {
   returnsCount: number
   dateRange: string | null
   mode: 'merge' | 'replace'
+}
+
+export interface ProfitabilityData {
+  marginOnInclVat: number
+  marginPreVat?: number
+  methodNote?: string
+  abcHistory?: {year:string;salesPreVat:number;profit:number;marginPreVat:number;orders:number}[]
+  purchases?: {month:string;branchId?:BranchId|null;totalInclVat:number;count:number}[]
 }
