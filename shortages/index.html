@@ -87,7 +87,7 @@ const CAT={medicine:'💊 دواء',cosmetics:'🧴 تجميل','medical-cosmoti
 const BR={branch1:'الفرع الأول',branch2:'الفرع الثاني'};
 let inv=[],branch='branch1',mode='urgent',cat='all',query='';
 const $=id=>document.getElementById(id);
-const fmt=n=>Number(n||0).toLocaleString('ar-EG',{maximumFractionDigits:2});
+const fmt=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function otherQty(r){
@@ -178,7 +178,7 @@ $('copyBtn').onclick=async()=>{
 fetch('../data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
   inv=(d.inventory||[]).filter(r=>r.categoryKey!=='services');
   const t=d.meta&&d.meta.inventoryUpdatedAt;
-  $('updated').textContent='آخر تحديث للمخزون: '+(t?new Date(t).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'غير معروف');
+  $('updated').textContent='آخر تحديث للمخزون: '+(t?new Date(t).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'}):'غير معروف');
   render();
 }).catch(()=>{$('updated').textContent='تعذر تحميل بيانات المخزون';$('list').innerHTML='<div class="empty">حاول تحديث الصفحة بعد شوية</div>';});
 </script>
