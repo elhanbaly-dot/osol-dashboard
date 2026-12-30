@@ -1,0 +1,80 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التحصيل — شاشة الملاك</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Calibri,'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f7f5;color:#17352a}
+header{background:linear-gradient(135deg,#0b5d43,#0e7a57);color:#fff;padding:22px 18px;border-radius:0 0 22px 22px}
+h1{margin:0;font-size:30px}.sub{opacity:.92;margin-top:6px}.wrap{max-width:980px;margin:auto;padding:16px 14px 92px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 3px 14px #00000012;margin-bottom:12px}
+.kpi .label{color:#5b7268;font-weight:700}.kpi .num{font-size:34px;font-weight:800;margin:6px 0}.kpi .note{color:#5b7268}
+.green{color:#0b7a4b}.amber{color:#b7791f}.teal{color:#0e7a7a}.red{color:#b42318}
+h2{font-size:22px;margin:22px 0 10px}.bar{height:14px;background:#e6eeea;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#0b7a4b,#19b36b);border-radius:99px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #edf2ef}.row:last-child{border:0}
+.badge{display:inline-block;background:#e8f5ee;color:#0b5d43;border-radius:99px;padding:3px 10px;font-weight:700}
+svg{width:22px;height:22px;vertical-align:-5px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.insight{font-size:18px;line-height:1.9}.small{color:#63776e;font-size:14px;line-height:1.8}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dfe8e2;display:flex;justify-content:space-around;padding:10px env(safe-area-inset-bottom)}
+nav a{color:#0b5d43;text-decoration:none;font-weight:700}
+@media(prefers-color-scheme:dark){body{background:#101714;color:#e8f2ec}.card{background:#1a2420}.row{border-color:#2a3831}.bar{background:#2a3831}nav{background:#1a2420}}
+</style></head><body>
+<header><h1>التحصيل — شاشة الملاك</h1><div class="sub">مدارس أجيال المعرفة · نظرة تنفيذية مختصرة</div><div class="sub" id="updated">جارٍ التحميل…</div></header>
+<div class="wrap" id="app"></div>
+<nav><a href="../collections/">لوحة التحصيل</a><a href="../profit/">ربحية الصيدلية</a><a href="../">الصيدلية</a></nav>
+<script>
+const fmt=n=>Math.round(n||0).toLocaleString('en-US');
+const pct=(a,b)=>b?(a/b*100):0;
+const icon=p=>`<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`;
+const I={chart:'M3 3v18h18M7 15l4-5 3 3 5-7',wallet:'M3 7a2 2 0 0 1 2-2h13v3M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1zM16 14h.01',target:'M12 12h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z',scale:'M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM8 21h8'};
+fetch('../collections/data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ const r5=d.rounds[d.rounds.length-1], r4=d.rounds[d.rounds.length-2];
+ const roundsTotal=d.rounds.reduce((s,r)=>s+r.total,0);
+ const bonusTotal=d.rounds.reduce((s,r)=>s+(r.bonusTotal||0),0);
+ const comp=d.comparison[d.comparison.length-1];
+ const yoy=pct(comp.cumThis-comp.cumPrev,comp.cumPrev);
+ const debt=d.claudeSnapshot.debtOutstanding;
+ const sec=d.secondary;
+ const branches=r5.branches;
+ const maxRound=Math.max(...d.rounds.map(r=>r.total));
+ document.getElementById('updated').textContent='آخر تحديث: '+new Date(d.updatedAt).toLocaleString('en-GB')+' · الجولة الحالية حتى 2 يناير 2027';
+ document.getElementById('app').innerHTML=`
+ <div class="grid">
+  <div class="card kpi"><div class="label green">${icon(I.chart)} حصلنا في الجولة الحالية</div><div class="num green">${fmt(r5.total)} ريال</div><div class="note">${pct(r5.total,r4.total).toFixed(1)}% من الجولة السابقة كاملة (${fmt(r4.total)}) ولسه باقي ${d.roundGoal.daysRemaining} أيام</div><div class="bar"><div class="fill" style="width:${Math.min(100,pct(r5.total,r4.total))}%"></div></div></div>
+  <div class="card kpi"><div class="label teal">${icon(I.target)} إجمالي جولات العام الدراسي</div><div class="num teal">${fmt(roundsTotal)} ريال</div><div class="note">5 جولات من 18 أكتوبر حتى اليوم</div></div>
+  <div class="card kpi"><div class="label amber">${icon(I.wallet)} المديونية المتبقية</div><div class="num amber">${fmt(debt)} ريال</div><div class="note">لقطة ${d.claudeSnapshot.asOf} قبل خصومات لاحقة</div></div>
+  <div class="card kpi"><div class="label ${yoy<0?'red':'green'}">${icon(I.scale)} مقارنة بالعام الماضي</div><div class="num ${yoy<0?'red':'green'}">${yoy.toFixed(1)}%</div><div class="note">${fmt(comp.cumThis)} مقابل ${fmt(comp.cumPrev)} حتى 17 ديسمبر</div></div>
+ </div>
+
+ <h2>نسب الإنجاز</h2><div class="card">
+  <div class="row"><span>الثانوي — إنجاز العام</span><b>12.5%</b></div>
+  <div class="row"><span>الثانوي — الفصل الأول</span><b>17.6%</b></div>
+  <div class="row"><span>متبقي الفصل الأول ثانوي</span><b>${fmt(2621569)} ريال</b></div>
+  <div class="row"><span>تحقيق المستهدف حتى اليوم</span><b>41.5%</b></div>
+  <div class="row"><span>العجز عن المستهدف</span><b class="red">58.5%</b></div>
+  <div class="row"><span>خريجو 1447 — نسبة المحصل من مديونيتهم</span><b>53%</b></div>
+  <div class="small">نسب الثانوي والخريجين محدثة 30 ديسمبر 2026.</div>
+ </div>
+ <div class="card"><b>الجولة الحالية حسب الفرع</b>
+  ${Object.entries(branches).map(([k,v])=>`<div class="row"><span>${k}</span><span><b>${fmt(v)} ريال</b> · ${pct(v,r5.total).toFixed(1)}%</span></div><div class="bar"><div class="fill" style="width:${pct(v,r5.total)}%"></div></div>`).join('')}
+ </div>
+
+ <h2>اتصرف قد إيه على التحصيل؟</h2><div class="grid">
+  <div class="card kpi"><div class="label amber">مكافآت الجولة الحالية</div><div class="num amber">${fmt(r5.bonusTotal)} ريال</div><div class="note">${pct(r5.bonusTotal,r5.total).toFixed(2)}% من المحصل · تكلفة كل 100 ريال تحصيل = ${(r5.bonusTotal/r5.total*100).toFixed(2)} ريال</div></div>
+  <div class="card kpi"><div class="label amber">مكافآت الجولات الخمس</div><div class="num amber">${fmt(bonusTotal)} ريال</div><div class="note">${pct(bonusTotal,roundsTotal).toFixed(2)}% من إجمالي المحصل ${fmt(roundsTotal)} ريال</div></div>
+  <div class="card kpi"><div class="label teal">خصومات معتمدة</div><div class="num teal">${fmt(d.discounts.approvedAmount)} ريال</div><div class="note">${d.discounts.total} طلبًا · آخر تحديث ${d.discounts.latestDate}</div></div>
+ </div>
+
+ <h2>مقارنات بالعام الماضي والجولات</h2><div class="card">
+  ${d.comparison.map(c=>`<div class="row"><span>${c.period}</span><span>العام الحالي <b>${fmt(c.thisYear)}</b> · الماضي ${fmt(c.prevYear)} · <b class="${c.thisYear>=c.prevYear?'green':'red'}">${pct(c.thisYear-c.prevYear,c.prevYear).toFixed(1)}%</b></span></div>`).join('')}
+ </div>
+ <div class="card"><b>الجولات الخمس</b>
+  ${d.rounds.map(r=>`<div class="row"><span>الجولة ${r.n}</span><b>${fmt(r.total)} ريال</b></div><div class="bar"><div class="fill" style="width:${pct(r.total,maxRound)}%"></div></div>`).join('')}
+ </div>
+
+ <h2>الخلاصة للملاك</h2><div class="card insight">
+  <div>1. الجولة الحالية تجاوزت الجولة السابقة كاملة قبل نهايتها: ${fmt(r5.total)} مقابل ${fmt(r4.total)} ريال، والتوقع عند الإغلاق بين ${fmt(d.projection.scenarioRoundAvg)} و${fmt(d.projection.scenarioLast7)} ريال.</div>
+  <div>2. التحصيل العام حتى 17 ديسمبر أقل من العام الماضي بنسبة ${Math.abs(yoy).toFixed(1)}%، رغم تحسن الجولات الأخيرة.</div>
+  <div>3. تكلفة المكافآت منخفضة: ${pct(bonusTotal,roundsTotal).toFixed(2)}% فقط من المحصل، بينما التحدي الأساسي هو حجم المديونية المتبقية ${fmt(debt)} ريال وعجز الثانوي عن المستهدف 58.5%.</div>
+ </div>
+ <div class="small">الأرقام إجمالية فقط دون أسماء محصلين أو طلاب. الجولة من ملف تحليل النسب 1448 محدثة ${new Date(d.updatedAt).toLocaleDateString('en-GB')}؛ المديونية لقطة ${d.claudeSnapshot.asOf}؛ المقارنة السنوية حتى 17 ديسمبر كما في ملف المقارنات. التوقع تقدير بسيناريوهين لا وعد.</div>`;
+}).catch(e=>{document.getElementById('app').innerHTML='<div class="card">تعذر تحميل البيانات، حدّث الصفحة.</div>'});
+</script></body></html>
