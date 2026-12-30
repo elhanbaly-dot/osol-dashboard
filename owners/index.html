@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>التحصيل — شاشة الملاك</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Calibri,'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f7f5;color:#17352a}
@@ -25,7 +25,7 @@ const fmt=n=>Math.round(n||0).toLocaleString('en-US');
 const pct=(a,b)=>b?(a/b*100):0;
 const icon=p=>`<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`;
 const I={chart:'M3 3v18h18M7 15l4-5 3 3 5-7',wallet:'M3 7a2 2 0 0 1 2-2h13v3M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1zM16 14h.01',target:'M12 12h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z',scale:'M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM8 21h8'};
-fetch('../collections/data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
  const r5=d.rounds[d.rounds.length-1], r4=d.rounds[d.rounds.length-2];
  const roundsTotal=d.rounds.reduce((s,r)=>s+r.total,0);
  const bonusTotal=d.rounds.reduce((s,r)=>s+(r.bonusTotal||0),0);
