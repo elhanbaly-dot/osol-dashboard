@@ -40,7 +40,7 @@ fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.jso
   <div class="card"><div class="label green">${icon(I.chart)} المحصّل من بداية العام الدراسي</div><div class="num green">${fmt(collected)} ريال</div><div class="note">${collectedPct.toFixed(1)}% من الإجمالي · محدث يوميًا</div></div>
   <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي للتحصيل</div><div class="num amber">${fmt(remaining)} ريال</div><div class="note">${(100-collectedPct).toFixed(1)}% من الإجمالي · تقديري وفق لقطة بتاريخ ${d.claudeSnapshot.asOf} بعد خصم المحصّل لاحقًا</div></div>
  </div>
- <h2>${icon(I.pin)} المستحقات والتحصيل بالمدن</h2>
+ <h2>${icon(I.pin)} المستحقات والتحصيل</h2>
  <div class="grid">
   ${['القويعية','المزاحمية'].map(b=>{const c=cityCollected(b),rem=(oa.branchRemainingEstimated||{})[b]||d.claudeSnapshot.branches[b].debt,t=c+rem;return `<div class="card"><div class="label teal">${b}</div>
    <div class="row"><span>إجمالي المستحقات</span><b>${fmt(t)} ريال</b></div>
