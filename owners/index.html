@@ -1,20 +1,20 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة التحصيل — رئيس مجلس الإدارة والملاك</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Calibri,'Segoe UI',Tahoma,Arial,sans-serif;background:#f6f8f7;color:#17352a}
-header{background:linear-gradient(135deg,#0b5d43,#0e7a57);color:#fff;padding:26px 20px 30px;border-radius:0 0 26px 26px;text-align:center}
-h1{margin:0;font-size:32px;font-weight:800}.sub{opacity:.94;margin-top:8px;font-size:17px}.wrap{max-width:900px;margin:auto;padding:18px 14px 40px}
-.hero{background:#fff;border-radius:24px;padding:26px 18px;text-align:center;box-shadow:0 4px 18px #00000014;margin:-8px 0 14px}
-.label{color:#5b7268;font-weight:800;font-size:18px}.big{font-size:56px;font-weight:900;line-height:1.15;color:#0b7a4b}.note{color:#5b7268;font-size:16px;line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 3px 14px #00000010;margin-bottom:12px;text-align:center}
-.num{font-size:40px;font-weight:900;margin:8px 0}.amber{color:#b7791f}.teal{color:#0e7a7a}.green{color:#0b7a4b}.red{color:#b42318}
-h2{font-size:24px;margin:24px 4px 12px}.bar{height:16px;background:#e6eeea;border-radius:99px;overflow:hidden;margin-top:12px}.fill{height:100%;background:linear-gradient(90deg,#0b7a4b,#19b36b);border-radius:99px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #edf2ef;font-size:18px}.row:last-child{border:0}
-svg{width:24px;height:24px;vertical-align:-6px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.small{color:#63776e;font-size:14px;line-height:1.9;text-align:center;margin-top:16px}
-@media(max-width:560px){.big{font-size:44px}.num{font-size:34px}h1{font-size:27px}}
-@media(prefers-color-scheme:dark){body{background:#101714;color:#e8f2ec}.card,.hero{background:#1a2420}.row{border-color:#2a3831}.bar{background:#2a3831}}
+*{box-sizing:border-box}body{margin:0;font-family:Calibri,'Segoe UI',Tahoma,Arial,sans-serif;background:#f5f7f6;color:#17352a}
+header{background:linear-gradient(135deg,#0b5d43,#0e7a57);color:#fff;padding:24px 18px 28px;border-radius:0 0 26px 26px;text-align:center}
+h1{margin:0;font-size:31px;font-weight:800}.sub{opacity:.95;margin-top:7px;font-size:17px}
+.wrap{max-width:920px;margin:auto;padding:16px 13px 42px}
+.hero,.card{background:#fff;border-radius:24px;box-shadow:0 4px 18px #00000012;padding:24px 18px;margin-bottom:13px;text-align:center}
+.label{color:#5b7268;font-weight:800;font-size:19px}.big{font-size:58px;font-weight:900;line-height:1.15;color:#0b5d43;margin:6px 0}
+.note{color:#5b7268;font-size:16px;line-height:1.85}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.num{font-size:42px;font-weight:900;margin:7px 0}.green{color:#0b7a4b}.amber{color:#b7791f}.teal{color:#0e7a7a}.red{color:#b42318}
+h2{font-size:25px;margin:26px 4px 12px}.bar{height:18px;background:#e6eeea;border-radius:99px;overflow:hidden;margin:14px 0 6px}.fill{height:100%;background:linear-gradient(90deg,#0b7a4b,#19b36b);border-radius:99px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px solid #edf2ef;font-size:19px;text-align:right}.row:last-child{border:0}.row b{white-space:nowrap}
+svg{width:25px;height:25px;vertical-align:-6px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.small{color:#63776e;font-size:14.5px;line-height:1.95;text-align:center;margin-top:18px}
+@media(max-width:560px){.big{font-size:45px}.num{font-size:36px}h1{font-size:27px}.row{font-size:17.5px}}
+@media(prefers-color-scheme:dark){body{background:#101714;color:#e8f2ec}.card,.hero{background:#1a2420}.row{border-color:#2a3831}.bar{background:#2a3831}.big{color:#35c47c}}
 </style></head><body>
 <header><h1>لوحة التحصيل</h1><div class="sub">رئيس مجلس الإدارة والملاك · مدارس أجيال المعرفة</div><div class="sub" id="updated">جارٍ التحميل…</div></header>
 <div class="wrap" id="app"></div>
@@ -22,37 +22,47 @@ svg{width:24px;height:24px;vertical-align:-6px;stroke:currentColor;fill:none;str
 const fmt=n=>Math.round(n||0).toLocaleString('en-US');
 const pct=(a,b)=>b?(a/b*100):0;
 const icon=p=>`<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`;
-const I={chart:'M3 3v18h18M7 15l4-5 3 3 5-7',wallet:'M3 7a2 2 0 0 1 2-2h13v3M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1zM16 14h.01',target:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 12h.01M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z',pin:'M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11zM12 12h.01',layers:'M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5'};
+const I={wallet:'M3 7a2 2 0 0 1 2-2h13v3M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1zM16 14h.01',chart:'M3 3v18h18M7 15l4-5 3 3 5-7',pin:'M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11zM12 12h.01',layers:'M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5'};
 fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
- const r=d.rounds[d.rounds.length-1], prev=d.rounds[d.rounds.length-2];
- const comp=d.comparison.filter(c=>c.thisYear>0).pop(); const oa=d.ownersAuto||{};
- const ytd=oa.yearToDateAuto||comp.cumThis; const yoy=pct(ytd-comp.cumPrev,comp.cumPrev);
- const debt=d.claudeSnapshot.debtOutstanding, sec=d.secondary;
- const branchTotal=b=>d.rounds.reduce((s,x)=>s+(x.branches[b]||0),0);
- const upd=new Date(d.updatedAt);
+ const oa=d.ownersAuto||{}, sec=d.secondary, upd=new Date(d.updatedAt);
+ const collected=oa.yearToDateAuto||0, remaining=oa.remainingEstimated||d.claudeSnapshot.debtOutstanding;
+ const total=collected+remaining, collectedPct=pct(collected,total);
+ // City collected = all collection rounds since 18 Oct (branch split in team sheet) + nothing else; city total derived = that + estimated remaining. Labelled as such.
+ const cityCollected=b=>d.rounds.reduce((s,x)=>s+(x.branches[b]||0),0);
+ const stageRows=(d.stages||[]).map(s=>`<div class="row"><span>${s.stage}</span><b>${fmt(s.amount)} ريال</b></div>`).join('');
  document.getElementById('updated').textContent='آخر تحديث: '+upd.toLocaleDateString('en-GB')+' · تحديث يومي';
  document.getElementById('app').innerHTML=`
- <div class="hero"><div class="label">${icon(I.chart)} المحصّل من بداية العام — محدث يوميًا</div>
-  <div class="big">${fmt(ytd)} ريال</div>
-  <div class="note">منه ${fmt(oa.periodCollectedDaily)} ريال في الفترة الحالية من 18 ديسمبر، محسوب يوميًا من ملفات المحصلين<br>المعتمد حتى 17 ديسمبر: ${fmt(comp.cumThis)} ريال · مقابل ${fmt(comp.cumPrev)} العام الماضي حتى 17 ديسمبر · <b class="${yoy<0?'red':'green'}">${yoy.toFixed(1)}%</b></div></div>
+ <div class="hero"><div class="label">${icon(I.wallet)} لنا برة — إجمالي المبالغ المسجلة</div>
+  <div class="big">${fmt(total)} ريال</div>
+  <div class="bar"><div class="fill" style="width:${collectedPct.toFixed(1)}%"></div></div>
+  <div class="note">حصلنا منها <b class="green">${collectedPct.toFixed(1)}%</b> من بداية العام الدراسي، والمتبقي <b class="amber">${(100-collectedPct).toFixed(1)}%</b></div></div>
  <div class="grid">
-  <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي</div><div class="num amber">${fmt(oa.remainingEstimated||debt)} ريال</div><div class="note">مديونية متبقية تقديرية اليوم · لقطة ${d.claudeSnapshot.asOf} ناقص المحصّل بعدها</div></div>
-  <div class="card"><div class="label green">${icon(I.target)} الجولة الحالية</div><div class="num green">${fmt(oa.periodCollectedDaily||r.total)} ريال</div><div class="note">${pct(oa.periodCollectedDaily||r.total,prev.total).toFixed(1)}% من الجولة السابقة كاملة · حتى 2 يناير 2027</div><div class="bar"><div class="fill" style="width:${Math.min(100,pct(oa.periodCollectedDaily||r.total,prev.total))}%"></div></div></div>
+  <div class="card"><div class="label green">${icon(I.chart)} حصلنا من بداية العام</div><div class="num green">${fmt(collected)} ريال</div><div class="note">${collectedPct.toFixed(1)}% من الإجمالي · محدث يوميًا</div></div>
+  <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي لنا برة</div><div class="num amber">${fmt(remaining)} ريال</div><div class="note">${(100-collectedPct).toFixed(1)}% من الإجمالي · تقديري من لقطة ${d.claudeSnapshot.asOf} ناقص المحصّل بعدها</div></div>
  </div>
- <h2>${icon(I.pin)} القويعية والمزاحمية</h2>
+ <h2>${icon(I.pin)} المدن — لنا كام وحصلنا كام</h2>
  <div class="grid">
-  ${['القويعية','المزاحمية'].map(b=>`<div class="card"><div class="label teal">${b}</div><div class="num teal">${fmt((oa.periodBranchesDaily||r.branches)[b])} ريال</div><div class="note">الجولة الحالية · ${pct((oa.periodBranchesDaily||r.branches)[b],oa.periodCollectedDaily||r.total).toFixed(1)}% منها<br>إجمالي الجولات: <b>${fmt(branchTotal(b))} ريال</b><br>المتبقي: <b>${fmt((oa.branchRemainingEstimated||{})[b]||d.claudeSnapshot.branches[b].debt)} ريال</b> تقديري</div></div>`).join('')}
+  ${['القويعية','المزاحمية'].map(b=>{const c=cityCollected(b),rem=(oa.branchRemainingEstimated||{})[b]||d.claudeSnapshot.branches[b].debt,t=c+rem;return `<div class="card"><div class="label teal">${b}</div>
+   <div class="row"><span>لنا إجمالًا</span><b>${fmt(t)} ريال</b></div>
+   <div class="row"><span>حصلنا</span><b class="green">${fmt(c)} ريال</b></div>
+   <div class="row"><span>المتبقي</span><b class="amber">${fmt(rem)} ريال</b></div>
+   <div class="bar"><div class="fill" style="width:${pct(c,t).toFixed(1)}%"></div></div>
+   <div class="note">نسبة التحصيل ${pct(c,t).toFixed(1)}% · المحصّل من بداية جولات التحصيل 18 أكتوبر، والمتبقي تقديري</div></div>`}).join('')}
  </div>
- <h2>${icon(I.layers)} المراحل — الثانوي</h2>
+ <h2>${icon(I.layers)} المراحل — لنا كام وحصلنا كام</h2>
  <div class="card">
-  <div class="row"><span>نسبة تحصيل الثانوي من بداية العام</span><b class="green">${sec.year.pct}%</b></div>
-  <div class="row"><span>المحصّل ثانوي</span><b>${fmt(sec.year.collected)} ريال</b></div>
-  <div class="row"><span>المتبقي فصل أول ثانوي</span><b class="amber">${fmt(sec.firstTerm.remaining)} ريال</b></div>
-  <div class="row"><span>ثالث ثانوي</span><b>${sec.grade12.pct}%</b></div>
-  <div class="row"><span>أول وثاني ثانوي</span><b>${sec.grades1011.pct}%</b></div>
-  <div class="row"><span>تحقيق المستهدف حتى اليوم</span><b>${sec.targetToDate.pct}%</b></div>
+  <div class="row"><span><b>الثانوي — لنا إجمالًا (السنة)</b></span><b>${fmt(sec.year.total)} ريال</b></div>
+  <div class="row"><span>الثانوي — حصلنا</span><b class="green">${fmt(sec.year.collected)} ريال · ${sec.year.pct}%</b></div>
+  <div class="row"><span>الثانوي — المتبقي (السنة)</span><b class="amber">${fmt(sec.year.total-sec.year.collected)} ريال</b></div>
+  <div class="row"><span>ثالث ثانوي — حصلنا</span><b>${fmt(sec.grade12.collected)} من ${fmt(sec.grade12.total)} · ${sec.grade12.pct}%</b></div>
+  <div class="row"><span>أول وثاني ثانوي — حصلنا</span><b>${fmt(sec.grades1011.collected)} من ${fmt(sec.grades1011.total)} · ${sec.grades1011.pct}%</b></div>
   <div class="note">أرقام الثانوي لقطة ${sec.asOf}.</div>
  </div>
- <div class="small">أرقام إجمالية فقط، دون أسماء محصلين أو طلاب. الجولة الحالية محدثة ${upd.toLocaleDateString('en-GB')}، والمحصّل من بداية العام — محدث يوميًا، والمتبقي والثانوي لقطات موسومة بتاريخها أعلاه حتى تتوفر بيانات يومية معتمدة لها.</div>`;
+ <div class="card">
+  <div class="label">المحصّل حسب المرحلة — من بداية جولات التحصيل</div>
+  ${stageRows}
+  <div class="note">إجمالي كل مرحلة (لنا كام) غير متاح بعد لبقية المراحل في المصادر المعتمدة، فلا نعرض رقمًا غير موثّق.</div>
+ </div>
+ <div class="small">أرقام إجمالية فقط، دون أسماء محصلين أو طلاب. المحصّل من بداية العام محدث يوميًا من ملفات المحصلين دون إدخال يومي من المحاسب، وملف المحاسب قراءة فقط. المتبقي والثانوي لقطات موسومة بتاريخها حتى تتوفر بيانات يومية معتمدة لها.</div>`;
 }).catch(()=>{document.getElementById('app').innerHTML='<div class="card">تعذر تحميل البيانات، حدّث الصفحة.</div>'});
 </script></body></html>
