@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>منصة متابعة الفروع — صيدليات النور</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Calibri,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f7f5;color:#17352b;padding:14px 12px 90px}
+.wrap{max-width:640px;margin:0 auto}
+header{text-align:center;padding:18px 8px 10px}
+.badge{display:inline-block;background:#e3f2ea;color:#0b6b4f;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+h1{font-size:clamp(24px,6vw,34px);font-weight:800;margin:10px 0 4px;color:#0b3d2e}
+.sub{color:#5b7268;font-size:16px}
+.demo-note{background:#fff7e0;border:1px solid #f0d98c;color:#7a5b00;border-radius:14px;padding:10px 14px;text-align:center;font-size:15px;margin:14px 0}
+.hero{background:linear-gradient(135deg,#0b6b4f,#0e8a66);color:#fff;border-radius:22px;padding:22px 16px;text-align:center;box-shadow:0 8px 24px rgba(11,107,79,.25)}
+.hero .lbl{font-size:16px;opacity:.9}
+.hero .big{font-size:clamp(38px,11vw,56px);font-weight:800;white-space:nowrap;direction:ltr;line-height:1.15}
+.hero .unit{font-size:17px;opacity:.9}
+.hero-row{display:flex;gap:10px;margin-top:16px}
+.hero-row .cell{flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 4px;min-width:0}
+.hero-row .v{font-size:clamp(19px,5.4vw,26px);font-weight:800;white-space:nowrap;direction:ltr}
+.hero-row .k{font-size:14px;opacity:.9}
+.toggle{display:flex;background:#e7efeb;border-radius:999px;padding:4px;margin:16px 0 6px}
+.toggle button{flex:1;border:0;background:transparent;font:inherit;font-size:17px;font-weight:700;color:#40645a;padding:10px;border-radius:999px;cursor:pointer}
+.toggle button.on{background:#0b6b4f;color:#fff}
+h2{font-size:21px;font-weight:800;color:#0b3d2e;margin:22px 4px 10px;display:flex;align-items:center;gap:8px}
+h2 svg{width:22px;height:22px;stroke:#0b6b4f;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:18px;padding:16px 10px 14px;text-align:center;box-shadow:0 2px 10px rgba(20,60,45,.07);border-top:5px solid #0e8a66;min-width:0}
+.card.warn{border-top-color:#d99a16}
+.card .name{font-size:18px;font-weight:800;color:#23473a}
+.pill{display:inline-block;margin:8px 0 4px;background:#e3f2ea;color:#0b6b4f;font-weight:800;border-radius:999px;padding:2px 12px;font-size:15px;white-space:nowrap;direction:ltr}
+.pill.down{background:#fdecec;color:#b3261e}
+.bar{height:8px;background:#e7efeb;border-radius:99px;margin:10px 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0e8a66,#35b58c);border-radius:99px}
+.num{font-size:clamp(21px,6.2vw,30px);font-weight:800;color:#0b6b4f;white-space:nowrap;direction:ltr;word-break:keep-all}
+.klbl{color:#6b857a;font-size:14px;margin-top:2px}
+.rows{margin-top:10px;border-top:1px solid #eef3f0;padding-top:8px}
+.rows div{display:flex;flex-direction:column;align-items:center;padding:4px 0}
+.rows .rk{color:#6b857a;font-size:13.5px}
+.rows .rv{font-weight:800;font-size:clamp(15px,4.4vw,18px);white-space:nowrap;direction:ltr;color:#23473a}
+.rows .rv.amber{color:#b97d0a}
+.panel{background:#fff;border-radius:18px;padding:8px 16px;box-shadow:0 2px 10px rgba(20,60,45,.07)}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #eef3f0}
+.prow:last-child{border-bottom:0}
+.prow .pk{font-size:16.5px;color:#40645a;min-width:0}
+.prow .pv{font-size:clamp(18px,5vw,23px);font-weight:800;white-space:nowrap;direction:ltr;color:#0b3d2e}
+.prow .pv.green{color:#0b6b4f}.prow .pv.amber{color:#b97d0a}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tag.red{background:#fdecec;color:#b3261e}.tag.blue{background:#e6f0fd;color:#1759b8}.tag.amber{background:#fdf3e0;color:#96690a}
+.offer{background:linear-gradient(135deg,#0b3d2e,#0b6b4f);color:#fff;border-radius:22px;padding:22px 18px;text-align:center;margin-top:24px}
+.offer h3{font-size:23px;font-weight:800;margin-bottom:8px}
+.offer p{font-size:16.5px;line-height:1.8;opacity:.95}
+.offer .price{font-size:clamp(30px,8vw,40px);font-weight:800;white-space:nowrap;margin:10px 0 2px}
+.offer .price small{font-size:16px;font-weight:600;opacity:.9}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.feat{background:#fff;border-radius:16px;padding:14px 10px;text-align:center;box-shadow:0 2px 10px rgba(20,60,45,.07)}
+.feat svg{width:26px;height:26px;stroke:#0b6b4f}
+.feat .ft{font-weight:800;font-size:16px;margin:6px 0 3px;color:#0b3d2e}
+.feat .fd{color:#5b7268;font-size:14px;line-height:1.6}
+footer{text-align:center;color:#8aa398;font-size:14px;margin-top:26px;line-height:1.9}
+@media(max-width:360px){.grid{gap:8px}.card{padding:13px 6px 11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="badge">نموذج تجريبي</span>
+<h1>منصة متابعة الفروع</h1>
+<div class="sub">صيدليات النور · الفروع الأربعة في شاشة واحدة</div>
+</header>
+
+<div class="demo-note">الأرقام المعروضة نموذجية للتوضيح فقط، وليست بيانات حقيقية.</div>
+
+<section class="hero">
+<div class="lbl" id="heroLbl">مبيعات أمس — كل الفروع</div>
+<div class="big" id="heroBig">53,890</div>
+<div class="unit">ريال</div>
+<div class="hero-row">
+<div class="cell"><div class="v" id="heroOrders">852</div><div class="k">طلب</div></div>
+<div class="cell"><div class="v" id="heroAvg">63.2</div><div class="k">متوسط الفاتورة</div></div>
+<div class="cell"><div class="v" id="heroVs">+6.4%</div><div class="k" id="heroVsLbl">عن نفس اليوم الأسبوع الماضي</div></div>
+</div>
+</section>
+
+<div class="toggle" role="tablist">
+<button id="btnDay" class="on" onclick="setPeriod('day')">أمس</button>
+<button id="btnMonth" onclick="setPeriod('month')">من بداية الشهر</button>
+</div>
+
+<h2><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>الفروع</h2>
+<div class="grid" id="branches"></div>
+
+<h2><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>الربحية — من بداية الشهر</h2>
+<div class="panel">
+<div class="prow"><span class="pk">المبيعات</span><span class="pv">1,424,600</span></div>
+<div class="prow"><span class="pk">المشتريات</span><span class="pv">985,000</span></div>
+<div class="prow"><span class="pk">مجمل الربح</span><span class="pv green">425,148</span></div>
+<div class="prow"><span class="pk">هامش الربح</span><span class="pv green">29.8%</span></div>
+<div class="prow"><span class="pk">المشتريات إلى المبيعات</span><span class="pv">69.1%</span></div>
+</div>
+
+<h2><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/></svg>المخزون والنواقص</h2>
+<div class="panel">
+<div class="prow"><span class="pk">قيمة المخزون — كل الفروع</span><span class="pv">2,960,000</span></div>
+<div class="prow"><span class="pk">أصناف تحتاج طلبًا الآن</span><span class="tag red">اطلب الآن</span><span class="pv">148</span></div>
+<div class="prow"><span class="pk">يمكن تحويلها بين الفروع بدل الشراء</span><span class="tag blue">تحويل</span><span class="pv">37</span></div>
+<div class="prow"><span class="pk">مخزون راكد</span><span class="pv amber">172,000</span></div>
+<div class="prow"><span class="pk">قرب انتهاء الصلاحية</span><span class="tag amber">تنبيه</span><span class="pv amber">48,000</span></div>
+</div>
+
+<h2><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>كيف تعمل؟</h2>
+<div class="feats">
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg><div class="ft">ربط مع نظام الشامل</div><div class="fd">قراءة فقط، دون أي تغيير في نظامكم الحالي</div></div>
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg><div class="ft">على جوالك مباشرة</div><div class="fd">رابط واحد يتحدث يوميًا، دون تثبيت تطبيق</div></div>
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><div class="ft">خصوصية كاملة</div><div class="fd">بياناتك لك وحدك، برابط خاص وكلمة مرور</div></div>
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><div class="ft">تعرف الفرع النازل</div><div class="fd">كل صباح: أي فرع نازل ولماذا، دون مكالمات</div></div>
+</div>
+
+<section class="offer">
+<h3>ابدأ بتجربة مجانية</h3>
+<p>فرع واحد لمدة أسبوعين على جوالك، ثم تقرر.<br>دون رسوم إعداد أو ربط.</p>
+<div class="price">50 <small>ريال / شهر للفرع الواحد</small></div>
+<p>الأربعة فروع: 200 ريال شهريًا فقط.<br>وفي حال إضافة مزايا أخرى يكون لها اشتراك مختلف.</p>
+</section>
+
+<footer>منصة متابعة الفروع — نموذج تجريبي لصيدليات النور<br>الأرقام نموذجية للتوضيح</footer>
+</div>
+
+<script>
+var DATA={
+day:{lbl:"مبيعات أمس — كل الفروع",big:"53,890",orders:"852",avg:"63.2",vs:"+6.4%",vsLbl:"عن نفس اليوم الأسبوع الماضي",
+branches:[
+{name:"الفرع الأول",sales:"16,840",orders:"268",avg:"62.8",pct:"+8.1%",share:100},
+{name:"الفرع الثاني",sales:"12,430",orders:"197",avg:"63.1",pct:"+4.6%",share:74},
+{name:"الفرع الثالث",sales:"9,960",orders:"158",avg:"63.0",pct:"-2.3%",share:59,down:true},
+{name:"الفرع الرابع",sales:"14,660",orders:"229",avg:"64.0",pct:"+11.2%",share:87}]},
+month:{lbl:"مبيعات الشهر حتى اليوم — كل الفروع",big:"1,424,600",orders:"22,540",avg:"63.2",vs:"+5.8%",vsLbl:"عن نفس الفترة الشهر الماضي",
+branches:[
+{name:"الفرع الأول",sales:"445,200",orders:"7,089",avg:"62.8",pct:"+7.4%",share:100},
+{name:"الفرع الثاني",sales:"328,600",orders:"5,206",avg:"63.1",pct:"+3.9%",share:74},
+{name:"الفرع الثالث",sales:"263,400",orders:"4,181",avg:"63.0",pct:"-1.8%",share:59,down:true},
+{name:"الفرع الرابع",sales:"387,400",orders:"6,064",avg:"63.9",pct:"+9.6%",share:87}]}
+};
+function render(p){
+var d=DATA[p];
+document.getElementById('heroLbl').textContent=d.lbl;
+document.getElementById('heroBig').textContent=d.big;
+document.getElementById('heroOrders').textContent=d.orders;
+document.getElementById('heroAvg').textContent=d.avg;
+document.getElementById('heroVs').textContent=d.vs;
+document.getElementById('heroVsLbl').textContent=d.vsLbl;
+document.getElementById('btnDay').className=p==='day'?'on':'';
+document.getElementById('btnMonth').className=p==='month'?'on':'';
+var h='';
+d.branches.forEach(function(b){
+h+='<div class="card'+(b.down?' warn':'')+'"><div class="name">'+b.name+'</div>'
++'<span class="pill'+(b.down?' down':'')+'">'+b.pct+'</span>'
++'<div class="bar"><i style="width:'+b.share+'%"></i></div>'
++'<div class="num">'+b.sales+'</div><div class="klbl">المبيعات</div>'
++'<div class="rows"><div><span class="rk">الطلبات</span><span class="rv">'+b.orders+'</span></div>'
++'<div><span class="rk">متوسط الفاتورة</span><span class="rv">'+b.avg+'</span></div></div></div>';
+});
+document.getElementById('branches').innerHTML=h;
+}
+function setPeriod(p){render(p)}
+render('day');
+</script>
+</body>
+</html>
