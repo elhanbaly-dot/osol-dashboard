@@ -1,19 +1,19 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مؤشرات تحصيل الرسوم الدراسية — مجلس الإدارة والملاك</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Calibri,'Segoe UI',Tahoma,Arial,sans-serif;background:#f5f7f6;color:#17352a}
+*{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}body{margin:0;font-family:Calibri,'Segoe UI',Tahoma,Arial,sans-serif;background:#f5f7f6;color:#17352a}
 header{background:linear-gradient(135deg,#0b5d43,#0e7a57);color:#fff;padding:24px 18px 28px;border-radius:0 0 26px 26px;text-align:center}
 h1{margin:0;font-size:31px;font-weight:800}.sub{opacity:.95;margin-top:7px;font-size:17px}
 .wrap{max-width:920px;margin:auto;padding:16px 13px 42px}
 .hero,.card{background:#fff;border-radius:24px;box-shadow:0 4px 18px #00000012;padding:24px 18px;margin-bottom:13px;text-align:center}
-.label{color:#5b7268;font-weight:800;font-size:19px}.big{font-size:58px;font-weight:900;line-height:1.15;color:#0b5d43;margin:6px 0}
+.label{color:#5b7268;font-weight:800;font-size:19px}.big{font-size:clamp(34px,9vw,58px);overflow-wrap:anywhere;font-weight:900;line-height:1.15;color:#0b5d43;margin:6px 0}
 .note{color:#5b7268;font-size:16px;line-height:1.85}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
-.num{font-size:42px;font-weight:900;margin:7px 0}.green{color:#0b7a4b}.amber{color:#b7791f}.teal{color:#0e7a7a}.red{color:#b42318}
+.num{font-size:clamp(28px,7.5vw,42px);overflow-wrap:anywhere;font-weight:900;margin:7px 0}.green{color:#0b7a4b}.amber{color:#b7791f}.teal{color:#0e7a7a}.red{color:#b42318}
 h2{font-size:25px;margin:26px 4px 12px}.bar{height:18px;background:#e6eeea;border-radius:99px;overflow:hidden;margin:14px 0 6px}.fill{height:100%;background:linear-gradient(90deg,#0b7a4b,#19b36b);border-radius:99px}
-.row{display:flex;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px solid #edf2ef;font-size:19px;text-align:right}.row:last-child{border:0}.row b{white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 2px;border-bottom:1px solid #edf2ef;font-size:19px;text-align:right;min-width:0}.row:last-child{border:0}.row span{flex:1 1 auto;min-width:0;overflow-wrap:break-word;line-height:1.6}.row b{flex:0 1 auto;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.5}
 svg{width:25px;height:25px;vertical-align:-6px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .small{color:#63776e;font-size:14.5px;line-height:1.95;text-align:center;margin-top:18px}
-@media(max-width:560px){.big{font-size:45px}.num{font-size:36px}h1{font-size:27px}.row{font-size:17.5px}}
+@media(max-width:560px){h1{font-size:clamp(23px,7vw,27px);line-height:1.5}.sub{font-size:15px}.wrap{padding:12px 10px 36px}.hero,.card{padding:18px 14px;border-radius:20px}.grid{grid-template-columns:1fr}.label{font-size:17px;line-height:1.6}h2{font-size:22px}.row{font-size:16.5px;gap:8px}.row b{font-size:16.5px}.note{font-size:14.5px}} @media(max-width:380px){.row{flex-direction:column;align-items:flex-start;gap:3px}.row b{text-align:right;font-size:19px}}
 @media(prefers-color-scheme:dark){body{background:#101714;color:#e8f2ec}.card,.hero{background:#1a2420}.row{border-color:#2a3831}.bar{background:#2a3831}.big{color:#35c47c}}
 </style></head><body>
 <header><h1>مؤشرات تحصيل الرسوم الدراسية</h1><div class="sub">مجلس الإدارة والملاك · مدارس أجيال المعرفة</div><div class="sub" id="updated">جارٍ التحميل…</div></header>
@@ -29,31 +29,31 @@ fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.jso
  const total=collected+remaining, collectedPct=pct(collected,total);
  // City collected = all collection rounds since 18 Oct (branch split in team sheet) + nothing else; city total derived = that + estimated remaining. Labelled as such.
  const cityCollected=b=>d.rounds.reduce((s,x)=>s+(x.branches[b]||0),0);
- const stageRows=(d.stages||[]).map(s=>`<div class="row"><span>${s.stage}</span><b>${fmt(s.amount)} ريال</b></div>`).join('');
+ const stageRows=(d.stages||[]).map(s=>`<div class="row"><span>${s.stage}</span><b>${fmt(s.amount)}</b></div>`).join('');
  document.getElementById('updated').textContent='آخر تحديث: '+upd.toLocaleDateString('en-GB')+' · تحديث يومي';
  document.getElementById('app').innerHTML=`
  <div class="hero"><div class="label">${icon(I.wallet)} إجمالي المستحقات المسجلة</div>
-  <div class="big">${fmt(total)} ريال</div>
+  <div class="big">${fmt(total)}</div>
   <div class="bar"><div class="fill" style="width:${collectedPct.toFixed(1)}%"></div></div>
   <div class="note">تم تحصيل <b class="green">${collectedPct.toFixed(1)}%</b> من بداية العام الدراسي، والمتبقي للتحصيل <b class="amber">${(100-collectedPct).toFixed(1)}%</b></div></div>
  <div class="grid">
-  <div class="card"><div class="label green">${icon(I.chart)} المحصّل من بداية العام الدراسي</div><div class="num green">${fmt(collected)} ريال</div><div class="note">${collectedPct.toFixed(1)}% من الإجمالي · محدث يوميًا</div></div>
-  <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي للتحصيل</div><div class="num amber">${fmt(remaining)} ريال</div><div class="note">${(100-collectedPct).toFixed(1)}% من الإجمالي · تقديري وفق لقطة بتاريخ ${d.claudeSnapshot.asOf} بعد خصم المحصّل لاحقًا</div></div>
+  <div class="card"><div class="label green">${icon(I.chart)} المحصّل من بداية العام الدراسي</div><div class="num green">${fmt(collected)}</div><div class="note">${collectedPct.toFixed(1)}% من الإجمالي · محدث يوميًا</div></div>
+  <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي للتحصيل</div><div class="num amber">${fmt(remaining)}</div><div class="note">${(100-collectedPct).toFixed(1)}% من الإجمالي · تقديري وفق لقطة بتاريخ ${d.claudeSnapshot.asOf} بعد خصم المحصّل لاحقًا</div></div>
  </div>
  <h2>${icon(I.pin)} المستحقات والتحصيل</h2>
  <div class="grid">
   ${['القويعية','المزاحمية'].map(b=>{const c=cityCollected(b),rem=(oa.branchRemainingEstimated||{})[b]||d.claudeSnapshot.branches[b].debt,t=c+rem;return `<div class="card"><div class="label teal">${b}</div>
-   <div class="row"><span>إجمالي المستحقات</span><b>${fmt(t)} ريال</b></div>
-   <div class="row"><span>المحصّل</span><b class="green">${fmt(c)} ريال</b></div>
-   <div class="row"><span>المتبقي للتحصيل</span><b class="amber">${fmt(rem)} ريال</b></div>
+   <div class="row"><span>إجمالي المستحقات</span><b>${fmt(t)}</b></div>
+   <div class="row"><span>المحصّل</span><b class="green">${fmt(c)}</b></div>
+   <div class="row"><span>المتبقي للتحصيل</span><b class="amber">${fmt(rem)}</b></div>
    <div class="bar"><div class="fill" style="width:${pct(c,t).toFixed(1)}%"></div></div>
    <div class="note">نسبة التحصيل ${pct(c,t).toFixed(1)}% · المحصّل من بداية جولات التحصيل 18 أكتوبر، والمتبقي للتحصيل تقديري</div></div>`}).join('')}
  </div>
  <h2>${icon(I.layers)} المراحل الدراسية</h2>
  <div class="card">
-  <div class="row"><span><b>المرحلة الثانوية — إجمالي مستحقات العام</b></span><b>${fmt(sec.year.total)} ريال</b></div>
-  <div class="row"><span>المرحلة الثانوية — المحصّل</span><b class="green">${fmt(sec.year.collected)} ريال · ${sec.year.pct}%</b></div>
-  <div class="row"><span>المرحلة الثانوية — المتبقي للتحصيل</span><b class="amber">${fmt(sec.year.total-sec.year.collected)} ريال</b></div>
+  <div class="row"><span><b>المرحلة الثانوية — إجمالي مستحقات العام</b></span><b>${fmt(sec.year.total)}</b></div>
+  <div class="row"><span>المرحلة الثانوية — المحصّل</span><b class="green">${fmt(sec.year.collected)} · ${sec.year.pct}%</b></div>
+  <div class="row"><span>المرحلة الثانوية — المتبقي للتحصيل</span><b class="amber">${fmt(sec.year.total-sec.year.collected)}</b></div>
   <div class="row"><span>الصف الثالث الثانوي — المحصّل</span><b>${fmt(sec.grade12.collected)} من ${fmt(sec.grade12.total)} · ${sec.grade12.pct}%</b></div>
   <div class="row"><span>الصفان الأول والثاني الثانوي — المحصّل</span><b>${fmt(sec.grades1011.collected)} من ${fmt(sec.grades1011.total)} · ${sec.grades1011.pct}%</b></div>
   <div class="note">بيانات المرحلة الثانوية وفق لقطة بتاريخ ${sec.asOf}.</div>
