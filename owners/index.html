@@ -69,11 +69,11 @@ fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.jso
  <div class="hero"><div class="label">${icon(I.wallet)} إجمالي المستحقات المسجلة</div>
   <div class="big">${fmt(total)}</div>
   <div class="bar"><div class="fill" style="width:${collectedPct.toFixed(1)}%"></div></div>
-  <div class="note">تم تحصيل <b class="green">${collectedPct.toFixed(1)}%</b> من بداية العام الدراسي، والمتبقي للتحصيل <b class="amber">${(100-collectedPct).toFixed(1)}%</b></div></div>
- <div class="ticker"><span class="tick">نسبة التحصيل <b>${collectedPct.toFixed(1)}%</b></span><span class="tick">المحصّل <b>${fmt(collected)}</b></span><span class="tick">المتبقي للتحصيل <b>${fmt(remaining)}</b></span></div>
+</div>
+
  <div class="grid">
-  <div class="card"><div class="label green">${icon(I.chart)} المحصّل من بداية العام الدراسي</div><div class="num green">${fmt(collected)}</div><div class="note">${collectedPct.toFixed(1)}% من الإجمالي · محدث يوميًا</div></div>
-  <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي للتحصيل</div><div class="num amber">${fmt(remaining)}</div><div class="note">${(100-collectedPct).toFixed(1)}% من الإجمالي · تقديري وفق لقطة بتاريخ ${d.claudeSnapshot.asOf} بعد خصم المحصّل لاحقًا</div></div>
+  <div class="card"><div class="label green">${icon(I.chart)} المحصّل من بداية العام الدراسي</div><div class="num green">${fmt(collected)}</div><div class="note">${collectedPct.toFixed(1)}%</div></div>
+  <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي للتحصيل</div><div class="num amber">${fmt(remaining)}</div><div class="note">${(100-collectedPct).toFixed(1)}%</div></div>
  </div>
  <h2>${icon(I.pin)} المستحقات والتحصيل</h2>
  <div class="grid">
@@ -82,19 +82,19 @@ fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.jso
    <div class="row"><span>المحصّل</span><b class="green">${fmt(c)}</b></div>
    <div class="row"><span>المتبقي للتحصيل</span><b class="amber">${fmt(rem)}</b></div>
    <div class="bar"><div class="fill" style="width:${pct(c,t).toFixed(1)}%"></div></div>
-   <div class="note">نسبة التحصيل ${pct(c,t).toFixed(1)}% · المحصّل من بداية جولات التحصيل 18 أكتوبر، والمتبقي للتحصيل تقديري</div></div>`}).join('')}
+   <div class="note">نسبة التحصيل ${pct(c,t).toFixed(1)}%</div></div>`}).join('')}
  </div>
  <h2>${icon(I.layers)} المراحل الدراسية</h2>
  <div class="board">${stageCards}</div>
- <div class="note" style="text-align:center">إجمالي مستحقات المراحل والمتبقي للتحصيل من تبويبات المراحل في ملفات المحصلين، محدثة يوميًا. محصّل الروضة والابتدائي والمتوسط منذ بداية جولات التحصيل، وبيانات الثانوي من بداية العام الدراسي وفق لقطة بتاريخ ${sec.asOf}.</div>
+
  <h2>${icon(I.cap)} خريجو العام الماضي</h2>
  <div class="card">
   <div class="row"><span><b>إجمالي المستحقات</b></span><b>${fmt(sec.graduates1447.total)}</b></div>
   <div class="row"><span>المحصّل</span><b class="green">${fmt(sec.graduates1447.collected)} · ${sec.graduates1447.pct}%</b></div>
   <div class="row"><span>المتبقي للتحصيل</span><b class="amber">${fmt(sec.graduates1447.total-sec.graduates1447.collected)}</b></div>
   <div class="bar"><div class="fill" style="width:${sec.graduates1447.pct}%"></div></div>
-  <div class="note">نسبة التحصيل ${sec.graduates1447.pct}% · سدد ${sec.graduates1447.paid} من ${sec.graduates1447.students} طالبًا · وفق لقطة بتاريخ ${sec.asOf}.</div>
+  <div class="note">سدد ${sec.graduates1447.paid} من ${sec.graduates1447.students} طالبًا</div>
  </div>
- <div class="small">بيانات إجمالية فقط، دون أسماء محصلين أو طلاب. المحصّل من بداية العام الدراسي محدّث يوميًا من ملفات المحصلين دون إدخال يومي من المحاسب، وملف المحاسب قراءة فقط. المتبقي للتحصيل وبيانات المرحلة الثانوية وفق لقطات موسومة بتاريخها حتى تتوفر بيانات يومية معتمدة لها.</div>`;
+ <div class="small">مدارس أجيال المعرفة</div>`;
 }).catch(()=>{document.getElementById('app').innerHTML='<div class="card">تعذر تحميل البيانات، حدّث الصفحة.</div>'});
 </script></body></html>
