@@ -15,6 +15,24 @@ svg{width:25px;height:25px;vertical-align:-6px;stroke:currentColor;fill:none;str
 .small{color:#63776e;font-size:14.5px;line-height:1.95;text-align:center;margin-top:18px}
 @media(max-width:560px){h1{font-size:clamp(23px,7vw,27px);line-height:1.5}.sub{font-size:15px}.wrap{padding:12px 10px 36px}.hero,.card{padding:18px 14px;border-radius:20px}.grid{grid-template-columns:1fr}.label{font-size:17px;line-height:1.6}h2{font-size:22px}.row{font-size:15px;gap:8px}.row b{font-size:22px}.note{font-size:14.5px}} @media(max-width:380px){.row{flex-direction:column;align-items:flex-start;gap:3px}.row b{text-align:right;font-size:26px}}
 @media(prefers-color-scheme:dark){body{background:#101714;color:#e8f2ec}.card,.hero{background:#1a2420}.row{border-color:#2a3831}.bar{background:#2a3831}.big{color:#35c47c}}
+
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stage{background:linear-gradient(180deg,#fff,#f7fbf9);border:1px solid #e3efe8;border-top:5px solid #0e7a57;border-radius:20px;padding:18px 14px 16px;text-align:center;box-shadow:0 3px 14px #0000000d;position:relative;overflow:hidden}
+.stage:nth-child(2){border-top-color:#0e7a7a}.stage:nth-child(3){border-top-color:#b7791f}.stage:nth-child(4){border-top-color:#0b5d43}
+.stage .sname{font-size:19px;font-weight:900;color:#17352a}
+.stage .spct{display:inline-block;margin:8px 0 4px;background:#e7f5ee;color:#0b7a4b;font-weight:900;border-radius:99px;padding:3px 12px;font-size:17px}
+.stage .sbig{font-size:clamp(27px,7.5vw,40px);font-weight:900;color:#0b7a4b;line-height:1.15;letter-spacing:.3px;overflow-wrap:anywhere}
+.stage .slabel{color:#7a8d84;font-size:13.5px;font-weight:700;margin-top:2px}
+.stage .srow{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #eef3f0;padding:9px 0 0;margin-top:11px;font-size:13.5px;color:#63776e}
+.stage .srow b{font-size:16.5px;color:#17352a;overflow-wrap:anywhere;text-align:left}
+.stage .srow b.amber{color:#b7791f}
+.vbar{height:64px;width:14px;background:#e6eeea;border-radius:99px;margin:12px auto 4px;display:flex;align-items:flex-end;overflow:hidden}
+.vfill{width:100%;background:linear-gradient(0deg,#0b7a4b,#2fbf71);border-radius:99px;min-height:4px}
+.ticker{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
+.tick{background:#0b3d2c;color:#dff5e9;border-radius:14px;padding:10px 16px;font-size:15px;font-weight:700}
+.tick b{color:#fff;font-size:19px}
+@media(max-width:700px){.board{grid-template-columns:1fr 1fr}}
+@media(prefers-color-scheme:dark){.stage{background:#1a2420;border-color:#2a3831}.stage .sname,.stage .srow b{color:#e8f2ec}.vbar{background:#2a3831}}
 </style></head><body>
 <header><h1>مؤشرات تحصيل الرسوم الدراسية</h1><div class="sub">مجلس الإدارة والملاك · مدارس أجيال المعرفة</div><div class="sub" id="updated">جارٍ التحميل…</div></header>
 <div class="wrap" id="app"></div>
@@ -30,23 +48,27 @@ fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.jso
  // City collected = all collection rounds since 18 Oct (branch split in team sheet) + nothing else; city total derived = that + estimated remaining. Labelled as such.
  const cityCollected=b=>d.rounds.reduce((s,x)=>s+(x.branches[b]||0),0);
  const stageSum=re=>(d.stages||[]).filter(x=>re.test(x.stage)).reduce((a,x)=>a+(x.amount||0),0);
- const stageCards=[
+ const stagesRaw=[
   {name:'الروضة',collected:stageSum(/روضة/)},
   {name:'الابتدائي',collected:stageSum(/ابتدائ|إبتدائ/)},
   {name:'المتوسط',collected:stageSum(/متوسط/)},
   {name:'الثانوي',total:sec.year.total,collected:sec.year.collected,pct:sec.year.pct,remaining:sec.year.total-sec.year.collected}
- ].map(x=>`<div class="card"><div class="label teal">${x.name}</div>
-   <div class="row"><span>إجمالي المستحقات</span><b>${x.total?fmt(x.total):'غير متاح بعد'}</b></div>
-   <div class="row"><span>المحصّل</span><b class="green">${fmt(x.collected)}${x.pct?' · '+x.pct+'%':''}</b></div>
-   <div class="row"><span>المتبقي للتحصيل</span><b class="amber">${x.remaining?fmt(x.remaining):'غير متاح بعد'}</b></div>
-   ${x.total?`<div class="bar"><div class="fill" style="width:${x.pct}%"></div></div>`:''}
-  </div>`).join('');
+ ];
+ const stagesCollectedTotal=stagesRaw.reduce((a,x)=>a+x.collected,0);
+ const stageCards=stagesRaw.map(x=>{const share=pct(x.collected,stagesCollectedTotal);const barPct=x.total?x.pct:share;return `<div class="stage"><div class="sname">${x.name}</div>
+   <div><span class="spct">${x.total?x.pct+'%':'حصة '+share.toFixed(1)+'%'}</span></div>
+   <div class="vbar"><div class="vfill" style="height:${Math.max(barPct,3)}%"></div></div>
+   <div class="sbig">${fmt(x.collected)}</div><div class="slabel">المحصّل</div>
+   <div class="srow"><span>إجمالي المستحقات</span><b>${x.total?fmt(x.total):'غير متاح بعد'}</b></div>
+   <div class="srow"><span>المتبقي للتحصيل</span><b class="amber">${x.remaining?fmt(x.remaining):'غير متاح بعد'}</b></div>
+  </div>`}).join('');
  document.getElementById('updated').textContent='آخر تحديث: '+upd.toLocaleDateString('en-GB')+' · تحديث يومي';
  document.getElementById('app').innerHTML=`
  <div class="hero"><div class="label">${icon(I.wallet)} إجمالي المستحقات المسجلة</div>
   <div class="big">${fmt(total)}</div>
   <div class="bar"><div class="fill" style="width:${collectedPct.toFixed(1)}%"></div></div>
   <div class="note">تم تحصيل <b class="green">${collectedPct.toFixed(1)}%</b> من بداية العام الدراسي، والمتبقي للتحصيل <b class="amber">${(100-collectedPct).toFixed(1)}%</b></div></div>
+ <div class="ticker"><span class="tick">نسبة التحصيل <b>${collectedPct.toFixed(1)}%</b></span><span class="tick">المحصّل <b>${fmt(collected)}</b></span><span class="tick">المتبقي للتحصيل <b>${fmt(remaining)}</b></span></div>
  <div class="grid">
   <div class="card"><div class="label green">${icon(I.chart)} المحصّل من بداية العام الدراسي</div><div class="num green">${fmt(collected)}</div><div class="note">${collectedPct.toFixed(1)}% من الإجمالي · محدث يوميًا</div></div>
   <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي للتحصيل</div><div class="num amber">${fmt(remaining)}</div><div class="note">${(100-collectedPct).toFixed(1)}% من الإجمالي · تقديري وفق لقطة بتاريخ ${d.claudeSnapshot.asOf} بعد خصم المحصّل لاحقًا</div></div>
@@ -61,7 +83,7 @@ fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.jso
    <div class="note">نسبة التحصيل ${pct(c,t).toFixed(1)}% · المحصّل من بداية جولات التحصيل 18 أكتوبر، والمتبقي للتحصيل تقديري</div></div>`}).join('')}
  </div>
  <h2>${icon(I.layers)} المراحل الدراسية</h2>
- <div class="grid">${stageCards}</div>
+ <div class="board">${stageCards}</div>
  <div class="note" style="text-align:center">محصّل الروضة والابتدائي والمتوسط منذ بداية جولات التحصيل، وإجمالي مستحقاتها غير متاح بعد في المصادر المعتمدة. بيانات الثانوي من بداية العام الدراسي وفق لقطة بتاريخ ${sec.asOf}.</div>
  <h2>${icon(I.cap)} خريجو العام الماضي</h2>
  <div class="card">
