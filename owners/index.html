@@ -32,37 +32,37 @@ fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.jso
  const stageRows=(d.stages||[]).map(s=>`<div class="row"><span>${s.stage}</span><b>${fmt(s.amount)} ريال</b></div>`).join('');
  document.getElementById('updated').textContent='آخر تحديث: '+upd.toLocaleDateString('en-GB')+' · تحديث يومي';
  document.getElementById('app').innerHTML=`
- <div class="hero"><div class="label">${icon(I.wallet)} لنا برة — إجمالي المبالغ المسجلة</div>
+ <div class="hero"><div class="label">${icon(I.wallet)} إجمالي المستحقات المسجلة</div>
   <div class="big">${fmt(total)} ريال</div>
   <div class="bar"><div class="fill" style="width:${collectedPct.toFixed(1)}%"></div></div>
-  <div class="note">حصلنا منها <b class="green">${collectedPct.toFixed(1)}%</b> من بداية العام الدراسي، والمتبقي <b class="amber">${(100-collectedPct).toFixed(1)}%</b></div></div>
+  <div class="note">تم تحصيل <b class="green">${collectedPct.toFixed(1)}%</b> من بداية العام الدراسي، والمتبقي للتحصيل <b class="amber">${(100-collectedPct).toFixed(1)}%</b></div></div>
  <div class="grid">
-  <div class="card"><div class="label green">${icon(I.chart)} حصلنا من بداية العام</div><div class="num green">${fmt(collected)} ريال</div><div class="note">${collectedPct.toFixed(1)}% من الإجمالي · محدث يوميًا</div></div>
-  <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي لنا برة</div><div class="num amber">${fmt(remaining)} ريال</div><div class="note">${(100-collectedPct).toFixed(1)}% من الإجمالي · تقديري من لقطة ${d.claudeSnapshot.asOf} ناقص المحصّل بعدها</div></div>
+  <div class="card"><div class="label green">${icon(I.chart)} المحصّل من بداية العام الدراسي</div><div class="num green">${fmt(collected)} ريال</div><div class="note">${collectedPct.toFixed(1)}% من الإجمالي · محدث يوميًا</div></div>
+  <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي للتحصيل</div><div class="num amber">${fmt(remaining)} ريال</div><div class="note">${(100-collectedPct).toFixed(1)}% من الإجمالي · تقديري وفق لقطة بتاريخ ${d.claudeSnapshot.asOf} بعد خصم المحصّل لاحقًا</div></div>
  </div>
- <h2>${icon(I.pin)} المدن — لنا كام وحصلنا كام</h2>
+ <h2>${icon(I.pin)} المستحقات والتحصيل حسب المدينة</h2>
  <div class="grid">
   ${['القويعية','المزاحمية'].map(b=>{const c=cityCollected(b),rem=(oa.branchRemainingEstimated||{})[b]||d.claudeSnapshot.branches[b].debt,t=c+rem;return `<div class="card"><div class="label teal">${b}</div>
-   <div class="row"><span>لنا إجمالًا</span><b>${fmt(t)} ريال</b></div>
-   <div class="row"><span>حصلنا</span><b class="green">${fmt(c)} ريال</b></div>
-   <div class="row"><span>المتبقي</span><b class="amber">${fmt(rem)} ريال</b></div>
+   <div class="row"><span>إجمالي المستحقات</span><b>${fmt(t)} ريال</b></div>
+   <div class="row"><span>المحصّل</span><b class="green">${fmt(c)} ريال</b></div>
+   <div class="row"><span>المتبقي للتحصيل</span><b class="amber">${fmt(rem)} ريال</b></div>
    <div class="bar"><div class="fill" style="width:${pct(c,t).toFixed(1)}%"></div></div>
-   <div class="note">نسبة التحصيل ${pct(c,t).toFixed(1)}% · المحصّل من بداية جولات التحصيل 18 أكتوبر، والمتبقي تقديري</div></div>`}).join('')}
+   <div class="note">نسبة التحصيل ${pct(c,t).toFixed(1)}% · المحصّل من بداية جولات التحصيل 18 أكتوبر، والمتبقي للتحصيل تقديري</div></div>`}).join('')}
  </div>
- <h2>${icon(I.layers)} المراحل — لنا كام وحصلنا كام</h2>
+ <h2>${icon(I.layers)} المستحقات والتحصيل حسب المرحلة</h2>
  <div class="card">
-  <div class="row"><span><b>الثانوي — لنا إجمالًا (السنة)</b></span><b>${fmt(sec.year.total)} ريال</b></div>
-  <div class="row"><span>الثانوي — حصلنا</span><b class="green">${fmt(sec.year.collected)} ريال · ${sec.year.pct}%</b></div>
-  <div class="row"><span>الثانوي — المتبقي (السنة)</span><b class="amber">${fmt(sec.year.total-sec.year.collected)} ريال</b></div>
-  <div class="row"><span>ثالث ثانوي — حصلنا</span><b>${fmt(sec.grade12.collected)} من ${fmt(sec.grade12.total)} · ${sec.grade12.pct}%</b></div>
-  <div class="row"><span>أول وثاني ثانوي — حصلنا</span><b>${fmt(sec.grades1011.collected)} من ${fmt(sec.grades1011.total)} · ${sec.grades1011.pct}%</b></div>
-  <div class="note">أرقام الثانوي لقطة ${sec.asOf}.</div>
+  <div class="row"><span><b>المرحلة الثانوية — إجمالي مستحقات العام</b></span><b>${fmt(sec.year.total)} ريال</b></div>
+  <div class="row"><span>المرحلة الثانوية — المحصّل</span><b class="green">${fmt(sec.year.collected)} ريال · ${sec.year.pct}%</b></div>
+  <div class="row"><span>المرحلة الثانوية — المتبقي للتحصيل</span><b class="amber">${fmt(sec.year.total-sec.year.collected)} ريال</b></div>
+  <div class="row"><span>الصف الثالث الثانوي — المحصّل</span><b>${fmt(sec.grade12.collected)} من ${fmt(sec.grade12.total)} · ${sec.grade12.pct}%</b></div>
+  <div class="row"><span>الصفان الأول والثاني الثانوي — المحصّل</span><b>${fmt(sec.grades1011.collected)} من ${fmt(sec.grades1011.total)} · ${sec.grades1011.pct}%</b></div>
+  <div class="note">بيانات المرحلة الثانوية وفق لقطة بتاريخ ${sec.asOf}.</div>
  </div>
  <div class="card">
-  <div class="label">المحصّل حسب المرحلة — من بداية جولات التحصيل</div>
+  <div class="label">المحصّل حسب المرحلة الدراسية — منذ بداية جولات التحصيل</div>
   ${stageRows}
-  <div class="note">إجمالي كل مرحلة (لنا كام) غير متاح بعد لبقية المراحل في المصادر المعتمدة، فلا نعرض رقمًا غير موثّق.</div>
+  <div class="note">إجمالي مستحقات بقية المراحل غير متاح بعد في المصادر المعتمدة، لذا لا يُعرض رقم غير موثّق.</div>
  </div>
- <div class="small">أرقام إجمالية فقط، دون أسماء محصلين أو طلاب. المحصّل من بداية العام محدث يوميًا من ملفات المحصلين دون إدخال يومي من المحاسب، وملف المحاسب قراءة فقط. المتبقي والثانوي لقطات موسومة بتاريخها حتى تتوفر بيانات يومية معتمدة لها.</div>`;
+ <div class="small">بيانات إجمالية فقط، دون أسماء محصلين أو طلاب. المحصّل من بداية العام الدراسي محدّث يوميًا من ملفات المحصلين دون إدخال يومي من المحاسب، وملف المحاسب قراءة فقط. المتبقي للتحصيل وبيانات المرحلة الثانوية وفق لقطات موسومة بتاريخها حتى تتوفر بيانات يومية معتمدة لها.</div>`;
 }).catch(()=>{document.getElementById('app').innerHTML='<div class="card">تعذر تحميل البيانات، حدّث الصفحة.</div>'});
 </script></body></html>
