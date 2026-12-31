@@ -25,23 +25,23 @@ const icon=p=>`<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`;
 const I={chart:'M3 3v18h18M7 15l4-5 3 3 5-7',wallet:'M3 7a2 2 0 0 1 2-2h13v3M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1zM16 14h.01',target:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 12h.01M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z',pin:'M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11zM12 12h.01',layers:'M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5'};
 fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
  const r=d.rounds[d.rounds.length-1], prev=d.rounds[d.rounds.length-2];
- const comp=d.comparison[d.comparison.length-1];
- const yoy=pct(comp.cumThis-comp.cumPrev,comp.cumPrev);
+ const comp=d.comparison.filter(c=>c.thisYear>0).pop(); const oa=d.ownersAuto||{};
+ const ytd=oa.yearToDateAuto||comp.cumThis; const yoy=pct(ytd-comp.cumPrev,comp.cumPrev);
  const debt=d.claudeSnapshot.debtOutstanding, sec=d.secondary;
  const branchTotal=b=>d.rounds.reduce((s,x)=>s+(x.branches[b]||0),0);
  const upd=new Date(d.updatedAt);
  document.getElementById('updated').textContent='آخر تحديث: '+upd.toLocaleDateString('en-GB')+' · تحديث يومي';
  document.getElementById('app').innerHTML=`
- <div class="hero"><div class="label">${icon(I.chart)} المحصّل من بداية العام حتى 17 ديسمبر</div>
-  <div class="big">${fmt(comp.cumThis)} ريال</div>
-  <div class="note">مقابل ${fmt(comp.cumPrev)} ريال العام الماضي · <b class="${yoy<0?'red':'green'}">${yoy.toFixed(1)}%</b></div></div>
+ <div class="hero"><div class="label">${icon(I.chart)} المحصّل من بداية العام — محدث يوميًا</div>
+  <div class="big">${fmt(ytd)} ريال</div>
+  <div class="note">منه ${fmt(oa.periodCollectedDaily)} ريال في الفترة الحالية من 18 ديسمبر، محسوب يوميًا من ملفات المحصلين<br>المعتمد حتى 17 ديسمبر: ${fmt(comp.cumThis)} ريال · مقابل ${fmt(comp.cumPrev)} العام الماضي حتى 17 ديسمبر · <b class="${yoy<0?'red':'green'}">${yoy.toFixed(1)}%</b></div></div>
  <div class="grid">
-  <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي</div><div class="num amber">${fmt(debt)} ريال</div><div class="note">مديونية متبقية · لقطة ${d.claudeSnapshot.asOf}</div></div>
-  <div class="card"><div class="label green">${icon(I.target)} الجولة الحالية</div><div class="num green">${fmt(r.total)} ريال</div><div class="note">${pct(r.total,prev.total).toFixed(1)}% من الجولة السابقة كاملة · حتى 2 يناير 2027</div><div class="bar"><div class="fill" style="width:${Math.min(100,pct(r.total,prev.total))}%"></div></div></div>
+  <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي</div><div class="num amber">${fmt(oa.remainingEstimated||debt)} ريال</div><div class="note">مديونية متبقية تقديرية اليوم · لقطة ${d.claudeSnapshot.asOf} ناقص المحصّل بعدها</div></div>
+  <div class="card"><div class="label green">${icon(I.target)} الجولة الحالية</div><div class="num green">${fmt(oa.periodCollectedDaily||r.total)} ريال</div><div class="note">${pct(oa.periodCollectedDaily||r.total,prev.total).toFixed(1)}% من الجولة السابقة كاملة · حتى 2 يناير 2027</div><div class="bar"><div class="fill" style="width:${Math.min(100,pct(oa.periodCollectedDaily||r.total,prev.total))}%"></div></div></div>
  </div>
  <h2>${icon(I.pin)} القويعية والمزاحمية</h2>
  <div class="grid">
-  ${['القويعية','المزاحمية'].map(b=>`<div class="card"><div class="label teal">${b}</div><div class="num teal">${fmt(r.branches[b])} ريال</div><div class="note">الجولة الحالية · ${pct(r.branches[b],r.total).toFixed(1)}% منها<br>إجمالي الجولات: <b>${fmt(branchTotal(b))} ريال</b><br>المتبقي: <b>${fmt(d.claudeSnapshot.branches[b].debt)} ريال</b> · لقطة ${d.claudeSnapshot.asOf}</div></div>`).join('')}
+  ${['القويعية','المزاحمية'].map(b=>`<div class="card"><div class="label teal">${b}</div><div class="num teal">${fmt((oa.periodBranchesDaily||r.branches)[b])} ريال</div><div class="note">الجولة الحالية · ${pct((oa.periodBranchesDaily||r.branches)[b],oa.periodCollectedDaily||r.total).toFixed(1)}% منها<br>إجمالي الجولات: <b>${fmt(branchTotal(b))} ريال</b><br>المتبقي: <b>${fmt((oa.branchRemainingEstimated||{})[b]||d.claudeSnapshot.branches[b].debt)} ريال</b> تقديري</div></div>`).join('')}
  </div>
  <h2>${icon(I.layers)} المراحل — الثانوي</h2>
  <div class="card">
@@ -53,6 +53,6 @@ fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.jso
   <div class="row"><span>تحقيق المستهدف حتى اليوم</span><b>${sec.targetToDate.pct}%</b></div>
   <div class="note">أرقام الثانوي لقطة ${sec.asOf}.</div>
  </div>
- <div class="small">أرقام إجمالية فقط، دون أسماء محصلين أو طلاب. الجولة الحالية محدثة ${upd.toLocaleDateString('en-GB')}، والمحصّل من بداية العام حتى 17 ديسمبر، والمتبقي والثانوي لقطات موسومة بتاريخها أعلاه حتى تتوفر بيانات يومية معتمدة لها.</div>`;
+ <div class="small">أرقام إجمالية فقط، دون أسماء محصلين أو طلاب. الجولة الحالية محدثة ${upd.toLocaleDateString('en-GB')}، والمحصّل من بداية العام — محدث يوميًا، والمتبقي والثانوي لقطات موسومة بتاريخها أعلاه حتى تتوفر بيانات يومية معتمدة لها.</div>`;
 }).catch(()=>{document.getElementById('app').innerHTML='<div class="card">تعذر تحميل البيانات، حدّث الصفحة.</div>'});
 </script></body></html>
