@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- owners-sheet-v8-20270101 --><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- owners-sheet-v9-20270101 --><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مؤشرات تحصيل الرسوم الدراسية — مجلس الإدارة والملاك</title>
 <style>
 *{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;font-family:Calibri,'Segoe UI',Tahoma,Arial,sans-serif;background:#f5f7f6;color:#17352a}
@@ -72,7 +72,7 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;re
   const label=m.name.startsWith('ديسمبر')?m.name+' حتى 31/12':m.name;
   return `<div class="mrow"><div class="mhead"><span class="mname">${label}</span><span class="mval">${fmt(m.collected)}</span></div><div class="mbar"><div class="mfill${i===d.months.length-1?' cur':''}" style="width:${(m.collected/maxM*100).toFixed(1)}%"></div></div>${meta}</div>`}).join('');
  const stageCards=d.stages.map(x=>`<div class="stage"><div class="sname">${x.name}</div><div><span class="spct">${x.pct}%</span></div><div class="vbar"><div class="vfill" style="height:${Math.max(x.pct,3)}%"></div></div><div class="sbig">${fmt(x.collected)}</div><div class="slabel">المحصّل</div><div class="srow"><span>إجمالي المستحقات</span><b>${fmt(x.total)}</b></div><div class="srow"><span>المتبقي للتحصيل</span><b class="amber">${fmt(x.remaining)}</b></div></div>`).join('');
- document.getElementById('updated').textContent='آخر تحديث للبيانات: '+d.updatedAt+' · بيانات حتى '+d.dataUntil;
+ const _ud=(d.dataUntil||d.updatedAt||'').slice(0,10).split('-'); document.getElementById('updated').textContent='آخر تحديث: '+(_ud.length===3?_ud[2]+'-'+_ud[1]+'-'+_ud[0]:d.dataUntil);
  document.getElementById('app').innerHTML=`
  <div class="hero"><div class="label">${icon(I.wallet)} إجمالي مستحقات طلاب السنة + الخريجين</div><div class="big">${fmt(top.total)}</div><div class="bar"><div class="fill" style="width:${topPct.toFixed(1)}%"></div></div><div class="note">نسبة تحصيل طلاب السنة ${cur.pct}%</div><div class="note">المحصّل من 18/10 والمستحقات هي الرصيد في 18/10</div></div>
  <div class="grid">
