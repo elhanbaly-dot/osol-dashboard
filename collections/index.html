@@ -251,7 +251,7 @@ function render(){
   const cs=D.claudeSnapshot;
   const g=D.roundGoal;
   const pr=D.projection;
-  const comp=D.comparison[D.comparison.length-1];
+  const comp=D.comparison.filter(c=>c.thisYear>0).pop();
   const yoy=comp?(comp.cumThis/comp.cumPrev-1)*100:0;
   const cumPct=cs.debtOutstanding?D.cum25Sheet/cs.debtOutstanding*100:0;
   const sorted=[...cur.collectors].sort((a,b)=>b.amount-a.amount);
@@ -438,7 +438,7 @@ function render(){
     </div></div>`).join('')+
     `<p class="note">${D.nearTier.note} المصدر: ${D.nearTier.source} بتاريخ ${D.nearTier.asOf}.</p>`;
 
-  $('prioryear').innerHTML='<h3>المقارنة بالعام السابق</h3>'+D.comparison.map(c=>{
+  $('prioryear').innerHTML='<h3>المقارنة بالعام السابق</h3>'+D.comparison.filter(c=>c.thisYear>0).map(c=>{
     const d=(c.thisYear/c.prevYear-1)*100;
     return `<div class="row"><span>${c.period}</span>
       <span class="muted">العام السابق ${fmt(c.prevYear)} ريال</span>
