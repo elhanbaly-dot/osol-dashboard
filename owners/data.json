@@ -54,17 +54,17 @@
   }
  ],
  "graduates": {
-  "total": 2319279,
-  "collected": 1232828,
-  "remaining": 1086451,
-  "pct": 53.2,
-  "paid": 169,
-  "students": 194
+  "total": 1768310,
+  "collected": 682859,
+  "remaining": 1082191,
+  "pct": 38.6,
+  "discounts": 3260
  },
  "top": {
-  "total": 10688048,
-  "collected": 2220644,
-  "remaining": 8467404
+  "total": 11148755,
+  "collected": 2569391,
+  "remaining": 8463145,
+  "discounts": 116219
  },
  "months": [
   {
