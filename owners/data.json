@@ -1,0 +1,109 @@
+{
+ "updatedAt": "2026-12-31 22:22",
+ "dataUntil": "2026-12-31",
+ "current": {
+  "total": 8368769,
+  "collected": 987816,
+  "remaining": 7380953,
+  "pct": 11.8
+ },
+ "branches": [
+  {
+   "name": "القويعية",
+   "total": 3108132,
+   "collected": 431459,
+   "remaining": 2676673,
+   "pct": 13.9
+  },
+  {
+   "name": "المزاحمية",
+   "total": 5260637,
+   "collected": 556357,
+   "remaining": 4704280,
+   "pct": 10.6
+  }
+ ],
+ "stages": [
+  {
+   "name": "الروضة",
+   "total": 52975,
+   "collected": 3250,
+   "remaining": 49725,
+   "pct": 6.1
+  },
+  {
+   "name": "الابتدائي",
+   "total": 1928136,
+   "collected": 164077,
+   "remaining": 1764059,
+   "pct": 8.5
+  },
+  {
+   "name": "المتوسط",
+   "total": 1011912,
+   "collected": 95966,
+   "remaining": 915946,
+   "pct": 9.5
+  },
+  {
+   "name": "الثانوي",
+   "total": 5375745,
+   "collected": 724523,
+   "remaining": 4651222,
+   "pct": 13.5
+  }
+ ],
+ "graduates": {
+  "total": 2319279,
+  "collected": 1232828,
+  "remaining": 1086451,
+  "pct": 53.2,
+  "paid": 169,
+  "students": 194
+ },
+ "top": {
+  "total": 10688048,
+  "collected": 2220644,
+  "remaining": 8467404
+ },
+ "months": [
+  {
+   "name": "أغسطس 2026",
+   "collected": 1058760,
+   "prev": 1275275,
+   "estimated": 0
+  },
+  {
+   "name": "سبتمبر 2026",
+   "collected": 770755,
+   "prev": null,
+   "estimated": 666293
+  },
+  {
+   "name": "أكتوبر 2026",
+   "collected": 705736,
+   "prev": null,
+   "estimated": 493357
+  },
+  {
+   "name": "نوفمبر 2026",
+   "collected": 399544,
+   "prev": null,
+   "estimated": 33258
+  },
+  {
+   "name": "ديسمبر 2026",
+   "collected": 687352,
+   "prev": null,
+   "estimated": 2572
+  }
+ ],
+ "ytd": 3622147,
+ "checks": {
+  "branches_total_diff": 0,
+  "branches_collected_diff": 0,
+  "stages_total_diff": -1,
+  "stages_collected_diff": 0,
+  "months_diff": 0
+ }
+}
