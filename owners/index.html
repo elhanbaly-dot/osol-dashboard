@@ -29,7 +29,18 @@ fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.jso
  const total=collected+remaining, collectedPct=pct(collected,total);
  // City collected = all collection rounds since 18 Oct (branch split in team sheet) + nothing else; city total derived = that + estimated remaining. Labelled as such.
  const cityCollected=b=>d.rounds.reduce((s,x)=>s+(x.branches[b]||0),0);
- const stageRows=(d.stages||[]).map(s=>`<div class="row"><span>${s.stage}</span><b>${fmt(s.amount)}</b></div>`).join('');
+ const stageSum=re=>(d.stages||[]).filter(x=>re.test(x.stage)).reduce((a,x)=>a+(x.amount||0),0);
+ const stageCards=[
+  {name:'الروضة',collected:stageSum(/روضة/)},
+  {name:'الابتدائي',collected:stageSum(/ابتدائ|إبتدائ/)},
+  {name:'المتوسط',collected:stageSum(/متوسط/)},
+  {name:'الثانوي',total:sec.year.total,collected:sec.year.collected,pct:sec.year.pct,remaining:sec.year.total-sec.year.collected}
+ ].map(x=>`<div class="card"><div class="label teal">${x.name}</div>
+   <div class="row"><span>إجمالي المستحقات</span><b>${x.total?fmt(x.total):'غير متاح بعد'}</b></div>
+   <div class="row"><span>المحصّل</span><b class="green">${fmt(x.collected)}${x.pct?' · '+x.pct+'%':''}</b></div>
+   <div class="row"><span>المتبقي للتحصيل</span><b class="amber">${x.remaining?fmt(x.remaining):'غير متاح بعد'}</b></div>
+   ${x.total?`<div class="bar"><div class="fill" style="width:${x.pct}%"></div></div>`:''}
+  </div>`).join('');
  document.getElementById('updated').textContent='آخر تحديث: '+upd.toLocaleDateString('en-GB')+' · تحديث يومي';
  document.getElementById('app').innerHTML=`
  <div class="hero"><div class="label">${icon(I.wallet)} إجمالي المستحقات المسجلة</div>
@@ -50,19 +61,8 @@ fetch('../collections/data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.jso
    <div class="note">نسبة التحصيل ${pct(c,t).toFixed(1)}% · المحصّل من بداية جولات التحصيل 18 أكتوبر، والمتبقي للتحصيل تقديري</div></div>`}).join('')}
  </div>
  <h2>${icon(I.layers)} المراحل الدراسية</h2>
- <div class="card">
-  <div class="row"><span><b>المرحلة الثانوية — إجمالي مستحقات العام</b></span><b>${fmt(sec.year.total)}</b></div>
-  <div class="row"><span>المرحلة الثانوية — المحصّل</span><b class="green">${fmt(sec.year.collected)} · ${sec.year.pct}%</b></div>
-  <div class="row"><span>المرحلة الثانوية — المتبقي للتحصيل</span><b class="amber">${fmt(sec.year.total-sec.year.collected)}</b></div>
-  <div class="row"><span>الصف الثالث الثانوي — المحصّل</span><b>${fmt(sec.grade12.collected)} من ${fmt(sec.grade12.total)} · ${sec.grade12.pct}%</b></div>
-  <div class="row"><span>الصفان الأول والثاني الثانوي — المحصّل</span><b>${fmt(sec.grades1011.collected)} من ${fmt(sec.grades1011.total)} · ${sec.grades1011.pct}%</b></div>
-  <div class="note">بيانات المرحلة الثانوية وفق لقطة بتاريخ ${sec.asOf}.</div>
- </div>
- <div class="card">
-  <div class="label">المحصّل حسب المرحلة الدراسية — منذ بداية جولات التحصيل</div>
-  ${stageRows}
-  <div class="note">إجمالي مستحقات بقية المراحل غير متاح بعد في المصادر المعتمدة، لذا لا يُعرض رقم غير موثّق.</div>
- </div>
+ <div class="grid">${stageCards}</div>
+ <div class="note" style="text-align:center">محصّل الروضة والابتدائي والمتوسط منذ بداية جولات التحصيل، وإجمالي مستحقاتها غير متاح بعد في المصادر المعتمدة. بيانات الثانوي من بداية العام الدراسي وفق لقطة بتاريخ ${sec.asOf}.</div>
  <h2>${icon(I.cap)} خريجو العام الماضي</h2>
  <div class="card">
   <div class="row"><span><b>إجمالي المستحقات</b></span><b>${fmt(sec.graduates1447.total)}</b></div>
