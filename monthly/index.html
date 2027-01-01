@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الشهور — مبيعات وبروفت ومشتريات | صيدلية أصول الدواء</title>
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#17352a;--muted:#6b7d74;--line:#e2eae5;--green:#0e7a55;--blue:#175cd3;--amber:#dc6803}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:92px}
+header{background:linear-gradient(135deg,#0b5c40,#0e7a55);color:#fff;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:28px}header p{margin:6px 0 0;opacity:.92;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:14px}
+.toggle{display:flex;background:#e7efea;border-radius:999px;padding:4px;gap:4px;margin-bottom:10px}
+.toggle button{flex:1;border:0;background:transparent;padding:11px 6px;border-radius:999px;font:inherit;font-weight:800;color:var(--muted);cursor:pointer}
+.toggle button.on{background:#fff;color:var(--green);box-shadow:0 1px 5px rgba(0,0,0,.12)}
+.years{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.years button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font:inherit;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap}
+.years button.on{background:var(--ink);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:640px){.cards{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.card .t{color:var(--muted);font-size:13px;font-weight:800}.card .n{font-size:24px;font-weight:800;margin-top:4px}.card .s{color:var(--muted);font-size:12px;margin-top:2px}
+.card.sales .n{color:var(--green)}.card.profit .n{color:var(--blue)}.card.purch .n{color:var(--amber)}
+.wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:18px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#eef4f0;color:var(--muted);font-size:13px}
+td.num{font-weight:800}tr:last-child td{border-bottom:0}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800}
+.b-abc{background:#e7f4ee;color:var(--green)}.b-daftra{background:#f3e8fd;color:#6941c6}.b-dawa{background:#eff8ff;color:var(--blue)}.b-mix{background:#fffaeb;color:var(--amber)}
+.pct{color:var(--muted);font-size:12px;font-weight:700}
+.note{background:#fff;border:1px dashed #c9d8cf;border-radius:16px;padding:13px 15px;color:var(--muted);font-size:14px;line-height:1.9;margin-top:14px}
+.empty{text-align:center;color:var(--muted);padding:36px 10px}
+nav{position:fixed;bottom:0;right:0;left:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px;z-index:5}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-weight:800;padding:10px 4px;border-radius:14px}
+nav a.on{background:#e7f4ee;color:var(--green)}
+</style></head><body>
+<header><h1>📅 الشهور</h1><p>كل شهر على حده: مبيعات وبروفت ومشتريات — وإجمالي السنة فوق. المبالغ بالريال شامل الضريبة.</p><p id="updated"></p></header>
+<main>
+<div class="toggle" id="branchToggle">
+<button data-b="branch1">الفرع الأول</button><button data-b="branch2">الفرع الثاني</button><button data-b="all">الكل</button>
+</div>
+<div class="years" id="years"></div>
+<div class="cards" id="cards"></div>
+<div class="wrap"><table><thead><tr><th>الشهر</th><th>المبيعات</th><th>البروفت</th><th>المشتريات</th><th>المشتريات ÷ المبيعات</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="note">
+<b>المصادر:</b> شهور ABC للفرع الأول (2023-01 حتى 2026-11-09) مبيعات وبروفت فعليان، والمبيعات شاملة الضريبة (قبل الضريبة + الضريبة).
+من 2026-11-09 المبيعات من دوا تك شاملة الضريبة، والبروفت <b>تقديري</b> بهامش 27.8% من شامل الضريبة (هامش ABC الفعلي 2026)، لا يشمل الرواتب والإيجار.
+نوفمبر 2026 للفرع الأول مجمّع: ABC حتى 9 نوفمبر + دوا تك من 9 نوفمبر، وقد يوجد تداخل جزئي في يوم الانتقال 9 نوفمبر نفسه.
+المشتريات: ABC صافي بعد المرتجعات حتى 8 نوفمبر 2026، ثم أوامر شراء دوا تك.
+الفرع الثاني: أول بيع له 10 أغسطس 2026. بياناته قبل دوا تك من <b>دفترة</b> (مبيعات صافية يوليو–8 نوفمبر 2026، وبروفت صافي من قائمة الدخل بالاستحقاق — إيرادها 26,600.50 ريال يختلف قليلًا عن صافي المبيعات 26,129.84)، ومشتريات دفترة من يوليو 2026 (إجمالي 195,158.40 ريال، غير المسدد منها 182,372.12).
+نوفمبر 2026 للفرع الثاني مجمّع: دفترة 1–8 نوفمبر + دوا تك من 9 نوفمبر.
+</div>
+</main>
+<nav><a href="../">🏠 الرئيسية</a><a href="../profit/">💰 الربحية</a><a href="../shortages/">📦 النواقص</a><a class="on" href="./">📅 الشهور</a><a href="../collections/">🧾 التحصيل</a></nav>
+<script>
+const ABC={"2023-01": {"sales": 158767.17, "profit": 50505.41, "orders": 2702}, "2023-02": {"sales": 148071.37, "profit": 46121.99, "orders": 2614}, "2023-03": {"sales": 171469.26, "profit": 52681.88, "orders": 2863}, "2023-04": {"sales": 160486.62, "profit": 46840.72, "orders": 2688}, "2023-05": {"sales": 162517.49, "profit": 47347.47, "orders": 2756}, "2023-06": {"sales": 159876.22, "profit": 44954.93, "orders": 2782}, "2023-07": {"sales": 167220.93, "profit": 45317.9, "orders": 2865}, "2023-08": {"sales": 171763.29, "profit": 44308.74, "orders": 2769}, "2023-09": {"sales": 169103.3, "profit": 44708.67, "orders": 2507}, "2023-10": {"sales": 173587.66, "profit": 46201.95, "orders": 2543}, "2023-11": {"sales": 169150.56, "profit": 40245.02, "orders": 2664}, "2023-12": {"sales": 171117.96, "profit": 39657.69, "orders": 2723}, "2024-01": {"sales": 195426.42, "profit": 45933.21, "orders": 2735}, "2024-02": {"sales": 169910.4, "profit": 39265.78, "orders": 2197}, "2024-03": {"sales": 185845.0, "profit": 40089.57, "orders": 2414}, "2024-04": {"sales": 205941.51, "profit": 44207.62, "orders": 2456}, "2024-05": {"sales": 206935.7, "profit": 46027.64, "orders": 2578}, "2024-06": {"sales": 184649.98, "profit": 42724.37, "orders": 2363}, "2024-07": {"sales": 200764.45, "profit": 44618.46, "orders": 2108}, "2024-08": {"sales": 197782.42, "profit": 45304.84, "orders": 2297}, "2024-09": {"sales": 194966.76, "profit": 45569.94, "orders": 2545}, "2024-10": {"sales": 177085.4, "profit": 43432.53, "orders": 2340}, "2024-11": {"sales": 208677.9, "profit": 53257.23, "orders": 2457}, "2024-12": {"sales": 227389.66, "profit": 66074.81, "orders": 2401}, "2025-01": {"sales": 250703.17, "profit": 75773.47, "orders": 2900}, "2025-02": {"sales": 222141.93, "profit": 64406.59, "orders": 2716}, "2025-03": {"sales": 259134.79, "profit": 72252.1, "orders": 3065}, "2025-04": {"sales": 226059.33, "profit": 60796.42, "orders": 2878}, "2025-05": {"sales": 238660.84, "profit": 65170.99, "orders": 2659}, "2025-06": {"sales": 232007.29, "profit": 60333.64, "orders": 2358}, "2025-07": {"sales": 250198.73, "profit": 65850.5, "orders": 2488}, "2025-08": {"sales": 238510.82, "profit": 65877.66, "orders": 2469}, "2025-09": {"sales": 230767.14, "profit": 67866.18, "orders": 2315}, "2025-10": {"sales": 221984.7, "profit": 63304.68, "orders": 2304}, "2025-11": {"sales": 240262.73, "profit": 70708.63, "orders": 2530}, "2025-12": {"sales": 220910.93, "profit": 64866.61, "orders": 2227}, "2026-01": {"sales": 214362.31, "profit": 58746.08, "orders": 2017}, "2026-02": {"sales": 208333.27, "profit": 58031.66, "orders": 1953}, "2026-03": {"sales": 258058.35, "profit": 74872.82, "orders": 2522}, "2026-04": {"sales": 244058.22, "profit": 69033.49, "orders": 2227}, "2026-05": {"sales": 239674.04, "profit": 66781.99, "orders": 2388}, "2026-06": {"sales": 222644.95, "profit": 58009.01, "orders": 2065}, "2026-07": {"sales": 238248.81, "profit": 64690.48, "orders": 2413}, "2026-08": {"sales": 225549.76, "profit": 62980.27, "orders": 2394}, "2026-09": {"sales": 220671.66, "profit": 62973.18, "orders": 2424}, "2026-10": {"sales": 207622.04, "profit": 58032.34, "orders": 2277}, "2026-11": {"sales": 52343.02, "profit": 13953.09, "orders": 693}};
+const DAFTRA={"2026-07":{"sales":0,"profit":0},"2026-08":{"sales":82.76,"profit":69.36},"2026-09":{"sales":0,"profit":0},"2026-10":{"sales":19610.05,"profit":2737.76},"2026-11":{"sales":6437.03,"profit":1846.94}};
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const fmt=n=>Math.round(Number(n||0)).toLocaleString('en-US');
+const pct=(a,b)=>b? (100*a/b).toFixed(1)+'%':'—';
+let branch='all',year=null,DATA=null;
+const $=id=>document.getElementById(id);
+function monthsData(){
+  const margin=(DATA.profitability&&DATA.profitability.marginOnInclVat)||0.27797;
+  const m={};
+  const get=k=>m[k]||(m[k]={month:k,sales:0,profit:0,purch:0,src:new Set()});
+  if(branch!=='branch2'){ for(const [k,v] of Object.entries(ABC)){const r=get(k);r.sales+=v.sales;r.profit+=v.profit;r.src.add('abc');} }
+  if(branch!=='branch1'){ for(const [k,v] of Object.entries(DAFTRA)){const r=get(k);r.sales+=v.sales;r.profit+=v.profit;r.src.add('daftra');} }
+  for(const s of DATA.sales||[]){ if(branch!=='all'&&s.branchId!==branch)continue; const r=get(s.businessDate.slice(0,7)); r.sales+=s.totalInclVat; r.profit+=s.totalInclVat*margin; r.src.add('dawa'); }
+  for(const p of (DATA.profitability&&DATA.profitability.purchases)||[]){ if(branch!=='all'&&p.branchId!==branch)continue; get(p.month).purch+=p.totalInclVat; }
+  return Object.values(m).filter(r=>r.sales||r.purch).sort((a,b)=>a.month.localeCompare(b.month));
+}
+function render(){
+  document.querySelectorAll('#branchToggle button').forEach(b=>b.classList.toggle('on',b.dataset.b===branch));
+  const all=monthsData(); const years=[...new Set(all.map(r=>r.month.slice(0,4)))].sort().reverse();
+  if(!year||!years.includes(year))year=years[0];
+  $('years').innerHTML=years.map(y=>`<button data-y="${y}" class="${y===year?'on':''}">${y}</button>`).join('');
+  document.querySelectorAll('#years button').forEach(b=>b.onclick=()=>{year=b.dataset.y;render();});
+  const rows=all.filter(r=>r.month.startsWith(year));
+  const tot=rows.reduce((a,r)=>({sales:a.sales+r.sales,profit:a.profit+r.profit,purch:a.purch+r.purch}),{sales:0,profit:0,purch:0});
+  const bname=branch==='branch1'?'الفرع الأول':branch==='branch2'?'الفرع الثاني':'الفرعين';
+  $('cards').innerHTML=`
+   <div class="card sales"><div class="t">مبيعات ${year} — ${bname}</div><div class="n">${fmt(tot.sales)} ر.س</div><div class="s">${rows.length} شهر</div></div>
+   <div class="card profit"><div class="t">بروفت ${year}</div><div class="n">${fmt(tot.profit)} ر.س</div><div class="s">هامش ${pct(tot.profit,tot.sales)}</div></div>
+   <div class="card purch"><div class="t">مشتريات ${year}</div><div class="n">${fmt(tot.purch)} ر.س</div><div class="s">${pct(tot.purch,tot.sales)} من المبيعات</div></div>
+   <div class="card"><div class="t">متوسط الشهر</div><div class="n">${fmt(rows.length?tot.sales/rows.length:0)} ر.س</div><div class="s">مبيعات شهريًا</div></div>`;
+  $('rows').innerHTML=rows.length?rows.map(r=>{
+    const parts=[]; if(r.src.has('abc'))parts.push('ABC فعلي'); if(r.src.has('daftra'))parts.push('دفترة'); if(r.src.has('dawa'))parts.push('دوا تك تقديري');
+    const bcls=parts.length>1?'b-mix':r.src.has('abc')?'b-abc':r.src.has('daftra')?'b-daftra':'b-dawa';
+    const badge=`<span class="badge ${bcls}">${parts.join(' + ')}</span>`;
+    return `<tr><td><b>${MONTHS[+r.month.slice(5,7)-1]} ${r.month.slice(0,4)}</b><br>${badge}</td>
+    <td class="num">${fmt(r.sales)}</td>
+    <td class="num">${fmt(r.profit)}<br><span class="pct">هامش ${pct(r.profit,r.sales)}</span></td>
+    <td class="num">${r.purch?fmt(r.purch):'—'}</td>
+    <td class="num">${pct(r.purch,r.sales)}</td></tr>`;}).join('')
+   :'<tr><td colspan="5" class="empty">لا بيانات لهذه السنة</td></tr>';
+}
+document.querySelectorAll('#branchToggle button').forEach(b=>b.onclick=()=>{branch=b.dataset.b;year=null;render();});
+fetch('../data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d;
+ const t=d.meta&&(d.meta.salesUpdatedAt||d.meta.inventoryUpdatedAt);
+ $('updated').textContent=t?'آخر تحديث: '+new Date(t).toLocaleString('en-GB'):'';
+ render();}).catch(()=>{$('rows').innerHTML='<tr><td colspan="5" class="empty">تعذر تحميل البيانات</td></tr>';});
+</script><script id="muse-countup-v1">
+(function(){
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var RE=/^(\s*)([+-]?)([\d,]+(?:\.\d+)?)(\s*%|\s*ر\.س|\s*ريال|\s*فاتورة|\s*فواتير|\s*طلبات|\s*طلب|\s*أصناف|\s*صنف)?(\s*)$/;
+var SEL='.n,.num,.big,.value,.amount,.sbig,.mval,.pv,.v,.spct,.pct,.count,.hero-num,.stat-num,.kpi-num';
+function fmt(v,dec,comma){
+  var s=Math.abs(v).toFixed(dec);
+  if(comma){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=p.join('.');}
+  return (v<0?'-':'')+s;
+}
+function animate(el,delay){
+  if(el.dataset.cuBusy)return;
+  var finalText=el.textContent;
+  var m=finalText.match(RE);
+  if(!m)return;
+  var raw=m[3],target=parseFloat(raw.replace(/,/g,''));
+  if(!isFinite(target))return;
+  if(m[2]==='-')target=-target;
+  var dec=(raw.split('.')[1]||'').length;
+  var comma=raw.indexOf(',')>-1;
+  var sign=m[2]==='+'?'+':'';
+  var dur=Math.abs(target)>=1000?1600:1100;
+  el.dataset.cuBusy='1';
+  el.textContent=m[1]+sign+fmt(0,dec,comma)+(m[4]||'')+m[5];
+  var start=null;
+  function step(ts){
+    if(start===null)start=ts;
+    var t=Math.min(Math.max((ts-start-delay)/dur,0),1);
+    var eased=1-Math.pow(1-t,4);
+    var v=target*eased;
+    el.textContent=m[1]+(v<0?'':sign)+fmt(v,dec,comma)+(m[4]||'')+m[5];
+    if(t<1)requestAnimationFrame(step);
+    else{el.textContent=finalText;el.dataset.cuDone=finalText;delete el.dataset.cuBusy;if(typeof queued!=='undefined')queued.delete(el);}
+  }
+  requestAnimationFrame(step);
+}
+var io=null;
+if('IntersectionObserver' in window){
+  io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){io.unobserve(en.target);animate(en.target,0);}
+    });
+  },{threshold:.35});
+}
+function eligible(el){
+  if(el.children.length||el.dataset.cuBusy)return false;
+  var txt=el.textContent;
+  if(el.dataset.cuDone===txt)return false;
+  var m=txt.match(RE);
+  if(!m)return false;
+  var raw=m[3],val=parseFloat(raw.replace(/,/g,''));
+  var plain=raw.indexOf(',')<0&&raw.indexOf('.')<0&&!m[4];
+  if(plain&&val>=1900&&val<=2100)return false; /* years */
+  if(plain&&Math.abs(val)<=31)return false; /* dates, ranks, small counts */
+  if(el.matches(SEL))return true;
+  var fs=parseFloat(window.getComputedStyle(el).fontSize)||0;
+  return fs>=15;
+}
+var queue=[],queued=new WeakSet(),scanTimer=null;
+function scan(){
+  scanTimer=null;
+  var els=document.body.querySelectorAll('span,div,td,th,strong,b,p,h1,h2,h3,li');
+  var found=[];
+  els.forEach(function(el){if(eligible(el)&&!queued.has(el))found.push(el);});
+  found.slice(0,80).forEach(function(el,i){
+    queued.add(el);
+    if(io)io.observe(el);else animate(el,Math.min(i,12)*60);
+  });
+}
+function schedule(){if(!scanTimer)scanTimer=setTimeout(scan,60);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule);
+else schedule();
+if('MutationObserver' in window){
+  new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      var t=muts[i].target;
+      var el=t.nodeType===1?t:t.parentElement;
+      if(el&&el.dataset&&el.dataset.cuBusy)continue;
+      schedule();return;
+    }
+  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+})();
+</script>
+</body></html>
