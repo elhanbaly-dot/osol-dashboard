@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تيست برامج السيرفرات الأوفلاين — منصة متابعة الفروع</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Calibri,Arial,sans-serif;background:#f4f7f5;color:#17352b}
+.wrap{max-width:520px;margin:auto;padding:18px 14px 36px}
+.hero{background:linear-gradient(135deg,#0b6b4f,#0a4d3a);color:#fff;border-radius:24px;padding:24px 20px;text-align:center;box-shadow:0 10px 28px rgba(10,77,58,.25)}
+.badge{display:inline-block;background:#ffd34d;color:#5b4300;font-weight:800;border-radius:999px;padding:5px 14px;font-size:14px}
+h1{font-size:27px;margin:14px 0 6px;line-height:1.35}.sub{opacity:.92;font-size:16px;line-height:1.7}
+.card{background:#fff;border-radius:22px;padding:22px 18px;margin-top:16px;text-align:center;box-shadow:0 6px 20px rgba(20,60,45,.08)}
+.label{color:#5c746a;font-size:17px;font-weight:700}.num{font-size:44px;font-weight:900;color:#0b6b4f;margin:8px 0;letter-spacing:.5px;direction:ltr}
+.note{color:#71867d;font-size:15px;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid .num{font-size:27px}
+.profit .num{color:#146c94}.foot{text-align:center;color:#71867d;font-size:14px;line-height:1.8;margin-top:20px}
+@media(max-width:380px){.num{font-size:36px}.grid .num{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">تيست — برامج السيرفرات الأوفلاين</span>
+    <h1>منصة متابعة الفروع</h1>
+    <div class="sub">عرض المالك من الجوال<br>الفرع الأول — أكتوبر 2026<br>البيانات مستخرجة من برنامج ABC على سيرفر داخلي</div>
+  </div>
+
+  <div class="card">
+    <div class="label">مبيعات الفرع شامل الضريبة</div>
+    <div class="num" data-count="207752.01">0</div>
+    <div class="note">ريال — أكتوبر 2026</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="label">المبيعات قبل الضريبة</div>
+      <div class="num" data-count="196175.99">0</div>
+      <div class="note">ريال</div>
+    </div>
+    <div class="card profit">
+      <div class="label">مجمل الربح</div>
+      <div class="num" data-count="58056.27">0</div>
+      <div class="note">ريال — 29.59%</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">متوسط المبيعات اليومي قبل الضريبة</div>
+    <div class="num" data-count="6328">0</div>
+    <div class="note">ريال تقريبًا</div>
+  </div>
+
+  <div class="foot">صفحة تجريبية لعرض شكل التقرير للمالك.<br>المرتجعات مخصومة أصلًا من المبيعات، ومجمل الربح قبل الرواتب والإيجار والمصروفات.</div>
+</div>
+<script>
+document.querySelectorAll('[data-count]').forEach(function(el){
+  var target=parseFloat(el.dataset.count),start=null;
+  function fmt(v){return v.toLocaleString('en-US',{minimumFractionDigits:target%1?2:0,maximumFractionDigits:target%1?2:0});}
+  function step(t){if(!start)start=t;var p=Math.min((t-start)/1400,1);el.textContent=fmt(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);else el.textContent=fmt(target);}
+  requestAnimationFrame(step);
+});
+</script>
+</body>
+</html>
