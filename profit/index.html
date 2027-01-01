@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الربحية — صيدلية أصول الدواء</title>
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#17352a;--muted:#6b7d74;--line:#e2eae5;--green:#0e7a55;--blue:#0f766e;--amber:#d97706;--gold:#b45309;--red:#dc2626}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:96px}
+header{background:linear-gradient(135deg,#064e3b,#0e7a55 55%,#14b8a6);box-shadow:0 6px 18px rgba(6,78,59,.25);color:#fff;padding:20px 18px 16px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:30px}header p{margin:5px 0 0;opacity:.92;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:14px}
+.years{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.years button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 22px;font:inherit;font-size:17px;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap}
+.years button.on{background:var(--ink);color:#fff}
+.toggle{display:flex;background:#e7efea;border-radius:999px;padding:4px;gap:4px;margin-bottom:12px}
+.toggle button{flex:1;border:0;background:transparent;padding:11px 6px;border-radius:999px;font:inherit;font-weight:800;color:var(--muted);cursor:pointer}
+.toggle button.on{background:#fff;color:var(--green);box-shadow:0 1px 5px rgba(0,0,0,.12)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.card{border:1px solid var(--line);border-radius:20px;padding:14px 10px;text-align:center;box-shadow:0 4px 14px rgba(23,53,42,.08)}
+.card.sales{background:linear-gradient(160deg,#ecfdf5,#d1fae5)}.card.purch{background:linear-gradient(160deg,#fffbeb,#fef3c7)}.card.profit{background:linear-gradient(160deg,#f0fdfa,#ccfbf1)}
+.card .ico{line-height:1}.ic{vertical-align:-4px;display:inline-block}.card.sales .ico{color:var(--green)}.card.purch .ico{color:var(--amber)}.card.profit .ico{color:var(--blue)}.legend .ic{width:16px;height:16px;vertical-align:-3px}.month .nums .t .ic{width:15px;height:15px;vertical-align:-2px}.month .nums .t .ic.sales{color:var(--green)}.month .nums .t .ic.purch{color:var(--amber)}.month .nums .t .ic.profit{color:var(--blue)}nav .ic{vertical-align:-4px}header h1 .ic{vertical-align:-3px}
+.card .t{color:var(--muted);font-size:13px;font-weight:800}
+.card .n{font-size:clamp(19px,5.4vw,30px);font-weight:800;margin-top:5px;direction:ltr}
+.card .s{color:var(--muted);font-size:12px;margin-top:3px;font-weight:700}
+.card .avg{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(23,53,42,.18);font-size:12px;font-weight:800;color:var(--muted);line-height:1.7}
+.card .avg b{display:block;font-size:clamp(16px,4.4vw,22px);direction:ltr}
+.card.sales .avg b{color:var(--green)}.card.purch .avg b{color:var(--amber)}.card.profit .avg b{color:var(--blue)}
+.card.sales .n{color:var(--green)}.card.purch .n{color:var(--amber)}.card.profit .n{color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;color:var(--muted);font-size:12.5px;font-weight:700;margin:-4px 0 12px}
+.month{background:#fff;border:1px solid var(--line);border-radius:20px;padding:13px 14px;margin-bottom:9px;cursor:pointer;box-shadow:0 3px 10px rgba(23,53,42,.06);transition:transform .15s}
+.month.up{background:linear-gradient(160deg,#f0fdf4,#fff);border-color:#bbf7d0}
+.month.down{background:linear-gradient(160deg,#fef2f2,#fff);border-color:#fecaca}
+.month.best{border:2px solid #f59e0b;background:linear-gradient(160deg,#fffbeb,#fff7ed);box-shadow:0 6px 18px rgba(245,158,11,.22)}
+.month.cur{border:2px solid var(--green);background:#f2faf6}
+.month.dim{opacity:.42;cursor:default}
+.month .top{display:flex;justify-content:space-between;align-items:center}
+.month .name{font-size:18px;font-weight:800}
+.month .curtag{background:var(--green);color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800}
+.tags{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.besttag{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#451a03;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800}
+.delta{border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;direction:ltr}
+.delta.up{background:#dcfce7;color:#15803d}.delta.down{background:#fee2e2;color:#b91c1c}
+.month .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px;text-align:center}
+.month .nums .t{color:var(--muted);font-size:12px;font-weight:800}
+.month .nums .n{font-size:clamp(16px,4.6vw,22px);font-weight:800;direction:ltr}
+.n.sales{color:var(--green)}.n.purch{color:var(--amber)}.n.profit{color:var(--blue)}
+.detail{display:none;border-top:1px dashed var(--line);margin-top:11px;padding-top:10px;color:var(--muted);font-size:14px;line-height:2}
+.month.open .detail{display:block}
+.detail b{color:var(--ink)}
+.netbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin:4px 0 12px;box-shadow:0 3px 10px rgba(23,53,42,.06)}.netbox h2{margin:0 0 4px;font-size:19px}.netbox .sub{color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.8}.netgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:10px}.netgrid .t{color:var(--muted);font-size:12px;font-weight:800}.netgrid .n{font-size:clamp(16px,4.6vw,23px);font-weight:800;direction:ltr}.n.exp{color:#b91c1c}.n.net{color:var(--green)}.n.net.neg{color:#b91c1c}.yeartable{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}.yeartable th,.yeartable td{padding:7px 4px;border-top:1px solid var(--line);text-align:center}.yeartable td{font-weight:800;direction:ltr}.yeartable th{color:var(--muted)}.note{color:var(--muted);font-size:13px;line-height:1.9;padding:4px 6px}
+.empty{text-align:center;color:var(--muted);padding:36px 10px}
+nav{position:fixed;bottom:0;right:0;left:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));gap:4px;z-index:5}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-weight:800;padding:10px 2px;border-radius:14px;font-size:14px}
+nav a.on{background:#e7f4ee;color:var(--green)}
+</style></head><body>
+<header><h1><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/></svg> الربحية</h1><p>السنة والشهر: مبيعات — مشتريات — بروفت. بالريال شامل الضريبة.</p><p id="updated"></p></header>
+<main>
+<div class="years" id="years"></div>
+<div class="toggle" id="branchToggle">
+<button data-b="branch1">الفرع الأول</button><button data-b="branch2">الفرع الثاني</button><button data-b="all">الفرعين</button>
+</div>
+<div class="cards" id="cards"></div>
+<div class="legend"><span style="color:var(--green)"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> مبيعات</span><span style="color:var(--amber)"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> مشتريات</span><span style="color:var(--blue)"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg> بروفت</span><span style="color:var(--gold)"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> أفضل شهر</span><span>▲ صاعد عن اللي قبله</span><span>▼ نازل عن اللي قبله</span></div>
+<div id="netSection"></div><div id="months"></div>
+<div class="note">اضغط أي شهر للتفاصيل. البروفت قبل 9 نوفمبر 2026 فعلي من ABC (فرع أول) ودفترة (فرع ثانٍ)، وبعده تقديري من دوا تك بهامش 27.8% من المبيعات، والمصروفات وصافي الربح أدناه للفرع الأول من ABC حتى 8 نوفمبر 2026 فقط، بلا مصروفات دوا تك أو دفترة بعد الانتقال. نوفمبر 2026 مجمّع من النظامين وقد يوجد تداخل بسيط في 9 نوفمبر.</div>
+</main>
+<nav><a href="../"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> الرئيسية</a><a class="on" href="./"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/></svg> الربحية</a><a href="../monthly/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> الشهور</a><a href="../shortages/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8A2 2 0 0 0 22 17.87v-3.24a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0L12 13.5Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg> النواقص</a><a href="../collections/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></svg> التحصيل</a></nav>
+<script>
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const fmt=n=>Math.round(Number(n||0)).toLocaleString('en-US');
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—';
+let branch='all',year=null,DATA=null,openMonth=null;
+const $=id=>document.getElementById(id);
+function monthsData(){
+  const margin=(DATA.profitability&&DATA.profitability.marginOnInclVat)||0.27797;
+  const m={};
+  const get=k=>m[k]||(m[k]={month:k,sales:0,profit:0,purch:0,orders:0,exp:0,dep:0,gross:0,src:new Set()});
+  for(const h of (DATA.profitability&&DATA.profitability.historicalSales)||[]){
+    if(branch!=='all'&&h.branchId!==branch)continue;
+    const r=get(h.month); r.sales+=h.totalInclVat||0; r.profit+=h.profit||0; r.orders+=h.orders||0;
+    r.src.add(h.source==='ABC'?'ABC فعلي':'دفترة');
+  }
+  for(const s of DATA.sales||[]){
+    if(branch!=='all'&&s.branchId!==branch)continue;
+    const r=get(s.businessDate.slice(0,7));
+    r.sales+=s.totalInclVat; r.profit+=s.totalInclVat*margin; r.orders+=1; r.src.add('دوا تك تقديري');
+  }
+  for(const p of (DATA.profitability&&DATA.profitability.purchases)||[]){
+    if(branch!=='all'&&p.branchId!==branch)continue;
+    get(p.month).purch+=p.totalInclVat||0;
+  }
+  if(branch!=='branch2')for(const e of (DATA.profitability&&DATA.profitability.expenses)||[]){
+    const r=get(e.month); r.exp+=e.total||0; r.dep+=e.depreciation||0; r.gross+=e.grossProfit||0;
+  }
+  return m;
+}
+function render(){
+  document.querySelectorAll('#branchToggle button').forEach(b=>b.classList.toggle('on',b.dataset.b===branch));
+  const m=monthsData();
+  const years=[...new Set(Object.keys(m).map(k=>k.slice(0,4)))].filter(y=>y>='2023').sort().reverse();
+  if(!year||!years.includes(year))year=years[0];
+  $('years').innerHTML=years.map(y=>`<button data-y="${y}" class="${y===year?'on':''}">${y}</button>`).join('');
+  document.querySelectorAll('#years button').forEach(b=>b.onclick=()=>{year=b.dataset.y;openMonth=null;render();});
+  const rows=[];
+  for(let i=1;i<=12;i++){
+    const k=year+'-'+String(i).padStart(2,'0');
+    rows.push(m[k]||{month:k,sales:0,profit:0,purch:0,orders:0,src:new Set()});
+  }
+  const tot=rows.reduce((a,r)=>({sales:a.sales+r.sales,profit:a.profit+r.profit,purch:a.purch+r.purch}),{sales:0,profit:0,purch:0});
+  const nM=k=>rows.filter(r=>r[k]>0).length;
+  const avg=(v,k)=>nM(k)?fmt(v/nM(k)):'—';
+  const avgLine=(v,k)=>`<div class="avg">المتوسط الشهري<b>${avg(v,k)}</b>ريال / شهر — على ${nM(k)} شهر</div>`;
+  $('cards').innerHTML=`
+   <div class="card sales"><div class="ico"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><div class="t">مبيعات ${year}</div><div class="n">${fmt(tot.sales)}</div><div class="s">ريال</div>${avgLine(tot.sales,'sales')}</div>
+   <div class="card purch"><div class="ico"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></div><div class="t">مشتريات ${year}</div><div class="n">${fmt(tot.purch)}</div><div class="s">${pct(tot.purch,tot.sales)} من المبيعات</div>${avgLine(tot.purch,'purch')}</div>
+   <div class="card profit"><div class="ico"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div><div class="t">بروفت ${year}</div><div class="n">${fmt(tot.profit)}</div><div class="s">هامش ${pct(tot.profit,tot.sales)}</div>${avgLine(tot.profit,'sales')}</div>`;
+  const now=new Date(), curKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const bestSales=Math.max(...rows.map(r=>r.sales));
+
+  const expAll=(DATA.profitability&&DATA.profitability.expenses)||[];
+  if(branch==='branch2'||!expAll.length){
+    $('netSection').innerHTML='<div class="netbox"><h2>المصروفات وصافي الربح</h2><div class="sub">بيانات المصروفات المتاحة حاليًا للفرع الأول من ABC حتى 8 نوفمبر 2026 فقط. اختر الفرع الأول أو الفرعين لعرضها.</div></div>';
+  }else{
+    const yRows=expAll.filter(e=>e.month.startsWith(year));
+    const yExp=yRows.reduce((a,e)=>a+(e.total||0),0), yDep=yRows.reduce((a,e)=>a+(e.depreciation||0),0), yGross=yRows.reduce((a,e)=>a+(e.grossProfit||0),0);
+    const yNet=yGross-yExp-yDep;
+    const yearsNet=[...new Set(expAll.map(e=>e.month.slice(0,4)))].sort().map(y=>{
+      const rr=expAll.filter(e=>e.month.startsWith(y));
+      const ex=rr.reduce((a,e)=>a+(e.total||0),0), dp=rr.reduce((a,e)=>a+(e.depreciation||0),0), gr=rr.reduce((a,e)=>a+(e.grossProfit||0),0);
+      return `<tr><td>${y}${y==='2026'?' *':''}</td><td>${fmt(gr)}</td><td>${fmt(ex+dp)}</td><td style="color:${gr-ex-dp>=0?'var(--green)':'#b91c1c'}">${fmt(gr-ex-dp)}</td></tr>`;}).join('');
+    $('netSection').innerHTML=`<div class="netbox"><h2><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14h6"/><path d="M9 18h4"/></svg> المصروفات وصافي الربح ${year}</h2>
+    <div class="sub">الفرع الأول فقط — ABC حتى 8 نوفمبر 2026. المصروفات مطابقة لميزان المراجعة، وصافي الربح = البروفت الفعلي − المصروفات التشغيلية − الإهلاك. لا يشمل مصروفات ما بعد الانتقال لدوا تك ولا الفرع الثاني.</div>
+    <div class="netgrid">
+      <div><div class="t">بروفت فعلي ABC</div><div class="n profit">${yRows.length?fmt(yGross):'—'}</div></div>
+      <div><div class="t">مصروفات${yDep?' + إهلاك':''}</div><div class="n exp">${yRows.length?fmt(yExp+yDep):'—'}</div></div>
+      <div><div class="t">صافي الربح</div><div class="n net ${yNet<0?'neg':''}">${yRows.length?fmt(yNet):'—'}</div></div>
+    </div>
+    <table class="yeartable"><tr><th>السنة</th><th>بروفت</th><th>مصروفات</th><th>صافي</th></tr>${yearsNet}</table>
+    <div class="sub">* 2026 حتى 8 نوفمبر فقط. 2022 من يونيو (بداية الفرع) وتشمل مصروفات تأسيس وإهلاك 19,896.</div></div>`;
+  }
+  $('months').innerHTML=rows.map((r,i)=>{
+    const prev=i>0?rows[i-1]:null;
+    const delta=(prev&&prev.sales&&r.sales)?(100*(r.sales-prev.sales)/prev.sales):null;
+    const best=r.sales>0&&r.sales===bestSales;
+    const empty=!r.sales&&!r.purch;
+    const cur=r.month===curKey;
+    return `<div class="month ${cur?'cur':''} ${best?'best':delta>0?'up':delta<0?'down':''} ${empty?'dim':''} ${openMonth===r.month?'open':''}" data-m="${r.month}">
+     <div class="top"><span class="name">${MONTHS[+r.month.slice(5,7)-1]}</span><span class="tags">${best?'<span class="besttag"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> أفضل شهر</span>':''}${delta!==null?`<span class="delta ${delta>=0?'up':'down'}">${delta>=0?'▲':'▼'} ${Math.abs(delta).toFixed(1)}%</span>`:''}${cur?'<span class="curtag">الشهر الحالي</span>':''}</span></div>
+     <div class="nums">
+      <div><div class="t"><svg class="ic sales" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> مبيعات</div><div class="n sales">${r.sales?fmt(r.sales):'—'}</div></div>
+      <div><div class="t"><svg class="ic purch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> مشتريات</div><div class="n purch">${r.purch?fmt(r.purch):'—'}</div></div>
+      <div><div class="t"><svg class="ic profit" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg> بروفت</div><div class="n profit">${r.sales?fmt(r.profit):'—'}</div></div>
+     </div>
+     ${empty?'':`<div class="detail">
+       الطلبات: <b>${fmt(r.orders)}</b> &nbsp;•&nbsp; متوسط الفاتورة: <b>${r.orders?fmt(r.sales/r.orders):'—'} ريال</b><br>
+       هامش البروفت: <b>${pct(r.profit,r.sales)}</b> &nbsp;•&nbsp; المشتريات من المبيعات: <b>${pct(r.purch,r.sales)}</b><br>
+       ${r.exp?`مصروفات الفرع الأول ABC: <b>${fmt(r.exp+r.dep)} ريال</b> &nbsp;•&nbsp; صافي الشهر: <b>${fmt(r.gross-r.exp-r.dep)} ريال</b><br>`:''}المصدر: <b>${[...r.src].join(' + ')||'—'}</b>
+     </div>`}
+    </div>`;}).join('');
+  document.querySelectorAll('.month:not(.dim)').forEach(el=>el.onclick=()=>{
+    openMonth=openMonth===el.dataset.m?null:el.dataset.m; render();
+  });
+}
+document.querySelectorAll('#branchToggle button').forEach(b=>b.onclick=()=>{branch=b.dataset.b;openMonth=null;render();});
+fetch('../data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d;
+ const t=d.meta&&(d.meta.salesUpdatedAt||d.meta.inventoryUpdatedAt);
+ $('updated').textContent=t?'آخر تحديث: '+new Date(t).toLocaleString('en-GB'):'';
+ render();}).catch(()=>{$('months').innerHTML='<div class="empty">تعذر تحميل البيانات</div>';});
+</script><script id="muse-countup-v1">
+(function(){
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var RE=/^(\s*)([+-]?)([\d,]+(?:\.\d+)?)(\s*%|\s*ر\.س|\s*ريال|\s*فاتورة|\s*فواتير|\s*طلبات|\s*طلب|\s*أصناف|\s*صنف)?(\s*)$/;
+var SEL='.n,.num,.big,.value,.amount,.sbig,.mval,.pv,.v,.spct,.pct,.count,.hero-num,.stat-num,.kpi-num';
+function fmt(v,dec,comma){
+  var s=Math.abs(v).toFixed(dec);
+  if(comma){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=p.join('.');}
+  return (v<0?'-':'')+s;
+}
+function animate(el,delay){
+  if(el.dataset.cuBusy)return;
+  var finalText=el.textContent;
+  var m=finalText.match(RE);
+  if(!m)return;
+  var raw=m[3],target=parseFloat(raw.replace(/,/g,''));
+  if(!isFinite(target))return;
+  if(m[2]==='-')target=-target;
+  var dec=(raw.split('.')[1]||'').length;
+  var comma=raw.indexOf(',')>-1;
+  var sign=m[2]==='+'?'+':'';
+  var dur=Math.abs(target)>=1000?1600:1100;
+  el.dataset.cuBusy='1';
+  el.textContent=m[1]+sign+fmt(0,dec,comma)+(m[4]||'')+m[5];
+  var start=null;
+  function step(ts){
+    if(start===null)start=ts;
+    var t=Math.min(Math.max((ts-start-delay)/dur,0),1);
+    var eased=1-Math.pow(1-t,4);
+    var v=target*eased;
+    el.textContent=m[1]+(v<0?'':sign)+fmt(v,dec,comma)+(m[4]||'')+m[5];
+    if(t<1)requestAnimationFrame(step);
+    else{el.textContent=finalText;el.dataset.cuDone=finalText;delete el.dataset.cuBusy;if(typeof queued!=='undefined')queued.delete(el);}
+  }
+  requestAnimationFrame(step);
+}
+var io=null;
+if('IntersectionObserver' in window){
+  io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){io.unobserve(en.target);animate(en.target,0);}
+    });
+  },{threshold:.35});
+}
+function eligible(el){
+  if(el.children.length||el.dataset.cuBusy)return false;
+  var txt=el.textContent;
+  if(el.dataset.cuDone===txt)return false;
+  var m=txt.match(RE);
+  if(!m)return false;
+  var raw=m[3],val=parseFloat(raw.replace(/,/g,''));
+  var plain=raw.indexOf(',')<0&&raw.indexOf('.')<0&&!m[4];
+  if(plain&&val>=1900&&val<=2100)return false; /* years */
+  if(plain&&Math.abs(val)<=31)return false; /* dates, ranks, small counts */
+  if(el.matches(SEL))return true;
+  var fs=parseFloat(window.getComputedStyle(el).fontSize)||0;
+  return fs>=15;
+}
+var queue=[],queued=new WeakSet(),scanTimer=null;
+function scan(){
+  scanTimer=null;
+  var els=document.body.querySelectorAll('span,div,td,th,strong,b,p,h1,h2,h3,li');
+  var found=[];
+  els.forEach(function(el){if(eligible(el)&&!queued.has(el))found.push(el);});
+  found.slice(0,80).forEach(function(el,i){
+    queued.add(el);
+    if(io)io.observe(el);else animate(el,Math.min(i,12)*60);
+  });
+}
+function schedule(){if(!scanTimer)scanTimer=setTimeout(scan,60);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule);
+else schedule();
+if('MutationObserver' in window){
+  new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      var t=muts[i].target;
+      var el=t.nodeType===1?t:t.parentElement;
+      if(el&&el.dataset&&el.dataset.cuBusy)continue;
+      schedule();return;
+    }
+  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+})();
+</script>
+</body></html>
