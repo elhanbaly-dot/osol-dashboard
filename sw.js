@@ -1,13 +1,13 @@
 /* Osool Al-Dawaa dashboard PWA service worker.
    Network-first for pages and data so figures stay fresh;
    cache is only an offline fallback. */
-const CACHE = 'osool-pwa-v1';
+const CACHE = 'osool-pwa-v3-logo';
 const SHELL = [
   './',
-  './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './manifest.webmanifest?v=3',
+  './icons/osool-logo-192-v3.png',
+  './icons/osool-logo-512-v3.png',
+  './icons/osool-logo-apple-180-v3.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -32,8 +32,9 @@ self.addEventListener('fetch', (event) => {
 
   const isPage = req.mode === 'navigate';
   const isData = url.pathname.endsWith('/data.json') || url.pathname.endsWith('data.json');
+  const isPwaAsset = url.pathname.endsWith('manifest.webmanifest') || url.pathname.includes('/icons/');
 
-  if (isPage || isData) {
+  if (isPage || isData || isPwaAsset) {
     // Fresh first; fall back to the last cached copy only when offline.
     event.respondWith(
       fetch(req)
@@ -42,14 +43,14 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE).then((cache) => cache.put(isPage ? './' : req, copy));
           return res;
         })
-        .catch(() => caches.match(isPage ? './' : req, { ignoreSearch: true }))
+        .catch(() => caches.match(isPage ? './' : req))
     );
     return;
   }
 
   // Static assets: stale-while-revalidate.
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
+    caches.match(req).then((cached) => {
       const network = fetch(req)
         .then((res) => {
           const copy = res.clone();
