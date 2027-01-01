@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- owners-sheet-v15-20270101 --><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- owners-sheet-v16-20270101 --><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مؤشرات تحصيل الرسوم الدراسية — مجلس الإدارة والملاك</title>
 <style>
 *{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;font-family:Calibri,'Segoe UI',Tahoma,Arial,sans-serif;background:#f5f7f6;color:#17352a}
@@ -67,10 +67,9 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;re
  document.getElementById('updated').textContent='البيانات حتى تاريخ: '+d.dataUntil;
  document.getElementById('app').innerHTML=`
  <div class="hero"><div class="label">${icon(I.wallet)} إجمالي رسوم العام الدراسي الحالي 1448 (2026/2027)</div><div class="big">${fmt(s.totalDue)}</div></div>
- <div class="hero"><div class="label green">${icon(I.chart)} الرسوم المحصّلة من العام الدراسي الحالي</div><div class="big">${fmt(s.collected)}</div><div class="note">من 1/8/2026 إلى 17/10/2026: ${fmt(s.collectedApprox)} ريال (مبلغ تقريبي)<br>من 18/10/2026 حتى تاريخه: ${fmt(s.collectedActual)} ريال (تحصيل فعلي)</div></div>
+ <div class="hero"><div class="label green">${icon(I.chart)} الرسوم المحصّلة من العام الدراسي الحالي</div><div class="big">${fmt(s.collected)}</div><div class="note">من بداية العام الدراسي إلى تاريخ التحديث</div></div>
  <div class="hero"><div class="label">${icon(I.wallet)} الرسوم المتبقية</div><div class="big">${fmt(s.uncollected)}</div><div class="note">الرصيد المتبقي على طلاب العام الحالي، العام الدراسي كاملًا، جميع المراحل</div></div>
  <div class="grid">
-  <div class="card"><div class="label">الخصومات</div><div class="num">${fmt(s.discounts)}</div></div>
   <div class="card"><div class="label">نسبة التحصيل</div><div class="num green">${rate.toFixed(1)}%</div></div>
  </div>
  <h2>المستحقات غير المحصّلة حسب الفصل الدراسي</h2>
