@@ -1,13 +1,13 @@
 /* Osool Al-Dawaa dashboard PWA service worker.
    Network-first for pages and data so figures stay fresh;
    cache is only an offline fallback. */
-const CACHE = 'osool-pwa-v3-logo';
+const CACHE = 'osool-pwa-v4-logo-white';
 const SHELL = [
   './',
-  './manifest.webmanifest?v=3',
-  './icons/osool-logo-192-v3.png',
-  './icons/osool-logo-512-v3.png',
-  './icons/osool-logo-apple-180-v3.png'
+  './manifest.webmanifest?v=4',
+  './icons/osool-logo-white-192-v4.png',
+  './icons/osool-logo-white-512-v4.png',
+  './icons/osool-logo-white-apple-180-v4.png'
 ];
 
 self.addEventListener('install', (event) => {
