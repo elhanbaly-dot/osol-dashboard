@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D7A66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="نواقص أصول">
+<title>نواقص أصول الدواء</title>
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#17352a;--muted:#6b7d74;--line:#e2eae5;--green:#0e7a55;--red:#d92d20;--redbg:#fef3f2;--amber:#dc6803;--amberbg:#fffaeb;--blue:#175cd3;--bluebg:#eff8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:96px}
+header{background:linear-gradient(135deg,#0b5c40,#0e7a55);color:#fff;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:30px}header p{margin:6px 0 0;opacity:.92;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:14px}
+.toggle{display:flex;background:#e7efea;border-radius:999px;padding:4px;gap:4px;margin-bottom:14px}
+.toggle button{flex:1;border:0;background:transparent;padding:13px 6px;border-radius:999px;font:inherit;font-size:17px;font-weight:800;color:var(--muted);cursor:pointer}
+.toggle button.on{background:#fff;color:var(--green);box-shadow:0 1px 5px rgba(0,0,0,.12)}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.card{border:2px solid transparent;border-radius:18px;padding:14px 8px;text-align:center;cursor:pointer;font:inherit}
+.card .n{font-size:30px;font-weight:800;line-height:1.1}.card .t{font-size:14px;font-weight:700}.card .s{font-size:12px;color:var(--muted)}
+.card.red{background:var(--redbg);color:var(--red)}.card.amber{background:var(--amberbg);color:var(--amber)}.card.blue{background:var(--bluebg);color:var(--blue)}
+.card.on{border-color:currentColor}
+.tools{display:flex;gap:8px;margin-bottom:10px}
+input[type=search]{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;background:#fff;min-width:0}
+.copy{border:0;border-radius:14px;padding:12px 14px;font:inherit;font-weight:800;background:var(--green);color:#fff;cursor:pointer;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff}
+.count{color:var(--muted);font-size:14px;margin:4px 2px 10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:9px;display:flex;gap:12px;align-items:center}
+.qty{min-width:54px;text-align:center;border-radius:14px;padding:8px 4px;font-weight:800}
+.qty b{display:block;font-size:22px;line-height:1}.qty span{font-size:11px}
+.q-red{background:var(--redbg);color:var(--red)}.q-amber{background:var(--amberbg);color:var(--amber)}
+.info{flex:1;min-width:0}.name{font-weight:800;word-break:break-word}.meta{color:var(--muted);font-size:13px;margin-top:3px}
+.tag{background:#eef4f0;border-radius:999px;padding:2px 9px;font-weight:700;color:var(--green)}
+.other{color:var(--blue);font-weight:800}
+.more{display:block;width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px;font:inherit;font-weight:800;color:var(--green);cursor:pointer}
+.note{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:13px;margin-top:14px;line-height:1.7}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;font-weight:700}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
+.bottom button{flex:1;max-width:360px;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;cursor:pointer}
+#installBtn{background:var(--green);color:#fff}#notifyBtn{background:#e7efea;color:var(--ink)}
+#toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+<h1>نواقص أصول الدواء</h1>
+<p>لمسؤول المشتريات — نواقص كل فرع على حدة</p>
+<p id="updated">جارٍ تحميل البيانات…</p>
+</header>
+<main>
+<div class="toggle" id="branchToggle">
+<button data-branch="branch1" class="on">الفرع الأول</button>
+<button data-branch="branch2">الفرع الثاني</button>
+</div>
+<div class="cards">
+<button class="card red on" data-mode="le2"><div class="n" id="cLe2">—</div><div class="t">اطلب الآن</div><div class="s">المتبقي 2 أو أقل</div></button>
+<button class="card amber" data-mode="b35"><div class="n" id="cB35">—</div><div class="t">قرب ينفد</div><div class="s">المتبقي 3 إلى 5</div></button>
+<button class="card blue" data-mode="transfer"><div class="n" id="cTr">—</div><div class="t">تحويل</div><div class="s">متوفر بالفرع الآخر</div></button>
+</div>
+<div class="tools">
+<input type="search" id="search" placeholder="ابحث باسم الصنف أو الباركود">
+<button class="copy" id="copyBtn">نسخ القائمة</button>
+</div>
+<div class="chips" id="chips"></div>
+<div class="count" id="count"></div>
+<div id="list"></div>
+<button class="more" id="moreBtn" hidden>عرض المزيد</button>
+<div class="note">الأصناف مرتبة: الدواء أولًا ثم الأقل كمية. «تحويل» يعني الصنف ناقص هنا ومتوفر 10 أو أكثر في الفرع الآخر. ملحوظة: تصدير دوا تك الحالي لا يشمل الأصناف صفر الكمية، فالصنف النافد تمامًا قد لا يظهر حتى يُصدَّر بصفره.</div>
+</main>
+<div class="bottom">
+<button id="installBtn">تثبيت التطبيق</button>
+<button id="notifyBtn">تفعيل التنبيهات</button>
+</div>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const BR={branch1:'الفرع الأول',branch2:'الفرع الثاني'};
+const CAT={medicine:'دواء',cosmetics:'تجميل','medical-cosmotics':'تجميل طبي',babyfood:'أغذية أطفال',diapers:'حفاضات','medical-supplies-and-tools':'مستلزمات طبية',all:'أخرى'};
+let data=null,branch='branch1',mode='le2',cat='all',query='',shown=200;
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400);}
+function rows(){
+  if(!data)return[];
+  let r=data.branches[branch]||[];
+  if(mode==='le2')r=r.filter(x=>x.qty<=2);
+  else if(mode==='b35')r=r.filter(x=>x.qty>=3&&x.qty<=5);
+  else r=r.filter(x=>(x.otherQty||0)>=10);
+  if(cat!=='all')r=r.filter(x=>x.cat===cat);
+  if(query){const q=query.toLowerCase();r=r.filter(x=>x.name.toLowerCase().includes(q)||String(x.sku).includes(q));}
+  return r;
+}
+function render(){
+  if(!data)return;
+  const c=data.counts[branch];
+  $('cLe2').textContent=fmt(c.le2);$('cB35').textContent=fmt(c.b35);$('cTr').textContent=fmt(c.transfer);
+  const keys=['all',...new Set((data.branches[branch]||[]).map(x=>x.cat))];
+  $('chips').innerHTML=keys.map(k=>`<button class="chip ${k===cat?'on':''}" data-cat="${esc(k)}">${k==='all'?'الكل':esc(CAT[k]||k)}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;shown=200;render();});
+  const r=rows();
+  $('count').textContent=`${BR[branch]} — ${fmt(r.length)} صنف`;
+  $('list').innerHTML=r.length?r.slice(0,shown).map(x=>{
+    const other=(x.otherQty!=null&&x.otherQty>=10)?` · <span class="other">في ${BR[branch==='branch1'?'branch2':'branch1']}: ${fmt(x.otherQty)}</span>`:'';
+    return `<div class="row"><div class="qty ${x.qty<=2?'q-red':'q-amber'}"><b>${fmt(x.qty)}</b><span>متبقي</span></div>
+    <div class="info"><div class="name">${esc(x.name)}</div>
+    <div class="meta"><span class="tag">${esc(CAT[x.cat]||x.cat)}</span>${other}</div>
+    <div class="meta">باركود: ${esc(x.sku)}${x.unitCost!=null?' · تكلفة الوحدة: '+fmt(x.unitCost)+' ريال':''}</div></div></div>`;
+  }).join(''):'<div class="empty">لا توجد أصناف مطابقة</div>';
+  $('moreBtn').hidden=r.length<=shown;
+}
+document.querySelectorAll('#branchToggle button').forEach(b=>b.onclick=()=>{
+  branch=b.dataset.branch;shown=200;
+  document.querySelectorAll('#branchToggle button').forEach(x=>x.classList.toggle('on',x===b));render();
+});
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{
+  mode=c.dataset.mode;shown=200;
+  document.querySelectorAll('.card').forEach(x=>x.classList.toggle('on',x===c));render();
+});
+$('search').oninput=e=>{query=e.target.value.trim();shown=200;render();};
+$('moreBtn').onclick=()=>{shown+=200;render();};
+$('copyBtn').onclick=async()=>{
+  const r=rows().slice(0,50);if(!r.length)return;
+  const title=mode==='transfer'?'قائمة تحويل بين الفرعين':'قائمة طلب نواقص';
+  const text=`${title} — ${BR[branch]}\n`+r.map((x,i)=>mode==='transfer'
+    ?`${i+1}. ${x.name} — ${BR[branch]}: ${fmt(x.qty)} ← من الفرع الآخر: ${fmt(x.otherQty)}`
+    :`${i+1}. ${x.name} — المتبقي: ${fmt(x.qty)}`).join('\n');
+  try{await navigator.clipboard.writeText(text);}catch(e){
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+  }
+  toast(`اتنسخ ${fmt(r.length)} صنف`);
+};
+/* Install */
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});
+$('installBtn').onclick=async()=>{
+  if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return;}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  toast(ios?'من Safari: مشاركة ثم إضافة إلى الشاشة الرئيسية':'من قائمة المتصفح: تثبيت التطبيق');
+};
+if(matchMedia('(display-mode: standalone)').matches)$('installBtn').hidden=true;
+/* Local notifications: alert on open when a newer data version arrived.
+   True push while app is closed needs a backend (see plan). */
+$('notifyBtn').onclick=async()=>{
+  if(!('Notification' in window)){toast('التنبيهات غير مدعومة على هذا الجهاز');return;}
+  const p=await Notification.requestPermission();
+  toast(p==='granted'?'تم تفعيل التنبيهات':'لم يتم السماح بالتنبيهات');
+};
+function checkNewData(){
+  if(!data||!('Notification' in window)||Notification.permission!=='granted')return;
+  const key='osool-shortages-seen';
+  const prev=localStorage.getItem(key);
+  if(prev&&prev!==data.updatedAt){
+    const c=data.counts;
+    const body=`الفرع الأول: ${fmt(c.branch1.le2)} اطلب الآن · الفرع الثاني: ${fmt(c.branch2.le2)} اطلب الآن`;
+    if(navigator.serviceWorker&&navigator.serviceWorker.ready)
+      navigator.serviceWorker.ready.then(reg=>reg.showNotification('نواقص أصول الدواء — تحديث جديد',{body,icon:'icons/icon-192.png',dir:'rtl',lang:'ar'}));
+    else new Notification('نواقص أصول الدواء — تحديث جديد',{body,icon:'icons/icon-192.png'});
+  }
+  localStorage.setItem(key,data.updatedAt||'');
+}
+fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
+  data=d;
+  $('updated').textContent='آخر تحديث: '+(d.updatedAt?new Date(d.updatedAt).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'غير معروف')+' · المصدر: دوا تك';
+  render();checkNewData();
+}).catch(()=>{$('updated').textContent='تعذر تحميل البيانات';$('list').innerHTML='<div class="empty">حاول تحديث الصفحة بعد قليل</div>';});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
