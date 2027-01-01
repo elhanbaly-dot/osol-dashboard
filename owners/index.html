@@ -1,5 +1,5 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- owners-sheet-v17-20270101 --><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مؤشرات تحصيل الرسوم الدراسية — مجلس الإدارة والملاك</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- owners-sheet-v18-20270101 --><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b5d43"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="أجيال المعرفة"><link rel="manifest" href="manifest.webmanifest?v=18"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=18"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=18"><title>مؤشرات تحصيل الرسوم الدراسية — مجلس الإدارة والملاك</title>
 <style>
 *{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;font-family:Calibri,'Segoe UI',Tahoma,Arial,sans-serif;background:#f5f7f6;color:#17352a}
 header{background:linear-gradient(135deg,#0b5d43,#0e7a57);color:#fff;padding:24px 18px 28px;border-radius:0 0 26px 26px;text-align:center}
@@ -176,6 +176,28 @@ if('MutationObserver' in window){
     }
   }).observe(document.body,{childList:true,subtree:true,characterData:true});
 }
+})();
+</script>
+<button id="ajyal-install-btn" type="button" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99;background:#0b5d43;color:#fff;border:0;border-radius:999px;padding:14px 26px;font-family:inherit;font-size:17px;font-weight:800;box-shadow:0 8px 24px rgba(11,93,67,.35);cursor:pointer;align-items:center;gap:8px">تثبيت التطبيق</button>
+<div id="ajyal-install-help" style="display:none;position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:99;background:#fff;color:#17352a;border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.9;box-shadow:0 10px 30px rgba(0,0,0,.25);width:min(92vw,420px);text-align:center"></div>
+<script>
+(function(){
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=18').catch(function(){});});}
+  var btn=document.getElementById('ajyal-install-btn'),help=document.getElementById('ajyal-install-help'),deferred=null;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(standalone)return;
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  function showHelp(){
+    help.innerHTML=isIOS?'للتثبيت على آيفون: اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية»، ثم «إضافة».':'للتثبيت: افتح قائمة المتصفح (⋮)، ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+    help.style.display='block';
+  }
+  btn.style.display='flex';
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.style.display='flex';});
+  btn.addEventListener('click',function(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}
+    else showHelp();
+  });
+  window.addEventListener('appinstalled',function(){btn.style.display='none';help.style.display='none';});
 })();
 </script>
 </body></html>
