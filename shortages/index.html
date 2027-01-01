@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>النواقص — صيدلية أصول الدواء</title>
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#17352a;--muted:#6b7d74;--line:#e2eae5;--green:#0e7a55;--red:#d92d20;--redbg:#fef3f2;--amber:#dc6803;--amberbg:#fffaeb;--blue:#175cd3;--bluebg:#eff8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:92px}
+header{background:linear-gradient(135deg,#0b5c40,#0e7a55);color:#fff;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:30px}header p{margin:6px 0 0;opacity:.9;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:14px}
+.toggle{display:flex;background:#e7efea;border-radius:999px;padding:4px;gap:4px;margin-bottom:14px}
+.toggle button{flex:1;border:0;background:transparent;padding:11px 6px;border-radius:999px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+.toggle button.on{background:#fff;color:var(--green);box-shadow:0 1px 5px rgba(0,0,0,.12)}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.card{border:2px solid transparent;border-radius:18px;padding:14px 8px;text-align:center;cursor:pointer;font:inherit}
+.card .n{font-size:30px;font-weight:800;line-height:1.1}.card .t{font-size:14px;font-weight:700}.card .s{font-size:12px;color:var(--muted)}
+.card.red{background:var(--redbg);color:var(--red)}.card.amber{background:var(--amberbg);color:var(--amber)}.card.blue{background:var(--bluebg);color:var(--blue)}
+.card.on{border-color:currentColor}
+.tools{display:flex;gap:8px;margin-bottom:10px}
+input[type=search]{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;background:#fff;min-width:0}
+.copy{border:0;border-radius:14px;padding:12px 14px;font:inherit;font-weight:800;background:var(--green);color:#fff;cursor:pointer;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff}
+.count{color:var(--muted);font-size:14px;margin:4px 2px 10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:9px;display:flex;gap:12px;align-items:center}
+.qty{min-width:52px;text-align:center;border-radius:14px;padding:8px 4px;font-weight:800}
+.qty b{display:block;font-size:22px;line-height:1}.qty span{font-size:11px}
+.q-red{background:var(--redbg);color:var(--red)}.q-amber{background:var(--amberbg);color:var(--amber)}.q-blue{background:var(--bluebg);color:var(--blue)}
+.info{flex:1;min-width:0}.name{font-weight:800;font-size:16px;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:13px;margin-top:3px}
+.tag{display:inline-block;background:#eef4f0;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;color:var(--green)}
+.other{color:var(--blue);font-weight:800}
+.note{background:#fff;border:1px dashed #c9d8cf;border-radius:16px;padding:13px 15px;color:var(--muted);font-size:14px;line-height:1.8;margin-top:14px}
+.empty{text-align:center;color:var(--muted);padding:36px 10px;font-size:17px}
+nav{position:fixed;bottom:0;right:0;left:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px;z-index:5}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-weight:800;padding:10px 4px;border-radius:14px}
+nav a.on{background:#e7f4ee;color:var(--green)}
+.toast{position:fixed;bottom:96px;right:50%;transform:translateX(50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+.toast.show{opacity:1}
+@media(max-width:430px){.card .n{font-size:24px}.card .t{font-size:13px}.name{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📦 النواقص</h1>
+  <p id="updated">جارٍ تحميل المخزون…</p>
+</header>
+<main>
+  <div class="toggle" id="branchToggle">
+    <button data-branch="all">الكل</button>
+    <button data-branch="branch1" class="on">الفرع الأول</button>
+    <button data-branch="branch2">الفرع الثاني</button>
+  </div>
+
+  <div class="cards">
+    <button class="card red on" data-mode="urgent"><div class="n" id="nUrgent">–</div><div class="t">🔴 اطلب دلوقتي</div><div class="s">الكمية ٢ أو أقل</div></button>
+    <button class="card amber" data-mode="soon"><div class="n" id="nSoon">–</div><div class="t">🟠 قرب يخلص</div><div class="s">الكمية ٣ – ٥</div></button>
+    <button class="card blue" data-mode="transfer"><div class="n" id="nTransfer">–</div><div class="t">🔁 حوّل</div><div class="s">موجود في الفرع التاني</div></button>
+  </div>
+
+  <div class="tools">
+    <input type="search" id="search" placeholder="ابحث باسم الصنف أو الباركود…">
+    <button class="copy" id="copyBtn">انسخ قائمة الطلب</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="count" id="count"></div>
+  <div id="list"><div class="empty">جارٍ التحميل…</div></div>
+
+  <div class="note">
+    الترتيب الحالي: الدواء أولًا، ثم الأعلى تكلفة، وحسب الكمية الحالية فقط.
+    سرعة البيع هتتضاف للترتيب لما يبدأ تصدير بنود المبيعات.
+    ملحوظة: الأصناف اللي كميتها صفر مش ظاهرة في ملف المخزون الحالي، فالقائمة دي للأصناف القليلة الموجودة فعلًا.
+  </div>
+</main>
+<nav>
+  <a href="../">🏠 الرئيسية</a>
+  <a href="../profit/">💰 الربحية</a>
+  <a href="./" class="on">📦 النواقص</a>
+  <a href="../collections/">🧾 التحصيل</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const CAT={medicine:'💊 دواء',cosmetics:'🧴 تجميل','medical-cosmotics':'🧴 تجميل طبي',babyfood:'🍼 أغذية أطفال',diapers:'👶 حفاضات','medical-supplies-and-tools':'🩺 مستلزمات طبية',all:'أخرى',services:'خدمات'};
+const BR={branch1:'الفرع الأول',branch2:'الفرع الثاني'};
+let inv=[],branch='branch1',mode='urgent',cat='all',query='';
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function otherQty(r){
+  const o=inv.find(x=>x.sku===r.sku&&x.branchId!==r.branchId);
+  return o?o.qtyOnHand:null;
+}
+function transfers(){
+  const by={};
+  inv.forEach(r=>{(by[r.sku]=by[r.sku]||{})[r.branchId]=r;});
+  const out=[];
+  Object.values(by).forEach(m=>{
+    if(m.branch1&&m.branch2){
+      if(m.branch1.qtyOnHand<=2&&m.branch2.qtyOnHand>=10)out.push({...m.branch1,other:m.branch2.qtyOnHand});
+      if(m.branch2.qtyOnHand<=2&&m.branch1.qtyOnHand>=10)out.push({...m.branch2,other:m.branch1.qtyOnHand});
+    }
+  });
+  return out;
+}
+function sortRows(rows){
+  return rows.sort((a,b)=>
+    ((a.categoryKey==='medicine'?0:1)-(b.categoryKey==='medicine'?0:1))||
+    (a.qtyOnHand-b.qtyOnHand)||((b.unitCost||0)-(a.unitCost||0)));
+}
+function baseRows(){
+  let rows;
+  if(mode==='transfer')rows=transfers();
+  else if(mode==='urgent')rows=inv.filter(r=>r.qtyOnHand<=2).map(r=>({...r,other:otherQty(r)}));
+  else rows=inv.filter(r=>r.qtyOnHand>=3&&r.qtyOnHand<=5).map(r=>({...r,other:otherQty(r)}));
+  if(branch!=='all')rows=rows.filter(r=>r.branchId===branch);
+  return sortRows(rows);
+}
+function visibleRows(){
+  let rows=baseRows();
+  if(cat!=='all')rows=rows.filter(r=>r.categoryKey===cat);
+  if(query){const q=query.toLowerCase();rows=rows.filter(r=>(r.itemName+' '+r.sku).toLowerCase().includes(q));}
+  return rows;
+}
+function counts(){
+  const inB=r=>branch==='all'||r.branchId===branch;
+  $('nUrgent').textContent=fmt(inv.filter(r=>inB(r)&&r.qtyOnHand<=2).length);
+  $('nSoon').textContent=fmt(inv.filter(r=>inB(r)&&r.qtyOnHand>=3&&r.qtyOnHand<=5).length);
+  $('nTransfer').textContent=fmt(transfers().filter(inB).length);
+}
+function chips(){
+  const keys=['all',...new Set(baseRows().map(r=>r.categoryKey))];
+  if(!keys.includes(cat))cat='all';
+  $('chips').innerHTML=keys.map(k=>`<button class="chip ${k===cat?'on':''}" data-cat="${esc(k)}">${k==='all'?'الكل':esc(CAT[k]||k)}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render();});
+}
+function render(){
+  counts();chips();
+  $('copyBtn').textContent=mode==='transfer'?'انسخ قائمة التحويل':'انسخ قائمة الطلب';
+  const rows=visibleRows(),shown=rows.slice(0,200);
+  $('count').textContent=rows.length?`عرض ${fmt(shown.length)} من ${fmt(rows.length)} صنف — الدواء أولًا ثم الأعلى تكلفة`:'';
+  $('list').innerHTML=shown.length?shown.map(r=>{
+    const qcls=mode==='transfer'?'q-blue':(r.qtyOnHand<=2?'q-red':'q-amber');
+    const other=(r.other!=null&&r.other>=10)?` · <span class="other">في ${BR[r.branchId==='branch1'?'branch2':'branch1']}: ${fmt(r.other)}</span>`:'';
+    return `<div class="row"><div class="qty ${qcls}"><b>${fmt(r.qtyOnHand)}</b><span>متبقي</span></div>
+      <div class="info"><div class="name">${esc(r.itemName)}</div>
+      <div class="meta"><span class="tag">${esc(CAT[r.categoryKey]||r.categoryRaw||'')}</span> ${BR[r.branchId]}${other}</div>
+      <div class="meta">تكلفة الوحدة: ${fmt(r.unitCost)} ريال · باركود: ${esc(r.sku)}</div></div></div>`;
+  }).join(''):'<div class="empty">مفيش أصناف مطابقة 🎉</div>';
+}
+document.querySelectorAll('#branchToggle button').forEach(b=>b.onclick=()=>{
+  branch=b.dataset.branch;
+  document.querySelectorAll('#branchToggle button').forEach(x=>x.classList.toggle('on',x===b));render();
+});
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{
+  mode=c.dataset.mode;
+  document.querySelectorAll('.card').forEach(x=>x.classList.toggle('on',x===c));render();
+});
+$('search').oninput=e=>{query=e.target.value.trim();render();};
+$('copyBtn').onclick=async()=>{
+  const rows=visibleRows().slice(0,50);
+  if(!rows.length)return;
+  const title=mode==='transfer'?'قائمة تحويل بين الفرعين':'قائمة طلب نواقص';
+  const where=branch==='all'?'الفرعين':BR[branch];
+  const lines=rows.map((r,i)=>mode==='transfer'
+    ?`${i+1}. ${r.itemName} — ${BR[r.branchId]}: ${fmt(r.qtyOnHand)} ← من ${BR[r.branchId==='branch1'?'branch2':'branch1']}: ${fmt(r.other)}`
+    :`${i+1}. ${r.itemName} — المتبقي: ${fmt(r.qtyOnHand)} (${BR[r.branchId]})`);
+  const text=`${title} — ${where}\n${lines.join('\n')}`;
+  try{await navigator.clipboard.writeText(text);}catch(e){
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+  }
+  $('toast').textContent=`اتنسخ ${fmt(rows.length)} صنف ✅`;
+  $('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200);
+};
+fetch('../data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
+  inv=(d.inventory||[]).filter(r=>r.categoryKey!=='services');
+  const t=d.meta&&d.meta.inventoryUpdatedAt;
+  $('updated').textContent='آخر تحديث للمخزون: '+(t?new Date(t).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'}):'غير معروف');
+  render();
+}).catch(()=>{$('updated').textContent='تعذر تحميل بيانات المخزون';$('list').innerHTML='<div class="empty">حاول تحديث الصفحة بعد شوية</div>';});
+</script>
+<script id="muse-countup-v1">
+(function(){
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var RE=/^(\s*)([+-]?)([\d,]+(?:\.\d+)?)(\s*%|\s*ر\.س|\s*ريال|\s*فاتورة|\s*فواتير|\s*طلبات|\s*طلب|\s*أصناف|\s*صنف)?(\s*)$/;
+var SEL='.n,.num,.big,.value,.amount,.sbig,.mval,.pv,.v,.spct,.pct,.count,.hero-num,.stat-num,.kpi-num';
+function fmt(v,dec,comma){
+  var s=Math.abs(v).toFixed(dec);
+  if(comma){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=p.join('.');}
+  return (v<0?'-':'')+s;
+}
+function animate(el,delay){
+  if(el.dataset.cuBusy)return;
+  var finalText=el.textContent;
+  var m=finalText.match(RE);
+  if(!m)return;
+  var raw=m[3],target=parseFloat(raw.replace(/,/g,''));
+  if(!isFinite(target))return;
+  if(m[2]==='-')target=-target;
+  var dec=(raw.split('.')[1]||'').length;
+  var comma=raw.indexOf(',')>-1;
+  var sign=m[2]==='+'?'+':'';
+  var dur=Math.abs(target)>=1000?1600:1100;
+  el.dataset.cuBusy='1';
+  el.textContent=m[1]+sign+fmt(0,dec,comma)+(m[4]||'')+m[5];
+  var start=null;
+  function step(ts){
+    if(start===null)start=ts;
+    var t=Math.min(Math.max((ts-start-delay)/dur,0),1);
+    var eased=1-Math.pow(1-t,4);
+    var v=target*eased;
+    el.textContent=m[1]+(v<0?'':sign)+fmt(v,dec,comma)+(m[4]||'')+m[5];
+    if(t<1)requestAnimationFrame(step);
+    else{el.textContent=finalText;el.dataset.cuDone=finalText;delete el.dataset.cuBusy;if(typeof queued!=='undefined')queued.delete(el);}
+  }
+  requestAnimationFrame(step);
+}
+var io=null;
+if('IntersectionObserver' in window){
+  io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){io.unobserve(en.target);animate(en.target,0);}
+    });
+  },{threshold:.35});
+}
+function eligible(el){
+  if(el.children.length||el.dataset.cuBusy)return false;
+  var txt=el.textContent;
+  if(el.dataset.cuDone===txt)return false;
+  var m=txt.match(RE);
+  if(!m)return false;
+  var raw=m[3],val=parseFloat(raw.replace(/,/g,''));
+  var plain=raw.indexOf(',')<0&&raw.indexOf('.')<0&&!m[4];
+  if(plain&&val>=1900&&val<=2100)return false; /* years */
+  if(plain&&Math.abs(val)<=31)return false; /* dates, ranks, small counts */
+  if(el.matches(SEL))return true;
+  var fs=parseFloat(window.getComputedStyle(el).fontSize)||0;
+  return fs>=15;
+}
+var queue=[],queued=new WeakSet(),scanTimer=null;
+function scan(){
+  scanTimer=null;
+  var els=document.body.querySelectorAll('span,div,td,th,strong,b,p,h1,h2,h3,li');
+  var found=[];
+  els.forEach(function(el){if(eligible(el)&&!queued.has(el))found.push(el);});
+  found.slice(0,80).forEach(function(el,i){
+    queued.add(el);
+    if(io)io.observe(el);else animate(el,Math.min(i,12)*60);
+  });
+}
+function schedule(){if(!scanTimer)scanTimer=setTimeout(scan,60);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule);
+else schedule();
+if('MutationObserver' in window){
+  new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      var t=muts[i].target;
+      var el=t.nodeType===1?t:t.parentElement;
+      if(el&&el.dataset&&el.dataset.cuBusy)continue;
+      schedule();return;
+    }
+  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+})();
+</script>
+</body>
+</html>
