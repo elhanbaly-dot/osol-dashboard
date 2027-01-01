@@ -35,7 +35,9 @@ h2 svg{width:22px;height:22px;stroke:#0b6b4f;flex:none}
 .pill{display:inline-block;margin:8px 0 4px;background:#e3f2ea;color:#0b6b4f;font-weight:800;border-radius:999px;padding:2px 12px;font-size:15px;white-space:nowrap;direction:ltr}
 .pill.down{background:#fdecec;color:#b3261e}
 .bar{height:8px;background:#e7efeb;border-radius:99px;margin:10px 8px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#0e8a66,#35b58c);border-radius:99px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0e8a66,#35b58c);border-radius:99px;transition:width 1.3s cubic-bezier(.16,1,.3,1)}
+.big,.hero-row .v,.num,.rows .rv,.prow .pv,.pill{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 .num{font-size:clamp(21px,6.2vw,30px);font-weight:800;color:#0b6b4f;white-space:nowrap;direction:ltr;word-break:keep-all}
 .klbl{color:#6b857a;font-size:14px;margin-top:2px}
 .rows{margin-top:10px;border-top:1px solid #eef3f0;padding-top:8px}
@@ -144,6 +146,40 @@ branches:[
 {name:"الفرع الثالث",sales:"263,400",orders:"4,181",avg:"63.0",pct:"-1.8%",share:59,down:true},
 {name:"الفرع الرابع",sales:"387,400",orders:"6,064",avg:"63.9",pct:"+9.6%",share:87}]}
 };
+var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fmtNum(v,dec,comma){var s=Math.abs(v).toFixed(dec);if(comma){var parts=s.split('.');parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=parts.join('.')}return (v<0?'-':'')+s}
+function animateEl(el,delay){
+if(!el||REDUCED)return;
+var finalText=el.textContent.trim();
+var m=finalText.match(/^([+-]?)([\d,]+(?:\.\d+)?)(%?)$/);
+if(!m)return;
+var target=parseFloat(m[2].replace(/,/g,''))*(m[1]==='-'?-1:1);
+var dec=(m[2].split('.')[1]||'').length;
+var comma=m[2].indexOf(',')>-1;
+var sign=m[1]==='+'?'+':'';
+var dur=1500,start=null;
+el.textContent=sign+fmtNum(0,dec,comma)+m[3];
+function step(ts){
+if(start===null)start=ts;
+var t=Math.min((ts-start-delay)/dur,1);
+if(t<0){requestAnimationFrame(step);return}
+var eased=1-Math.pow(1-t,4);
+var v=target*eased;
+el.textContent=(v<0?'':sign)+fmtNum(v,dec,comma)+m[3];
+if(t<1)requestAnimationFrame(step);
+else el.textContent=finalText;
+}
+requestAnimationFrame(step);
+}
+function animateScope(root){
+if(!root)return;
+var els=root.querySelectorAll('.big,.hero-row .v,.num,.rows .rv,.pill');
+els.forEach(function(el,i){animateEl(el,i*70)});
+var bars=root.querySelectorAll('.bar i[data-w]');
+requestAnimationFrame(function(){requestAnimationFrame(function(){
+bars.forEach(function(b){b.style.width=b.getAttribute('data-w')+'%'});
+})});
+}
 function render(p){
 var d=DATA[p];
 document.getElementById('heroLbl').textContent=d.lbl;
@@ -158,15 +194,25 @@ var h='';
 d.branches.forEach(function(b){
 h+='<div class="card'+(b.down?' warn':'')+'"><div class="name">'+b.name+'</div>'
 +'<span class="pill'+(b.down?' down':'')+'">'+b.pct+'</span>'
-+'<div class="bar"><i style="width:'+b.share+'%"></i></div>'
++'<div class="bar"><i data-w="'+b.share+'" style="width:0%"></i></div>'
 +'<div class="num">'+b.sales+'</div><div class="klbl">المبيعات</div>'
 +'<div class="rows"><div><span class="rk">الفواتير</span><span class="rv">'+b.orders+'</span></div>'
 +'<div><span class="rk">متوسط الفاتورة</span><span class="rv">'+b.avg+'</span></div></div></div>';
 });
 document.getElementById('branches').innerHTML=h;
+animateScope(document.querySelector('.hero'));
+animateScope(document.getElementById('branches'));
 }
 function setPeriod(p){render(p)}
 render('day');
+if('IntersectionObserver' in window&&!REDUCED){
+var io=new IntersectionObserver(function(entries){
+entries.forEach(function(en){
+if(en.isIntersecting){animateEl(en.target,0);io.unobserve(en.target)}
+});
+},{threshold:.4});
+document.querySelectorAll('.panel .pv').forEach(function(el){io.observe(el)});
+}
 </script>
 </body>
 </html>
