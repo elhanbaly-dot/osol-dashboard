@@ -1,11 +1,15 @@
 {
- "updatedAt": "2026-12-31 22:22",
  "dataUntil": "2026-12-31",
- "current": {
-  "total": 8368769,
-  "collected": 987816,
-  "remaining": 7380953,
-  "pct": 11.8
+ "summary": {
+  "totalDue": 10940710,
+  "collected": 3446797,
+  "discounts": 112959,
+  "uncollected": 7380954,
+  "collectedApprox": 2231785,
+  "collectedActual": 1215012,
+  "prevBalances": 2330738,
+  "term1": 1983196,
+  "term2": 3067020
  },
  "branches": [
   {
@@ -54,56 +58,9 @@
   }
  ],
  "graduates": {
-  "total": 1768310,
-  "collected": 682859,
-  "remaining": 1082191,
-  "pct": 38.6,
-  "discounts": 3260
- },
- "top": {
-  "total": 9380445,
-  "collected": 1886532,
-  "remaining": 7380954,
-  "discounts": 112959
- },
- "months": [
-  {
-   "name": "أغسطس 2026",
-   "collected": 1058760,
-   "prev": 1275275,
-   "estimated": 0
-  },
-  {
-   "name": "سبتمبر 2026",
-   "collected": 770755,
-   "prev": null,
-   "estimated": 666293
-  },
-  {
-   "name": "أكتوبر 2026",
-   "collected": 705736,
-   "prev": null,
-   "estimated": 493357
-  },
-  {
-   "name": "نوفمبر 2026",
-   "collected": 399544,
-   "prev": null,
-   "estimated": 33258
-  },
-  {
-   "name": "ديسمبر 2026",
-   "collected": 687352,
-   "prev": null,
-   "estimated": 2572
-  }
- ],
- "ytd": 3622147,
- "checks": {
-  "branches_total_diff": 0,
-  "branches_collected_diff": 0,
-  "stages_total_diff": -1,
-  "stages_collected_diff": 0,
-  "months_diff": 0
+  "due": 1201084,
+  "collected": 115633,
+  "discounts": 3260,
+  "remaining": 1082191
  }
 }
