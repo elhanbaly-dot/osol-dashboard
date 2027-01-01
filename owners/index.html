@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- owners-sheet-v16-20270101 --><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- owners-sheet-v17-20270101 --><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مؤشرات تحصيل الرسوم الدراسية — مجلس الإدارة والملاك</title>
 <style>
 *{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;font-family:Calibri,'Segoe UI',Tahoma,Arial,sans-serif;background:#f5f7f6;color:#17352a}
@@ -79,9 +79,11 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;re
   <div class="row"><span>رسوم الفصل الدراسي الثاني</span><b>${fmt(s.term2)}</b></div>
   <div class="note">تحصيلها مرتبط باستمرار الطالب في الفصل الدراسي الثاني</div>
  </div>
- <h2>${icon(I.pin)} المستحقات والتحصيل — من 18/10/2026</h2>
+ <h2>${icon(I.pin)} المستحقات والتحصيل</h2>
  <div class="grid">${d.branches.map(b=>`<div class="card"><div class="label teal">${b.name}</div><div class="row"><span>إجمالي المستحقات</span><b>${fmt(b.total)}</b></div><div class="row"><span>المحصّل</span><b class="green">${fmt(b.collected)}</b></div><div class="row"><span>المتبقي للتحصيل</span><b class="amber">${fmt(b.remaining)}</b></div><div class="bar"><div class="fill" style="width:${b.pct}%"></div></div><div class="note">نسبة التحصيل ${b.pct}%</div></div>`).join('')}</div>
- <h2>${icon(I.layers)} المراحل الدراسية — من 18/10/2026</h2><div class="board">${stageCards}</div>
+ <h2>${icon(I.layers)} المراحل الدراسية</h2><div class="board">${stageCards}</div>
+ <h2>${icon(I.layers)} مدارس البنات</h2>
+ <div class="card">${(d.girls||[]).map(g=>`<div class="row"><span>${g.name}</span><b>${fmt(g.collected)}</b></div><div class="note" style="text-align:right">إجمالي المستحقات ${fmt(g.total)} · نسبة التحصيل ${g.pct}%</div>`).join('')}</div>
  <h2>${icon(I.cap)} الخريجون</h2>
  <div class="card"><div class="label" style="text-align:right">خريجو العام الدراسي 1447 (الصف الثالث الثانوي)</div>
  <div class="row"><span>الرصيد المستحق في 1/8/2026</span><b>${fmt(grad.due)}</b></div>
