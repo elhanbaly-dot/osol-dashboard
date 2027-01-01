@@ -13,6 +13,12 @@
       content="لوحة متابعة صيدلية أصول الدواء — متابعة مبيعات الفرعين، الصيادلة والورديات، المقارنات المالية، المخزون، والتقارير من ملفات دوا تك مباشرة بدون خوادم خارجية."
     />
     <meta name="theme-color" content="#0D7A66" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="أصول الدواء" />
     <title>لوحة متابعة صيدلية أصول الدواء</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -227,6 +233,49 @@ if('MutationObserver' in window){
     }
   }).observe(document.body,{childList:true,subtree:true,characterData:true});
 }
+})();
+</script>
+
+<!-- osool-pwa-install -->
+<style>
+#osool-install-btn{position:fixed;bottom:88px;inset-inline-start:16px;z-index:99999;display:none;align-items:center;gap:8px;background:#0D7A66;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:700 15px 'IBM Plex Sans Arabic',system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.28);cursor:pointer}
+#osool-install-help{position:fixed;inset:auto 16px 88px 16px;z-index:100000;display:none;background:#fff;color:#123;border-radius:16px;padding:18px;font:500 16px/1.9 'IBM Plex Sans Arabic',system-ui,sans-serif;box-shadow:0 10px 32px rgba(0,0,0,.32)}
+#osool-install-help b{color:#0D7A66}
+#osool-install-help button{margin-top:8px;background:#0D7A66;color:#fff;border:0;border-radius:10px;padding:9px 22px;font:700 15px 'IBM Plex Sans Arabic',system-ui,sans-serif;cursor:pointer}
+</style>
+<button id="osool-install-btn" type="button">⬇ تثبيت التطبيق</button>
+<div id="osool-install-help" role="dialog" aria-label="طريقة تثبيت التطبيق"></div>
+<script>
+(function(){
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    });
+  }
+  var btn=document.getElementById('osool-install-btn');
+  var help=document.getElementById('osool-install-help');
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(standalone||!btn) return;
+  var deferred=null;
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  function showHelp(){
+    help.innerHTML=isIOS
+      ? '<b>تثبيت أصول الدواء على الشاشة الرئيسية</b><br>1) اضغط زر المشاركة في أسفل المتصفح.<br>2) اختر «إضافة إلى الشاشة الرئيسية».<br>3) اضغط «إضافة».<br><button type="button" onclick="this.parentElement.style.display=\'none\'">تمام</button>'
+      : '<b>تثبيت أصول الدواء على الشاشة الرئيسية</b><br>1) اضغط قائمة المتصفح (⋮) أعلى الشاشة.<br>2) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>3) اضغط «تثبيت».<br><button type="button" onclick="this.parentElement.style.display=\'none\'">تمام</button>';
+    help.style.display='block';
+  }
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e; btn.style.display='flex';
+  });
+  window.addEventListener('appinstalled',function(){ btn.style.display='none'; help.style.display='none'; });
+  btn.addEventListener('click',function(){
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred=null; btn.style.display='none'; });
+    }else{ showHelp(); }
+  });
+  // iOS never fires beforeinstallprompt; other browsers may take a moment.
+  setTimeout(function(){ if(!standalone) btn.style.display='flex'; }, isIOS?600:2500);
 })();
 </script>
 </body>
