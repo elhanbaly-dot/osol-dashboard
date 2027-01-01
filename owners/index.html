@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- owners-sheet-v12-20270101 --><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- owners-sheet-v13-20270101 --><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مؤشرات تحصيل الرسوم الدراسية — مجلس الإدارة والملاك</title>
 <style>
 *{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;font-family:Calibri,'Segoe UI',Tahoma,Arial,sans-serif;background:#f5f7f6;color:#17352a}
@@ -62,30 +62,38 @@ const pct=(a,b)=>b?(a/b*100):0;
 const icon=p=>`<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`;
 const I={wallet:'M3 7a2 2 0 0 1 2-2h13v3M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1zM16 14h.01',chart:'M3 3v18h18M7 15l4-5 3 3 5-7',pin:'M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11zM12 12h.01',layers:'M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5',cap:'M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5'};
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
- const top=d.top,cur=d.current,grad=d.graduates,topPct=pct(top.collected,top.total);
- const maxM=Math.max(...d.months.map(m=>m.collected));
- const monthRows=d.months.map((m,i)=>{
-  let meta='';
-  if(m.prev)meta=`<div class="mmeta">العام الماضي <b>${fmt(m.prev)}</b> · الفرق <span class="down">${fmt(m.collected-m.prev)} · -17.0%</span></div>`;
-  else if(m.name.startsWith('سبتمبر')||m.name.startsWith('أكتوبر'))meta=`<div class="mmeta">تقديري</div>`;
-  else if(m.name.startsWith('نوفمبر'))meta=`<div class="mmeta">منها <b>${fmt(m.estimated)}</b> تقديري</div>`;
-  const label=m.name.startsWith('ديسمبر')?m.name+' حتى 31/12':m.name;
-  return `<div class="mrow"><div class="mhead"><span class="mname">${label}</span><span class="mval">${fmt(m.collected)}</span></div><div class="mbar"><div class="mfill${i===d.months.length-1?' cur':''}" style="width:${(m.collected/maxM*100).toFixed(1)}%"></div></div>${meta}</div>`}).join('');
+ const s=d.summary,grad=d.graduates,rate=(s.collected/s.totalDue*100);
  const stageCards=d.stages.map(x=>`<div class="stage"><div class="sname">${x.name}</div><div><span class="spct">${x.pct}%</span></div><div class="vbar"><div class="vfill" style="height:${Math.max(x.pct,3)}%"></div></div><div class="sbig">${fmt(x.collected)}</div><div class="slabel">المحصّل</div><div class="srow"><span>إجمالي المستحقات</span><b>${fmt(x.total)}</b></div><div class="srow"><span>المتبقي للتحصيل</span><b class="amber">${fmt(x.remaining)}</b></div></div>`).join('');
- const _ud=(d.dataUntil||d.updatedAt||'').slice(0,10).split('-'); document.getElementById('updated').textContent='آخر تحديث: '+(_ud.length===3?_ud[2]+'-'+_ud[1]+'-'+_ud[0]:d.dataUntil);
+ document.getElementById('updated').textContent='البيانات حتى تاريخ: '+d.dataUntil;
  document.getElementById('app').innerHTML=`
- <div class="hero"><div class="label">${icon(I.wallet)} لهم — طلاب السنة الحالية</div><div class="big">${fmt(top.total)}</div><div class="bar"><div class="fill" style="width:${topPct.toFixed(1)}%"></div></div><div class="note">من بداية العام الدراسي 1/8/2026 · نسبة التحصيل ${topPct.toFixed(1)}%</div></div>
+ <h2>العام الدراسي الحالي 1448</h2>
  <div class="grid">
-  <div class="card"><div class="label green">${icon(I.chart)} اتحصّل — طلاب السنة الحالية</div><div class="num green">${fmt(top.collected)}</div></div>
-  <div class="card"><div class="label amber">${icon(I.wallet)} المتبقي للتحصيل</div><div class="num amber">${fmt(top.remaining)}</div><div class="note">${(top.remaining/top.total*100).toFixed(1)}% · خصومات معتمدة ${fmt(top.discounts)}</div></div>
+  <div class="hero"><div class="label">${icon(I.wallet)} المستحقات غير المحصّلة</div><div class="big">${fmt(s.uncollected)}</div><div class="note">الرصيد المتبقي على طلاب العام الحالي، العام الدراسي كاملًا، جميع المراحل</div></div>
+  <div class="hero"><div class="label green">${icon(I.chart)} إجمالي المبالغ المحصّلة</div><div class="big">${fmt(s.collected)}</div><div class="note">من 1/8/2026 إلى 17/10/2026: ${fmt(s.collectedApprox)} ريال (مبلغ تقريبي)<br>من 18/10/2026 حتى تاريخه: ${fmt(s.collectedActual)} ريال (تحصيل فعلي)</div></div>
  </div>
- <h2>${icon(I.chart)} التحصيل الشهري من بداية العام الدراسي</h2>
- <div class="card">${monthRows}<div class="mrow"><div class="mhead"><span class="mname">إجمالي من بداية العام الدراسي</span><span class="mval">${fmt(d.ytd)}</span></div></div></div>
- <h2>${icon(I.pin)} المستحقات والتحصيل</h2>
+ <div class="grid">
+  <div class="card"><div class="label">إجمالي المستحقات</div><div class="num">${fmt(s.totalDue)}</div></div>
+  <div class="card"><div class="label">الخصومات</div><div class="num">${fmt(s.discounts)}</div></div>
+  <div class="card"><div class="label">نسبة التحصيل</div><div class="num green">${rate.toFixed(1)}%</div></div>
+ </div>
+ <h2>المستحقات غير المحصّلة حسب الفصل الدراسي</h2>
+ <div class="card">
+  <div class="row"><span>أرصدة سابقة قبل العام الحالي</span><b>${fmt(s.prevBalances)}</b></div>
+  <div class="row"><span>رسوم الفصل الدراسي الأول</span><b>${fmt(s.term1)}</b></div>
+  <div class="row"><span>رسوم الفصل الدراسي الثاني</span><b>${fmt(s.term2)}</b></div>
+  <div class="note">تحصيلها مرتبط باستمرار الطالب في الفصل الدراسي الثاني</div>
+ </div>
+ <h2>${icon(I.pin)} المستحقات والتحصيل — من 18/10/2026</h2>
  <div class="grid">${d.branches.map(b=>`<div class="card"><div class="label teal">${b.name}</div><div class="row"><span>إجمالي المستحقات</span><b>${fmt(b.total)}</b></div><div class="row"><span>المحصّل</span><b class="green">${fmt(b.collected)}</b></div><div class="row"><span>المتبقي للتحصيل</span><b class="amber">${fmt(b.remaining)}</b></div><div class="bar"><div class="fill" style="width:${b.pct}%"></div></div><div class="note">نسبة التحصيل ${b.pct}%</div></div>`).join('')}</div>
- <h2>${icon(I.layers)} المراحل الدراسية</h2><div class="board">${stageCards}</div>
- <h2>${icon(I.cap)} الخريجون — قسم مستقل</h2>
- <div class="card"><div class="label" style="text-align:right">خريجو 1447</div><div class="row"><span><b>مديونية الخريجين في 1/8/2026</b></span><b>${fmt(grad.total)}</b></div><div class="row"><span>المحصّل من 1/8/2026</span><b class="green">${fmt(grad.collected)} · ${grad.pct}%</b></div><div class="row"><span>المتبقي للتحصيل</span><b class="amber">${fmt(grad.remaining)}</b></div><div class="row"><span>الخصومات</span><b>${fmt(grad.discounts)}</b></div><div class="bar"><div class="fill" style="width:${grad.pct}%"></div></div><div class="note">المديونية من رصيد نهاية العام 1447 في 31/7/2026</div></div><div class="card"><div class="label" style="text-align:right">خريجو ما قبل 1447</div><div class="note">تُضاف بياناتهم لاحقًا</div></div>
+ <h2>${icon(I.layers)} المراحل الدراسية — من 18/10/2026</h2><div class="board">${stageCards}</div>
+ <h2>${icon(I.cap)} الخريجون</h2>
+ <div class="card"><div class="label" style="text-align:right">خريجو العام الدراسي 1447 (الصف الثالث الثانوي)</div>
+ <div class="row"><span>الرصيد المستحق في 1/8/2026</span><b>${fmt(grad.due)}</b></div>
+ <div class="row"><span>المبالغ المحصّلة منذ 1/8/2026</span><b class="green">${fmt(grad.collected)}</b></div>
+ <div class="row"><span>الخصومات</span><b>${fmt(grad.discounts)}</b></div>
+ <div class="row"><span>الرصيد المتبقي</span><b class="amber">${fmt(grad.remaining)}</b></div>
+ <div class="note">أرصدة الخريجين مستقلة، وغير مشمولة في أرقام العام الدراسي الحالي</div></div>
+ <div class="card"><div class="label" style="text-align:right">خريجو ما قبل 1447</div><div class="note">تُضاف بياناتهم لاحقًا</div></div>
  <div class="small">مدارس أجيال المعرفة</div>`;
 }).catch(()=>{document.getElementById('app').innerHTML='<div class="card">تعذر تحميل البيانات، حدّث الصفحة.</div>'});
 </script><script id="muse-countup-v1">
