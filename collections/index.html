@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحصيل — مدارس أجيال المعرفة</title>
+<style>
+:root{
+  --bg:#f3f6f7;--card:#fff;--text:#14242e;--muted:#687985;--border:#dfe8eb;
+  --green:#0e7c66;--green2:#0a5f4f;--gold:#b8860b;--amber:#c47b12;--red:#b42318;
+  --blue:#2563a8;--teal:#0f766e;--soft-green:#e7f4f0;--soft-gold:#fff4d6;--soft-red:#fdecea;--soft-blue:#eaf2fa;
+  --shadow:0 8px 24px rgba(20,36,46,.07)
+}
+[data-theme=dark]{--bg:#0d161d;--card:#16232d;--text:#eef5f7;--muted:#a5b6c0;--border:#273a47;--soft-green:#12342d;--soft-gold:#3a2f12;--soft-red:#3b1d1a;--soft-blue:#172f47;--shadow:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Calibri,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.wrap{max-width:1040px;margin:auto;padding:18px 14px 28px}
+.hero{background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;border-radius:22px;padding:22px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.hero h1{margin:0;font-size:30px;line-height:1.25}
+.hero .sub{opacity:.92;margin-top:5px;font-size:15px}
+.hero .updated{opacity:.85;font-size:13px;margin-top:8px}
+button{font:inherit;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:11px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.section{margin-top:24px;scroll-margin-top:14px}
+.section-head{display:flex;align-items:center;gap:9px;margin:0 2px 11px}
+.section-head h2{font-size:20px;margin:0}
+.section-head .hint{color:var(--muted);font-size:13px;margin-inline-start:auto}
+.icon{width:22px;height:22px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:17px;box-shadow:var(--shadow)}
+.kpi{position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:var(--accent,var(--green))}
+.kpi .label{display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:700;font-size:14px}
+.kpi .label .icon{width:19px;height:19px;color:var(--accent,var(--green))}
+.kpi .value{font-size:29px;font-weight:800;margin-top:9px;line-height:1.2}
+.kpi .detail{color:var(--muted);font-size:13px;line-height:1.65;margin-top:5px}
+.progress{height:9px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:11px}
+.progress i{display:block;height:100%;border-radius:99px;background:var(--accent,var(--green))}
+.insights{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.insight{display:flex;gap:12px;align-items:flex-start}
+.insight .badge{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--soft-green);color:var(--green);flex:0 0 auto}
+.insight.warn .badge{background:var(--soft-red);color:var(--red)}
+.insight.gold .badge{background:var(--soft-gold);color:var(--gold)}
+.insight.blue .badge{background:var(--soft-blue);color:var(--blue)}
+.insight h3{margin:0 0 4px;font-size:16px}
+.insight p{margin:0;color:var(--muted);line-height:1.7;font-size:14px}
+.insight b{color:var(--text)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}
+.row-main{flex:1;min-width:0}
+.amount{font-weight:800;white-space:nowrap}
+.muted{color:var(--muted);font-size:12.5px;line-height:1.65}
+.bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.rank{width:29px;height:29px;border-radius:50%;background:#edf2f4;color:#40525e;display:inline-grid;place-items:center;font-weight:800;margin-inline-end:8px;vertical-align:middle}
+[data-theme=dark] .rank{background:#223746;color:#dbe7ed}
+.top1{background:linear-gradient(90deg,var(--soft-gold),transparent);border-radius:13px;padding-inline:10px}
+.top1 .rank{background:var(--gold);color:#fff}.top2 .rank{background:#8b98a3;color:#fff}.top3 .rank{background:#b87333;color:#fff}
+.medal{color:var(--gold);font-weight:800;font-size:12px}
+.branch-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.branch h3{margin:0 0 8px;font-size:19px}
+.branch .big{font-size:27px;font-weight:800}
+.compare{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center}
+.compare .vs{width:42px;height:42px;border-radius:50%;background:var(--soft-green);color:var(--green);display:grid;place-items:center;font-weight:800}
+details{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:4px 17px;box-shadow:var(--shadow);margin-top:12px}
+summary{cursor:pointer;font-weight:800;font-size:17px;padding:14px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";float:left;color:var(--green)}
+details[open] summary:after{content:"−"}
+svg.chart{width:100%;height:auto}
+.up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}
+.note{color:var(--muted);font-size:12.5px;line-height:1.8}
+.copy{background:var(--green);border-color:var(--green);color:#fff;font-weight:800;padding:11px 18px}
+.bottomnav{position:fixed;bottom:0;right:0;left:0;z-index:50;display:flex;background:var(--card);border-top:1px solid var(--border);padding:7px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px rgba(0,0,0,.08)}
+.bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:12px;font-weight:800}
+.bottomnav a.active{color:var(--green);background:var(--soft-green)}
+.bottomnav .icon{width:21px;height:21px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}.insights{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .wrap{padding:12px 10px 24px}.hero{padding:18px}.hero h1{font-size:25px}
+  .grid,.grid2,.branch-grid{grid-template-columns:1fr}
+  .kpi .value{font-size:27px}.compare{grid-template-columns:1fr}.compare .vs{margin:auto}
+  .section-head .hint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero" id="top">
+    <div>
+      <h1>لوحة التحصيل</h1>
+      <div class="sub">مدارس أجيال المعرفة — القويعية والمزاحمية</div>
+      <div class="updated" id="updated">جارٍ تحميل البيانات…</div>
+    </div>
+    <button id="theme" type="button">الوضع الليلي</button>
+  </header>
+
+  <section class="section" aria-label="المؤشرات الرئيسية">
+    <div class="grid" id="kpis"></div>
+  </section>
+
+  <section class="section" id="summary">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <h2>الخلاصة للملاك</h2>
+      <span class="hint">أهم ما يحتاج انتباه الإدارة الآن</span>
+    </div>
+    <div class="insights" id="insights"></div>
+  </section>
+
+  <section class="section" id="collectors">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg>
+      <h2>ترتيب المحصلين — الجولة الحالية</h2>
+    </div>
+    <div class="card" id="ranking"></div>
+  </section>
+
+  <section class="section" id="branches">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>
+      <h2>الفروع</h2>
+      <span class="hint">القويعية والمزاحمية</span>
+    </div>
+    <div id="branchCompare"></div>
+  </section>
+
+  <section class="section" id="rounds">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+      <h2>الجولات</h2>
+    </div>
+    <div class="card" id="roundsChart"></div>
+  </section>
+
+  <section class="section" id="secondary">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg>
+      <h2>الثانوي — معيار كامل الإنجاز</h2>
+    </div>
+    <div id="secondaryBody"></div>
+  </section>
+
+  <section class="section" id="discounts">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.6"/></svg>
+      <h2>الخصومات</h2>
+    </div>
+    <div class="card" id="discountsBody"></div>
+  </section>
+
+  <section class="section" aria-label="التفاصيل">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <h2>التفاصيل والمؤشرات المساندة</h2>
+    </div>
+
+    <details>
+      <summary>هدف الجولة وتوقع الإغلاق</summary>
+      <div id="goal"></div>
+      <div id="projection"></div>
+    </details>
+
+    <details>
+      <summary>المديونية والمحافظ وكفاءة المحصلين</summary>
+      <div id="debt"></div>
+      <div id="efficiency"></div>
+      <div id="portfolio"></div>
+    </details>
+
+    <details>
+      <summary>المكافآت وقرب الشريحة التالية</summary>
+      <div id="bonus"></div>
+      <div id="neartier"></div>
+    </details>
+
+    <details>
+      <summary>المقارنة بالعام السابق وآخر أيام التحصيل</summary>
+      <div id="prioryear"></div>
+      <div id="daily"></div>
+    </details>
+
+    <details>
+      <summary>التحصيل حسب المرحلة</summary>
+      <div id="stages"></div>
+    </details>
+  </section>
+
+  <p><button class="copy" id="copy" type="button">نسخ ملخص واتساب</button></p>
+  <p class="note" id="limits"></p>
+</div>
+
+<nav class="bottomnav" aria-label="التنقل">
+  <a class="active" href="#top">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+    <span>التحصيل</span>
+  </a>
+  <a href="../">
+    <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+    <span>الصيدلية</span>
+  </a>
+  <a href="../profit/">
+    <svg class="icon" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+    <span>الربحية</span>
+  </a>
+</nav>
+
+<script>
+const fmt=n=>Math.round(Number(n)||0).toLocaleString('en-US');
+const pct=(n,d=1)=>Number(n||0).toFixed(d)+'%';
+const $=id=>document.getElementById(id);
+let D=null;
+
+const saved=localStorage.getItem('coll-theme');
+if(saved)document.documentElement.dataset.theme=saved;
+$('theme').onclick=()=>{
+  const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=t;
+  localStorage.setItem('coll-theme',t);
+};
+
+const icons={
+  target:'<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>',
+  debt:'<svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3M16 13h.01"/></svg>',
+  portfolio:'<svg class="icon" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+  compare:'<svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18M5 7l-3 6a3.5 3.5 0 0 0 6 0L5 7zM19 7l-3 6a3.5 3.5 0 0 0 6 0l-3-6zM5 7h14"/></svg>',
+  trophy:'<svg class="icon" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg>',
+  alert:'<svg class="icon" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17.5h.01"/></svg>',
+  forecast:'<svg class="icon" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>',
+  award:'<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg>'
+};
+
+fetch('./data.json?v='+Date.now(),{cache:'no-store'})
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(d=>{D=d;render()})
+  .catch(()=>{$('kpis').innerHTML='<div class="card">تعذر تحميل البيانات</div>'});
+
+function kpi(icon,label,value,detail,accent,progress){
+  return `<article class="card kpi" style="--accent:${accent}">
+    <div class="label">${icon}<span>${label}</span></div>
+    <div class="value">${value}</div>
+    <div class="detail">${detail}</div>
+    ${progress==null?'':`<div class="progress"><i style="width:${Math.min(100,Math.max(0,progress))}%"></i></div>`}
+  </article>`;
+}
+
+function render(){
+  const cur=D.rounds[D.rounds.length-1];
+  const prev=D.rounds[D.rounds.length-2];
+  const cs=D.claudeSnapshot;
+  const g=D.roundGoal;
+  const pr=D.projection;
+  const comp=D.comparison.filter(c=>c.thisYear>0).pop();
+  const yoy=comp?(comp.cumThis/comp.cumPrev-1)*100:0;
+  const cumPct=cs.debtOutstanding?D.cum25Sheet/cs.debtOutstanding*100:0;
+  const sorted=[...cur.collectors].sort((a,b)=>b.amount-a.amount);
+  const top=sorted[0];
+  const eff=[...D.efficiency].sort((a,b)=>b.currentPct-a.currentPct);
+  const weakEff=eff[eff.length-1];
+  const branchEntries=Object.entries(cur.branches||{});
+  const leadingBranch=[...branchEntries].sort((a,b)=>b[1]-a[1])[0];
+  const sec=D.secondary;
+  const near=D.nearTier&&D.nearTier.items&&D.nearTier.items[0];
+
+  $('updated').textContent='آخر تحديث: '+new Date(D.updatedAt).toLocaleString('en-GB',{
+    day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false
+  });
+
+  $('kpis').innerHTML=[
+    kpi(icons.target,'تحصيل الجولة الحالية',fmt(cur.total)+' ريال',
+      `${pct(g.progressPct)} من الهدف المبدئي ${fmt(g.target)} ريال · تنتهي الجولة ${g.end}`,
+      'var(--green)',g.progressPct),
+    kpi(icons.debt,'المديونية المتبقية',fmt(cs.debtOutstanding)+' ريال',
+      `لقطة ${cs.asOf} قبل الخصومات · تحتاج تحديثًا دوريًا معتمدًا`,
+      'var(--red)'),
+    kpi(icons.portfolio,'نسبة التحصيل التراكمية',pct(cumPct),
+      `${fmt(D.cum25Sheet)} ريال في الجولات 2–5 من المديونية المسجلة`,
+      'var(--blue)',cumPct),
+    kpi(icons.compare,'مقارنة بالعام الماضي',`${yoy>=0?'+':''}${pct(yoy)}`,
+      `${fmt(comp.cumThis)} ريال حتى 17 ديسمبر مقابل ${fmt(comp.cumPrev)} ريال`,
+      yoy>=0?'var(--green)':'var(--red)')
+  ].join('');
+
+  $('insights').innerHTML=`
+    <article class="card insight">
+      <div class="badge">${icons.trophy}</div>
+      <div><h3>الجولة تجاوزت هدفها المبدئي</h3>
+      <p>حقق الفريق <b>${fmt(cur.total)} ريال</b> مقابل هدف ${fmt(g.target)} ريال، أي <b>${pct(g.progressPct)}</b>، مع بقاء ${g.daysRemaining} أيام حتى ${g.end}.</p></div>
+    </article>
+    <article class="card insight blue">
+      <div class="badge">${icons.forecast}</div>
+      <div><h3>توقع إغلاق الجولة</h3>
+      <p>النطاق التقديري بين <b>${fmt(pr.scenarioRoundAvg)}</b> و<b>${fmt(pr.scenarioLast7)} ريال</b>، مقابل ${fmt(pr.prevRoundTotal)} ريال في الجولة السابقة. التوقع تقدير لا وعد.</p></div>
+    </article>
+    <article class="card insight gold">
+      <div class="badge">${icons.award}</div>
+      <div><h3>أقوى أداء حالي</h3>
+      <p><b>${top.name}</b> في الصدارة بمبلغ ${fmt(top.amount)} ريال (${pct(top.amount/cur.total*100)} من الجولة)، و<b>${eff[0].name}</b> الأعلى كفاءة من محفظته بنسبة ${pct(eff[0].currentPct,2)}.</p></div>
+    </article>
+    <article class="card insight warn">
+      <div class="badge">${icons.alert}</div>
+      <div><h3>نقطة تحتاج متابعة</h3>
+      <p>${sec?`عجز الثانوي عن المستهدف حتى اليوم <b>${fmt(sec.targetToDate.deficit)} ريال</b> (${pct(sec.targetToDate.deficitPct)}). `:''}أدنى كفاءة حالية لدى <b>${weakEff.name}</b> بنسبة ${pct(weakEff.currentPct,2)} من محفظته.</p></div>
+    </article>
+    ${near?`<article class="card insight gold">
+      <div class="badge">${icons.award}</div>
+      <div><h3>أقرب مكافأة</h3>
+      <p><b>${near.name}</b> وصلت إلى ${pct(near.progressPct,0)} من الشريحة التالية ويتبقى لها ${fmt(near.remaining)} ريال. لقطة ${D.nearTier.asOf} وتحتاج اعتماد مدير التحصيل.</p></div>
+    </article>`:''}
+    ${leadingBranch?`<article class="card insight">
+      <div class="badge">${icons.portfolio}</div>
+      <div><h3>الفرع الأقوى في الجولة</h3>
+      <p><b>${leadingBranch[0]}</b> حقق ${fmt(leadingBranch[1])} ريال، أي ${pct(leadingBranch[1]/cur.total*100)} من تحصيل الجولة الحالية.</p></div>
+    </article>`:''}
+  `;
+
+  const prevMap={};
+  (prev?prev.collectors:[]).forEach(c=>prevMap[c.name]=c.amount);
+  const maxCollector=Math.max(...sorted.map(c=>c.amount),1);
+  $('ranking').innerHTML=sorted.map((c,i)=>{
+    const share=c.amount/cur.total*100;
+    const pv=prevMap[c.name];
+    const diff=pv?((c.amount/pv-1)*100):null;
+    return `<div class="row ${i<3?'top'+(i+1):''}">
+      <div class="row-main">
+        <span class="rank">${i+1}</span><b>${c.name}</b>
+        ${i===0?'<span class="medal">الأول</span>':i===1?'<span class="medal">الثاني</span>':i===2?'<span class="medal">الثالث</span>':''}
+        <div class="bar"><i style="width:${c.amount/maxCollector*100}%"></i></div>
+        <div class="muted">${pct(share)} من الجولة${diff===null?'':` · <span class="${diff>=0?'up':'down'}">${diff>=0?'+':''}${pct(diff,0)} عن الجولة السابقة</span>`}</div>
+      </div>
+      <div class="amount">${fmt(c.amount)} ريال</div>
+    </div>`;
+  }).join('');
+
+  const branchCards=Object.entries(cs.branches).map(([name,b])=>{
+    const current=cur.branches&&cur.branches[name]!=null?cur.branches[name]:b.round5;
+    const currentShare=cur.total?current/cur.total*100:0;
+    return `<article class="card branch">
+      <h3>${name}</h3>
+      <div class="big">${fmt(current)} ريال</div>
+      <div class="muted">تحصيل الجولة الحالية · ${pct(currentShare)} من إجمالي الجولة</div>
+      <div class="progress"><i style="width:${currentShare}%"></i></div>
+      <div class="row"><span>المديونية</span><span class="amount">${fmt(b.debt)} ريال (${pct(b.debtShare,0)})</span></div>
+      <div class="row"><span>الجولة السابقة</span><span class="amount">${fmt(b.round4)} ريال</span></div>
+      <div class="row"><span>تراكمي الجولات 2–5</span><span class="amount">${fmt(b.cum25)} ريال (${pct(b.cum25Pct,2)})</span></div>
+    </article>`;
+  });
+  $('branchCompare').innerHTML=`<div class="branch-grid">${branchCards.join('')}</div>
+    <p class="note">تحصيل الجولة الحالية من ملف الفريق؛ المديونية والتراكمي من لقطة ${cs.asOf}.</p>`;
+
+  const maxRound=Math.max(...D.rounds.map(r=>r.total),1);
+  $('roundsChart').innerHTML=
+    `<svg class="chart" viewBox="0 0 640 230" role="img" aria-label="مقارنة إجمالي الجولات">`+
+    D.rounds.map((r,i)=>{
+      const h=r.total/maxRound*145;
+      const x=35+i*122;
+      const current=i===D.rounds.length-1;
+      return `<rect x="${x}" y="${180-h}" width="76" height="${h}" rx="9" fill="${current?'#b8860b':'#0e7c66'}"></rect>
+        <text x="${x+38}" y="${168-h}" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${fmt(r.total)}</text>
+        <text x="${x+38}" y="207" text-anchor="middle" font-size="14" fill="currentColor">الجولة ${r.n}</text>`;
+    }).join('')+'</svg>'+
+    D.rounds.map(r=>`<div class="row"><span>${r.label.replace('الجولة الثانية ','')}</span><span class="amount">${fmt(r.total)} ريال</span></div>`).join('');
+
+  if(sec){
+    const secKpi=(label,value,detail,accent,progress)=>kpi(icons.portfolio,label,value,detail,accent,progress);
+    $('secondaryBody').innerHTML=`
+      <div class="grid">
+        ${secKpi('إنجاز السنة',pct(sec.year.pct),`${fmt(sec.year.collected)} من ${fmt(sec.year.total)} ريال`,'var(--green)',sec.year.pct)}
+        ${secKpi('إنجاز الترم الأول',pct(sec.firstTerm.pct),`المتبقي ${fmt(sec.firstTerm.remaining)} ريال`,'var(--blue)',sec.firstTerm.pct)}
+        ${secKpi('من المستهدف حتى اليوم',pct(sec.targetToDate.pct),`المستهدف ${fmt(sec.targetToDate.target)} ريال`,'var(--amber)',sec.targetToDate.pct)}
+        ${secKpi('العجز عن المستهدف',fmt(sec.targetToDate.deficit)+' ريال',`${pct(sec.targetToDate.deficitPct)} من المستهدف حتى اليوم`,'var(--red)')}
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="row"><span>طلاب سددوا</span><span class="amount">${sec.studentsPaid.paid} / ${sec.studentsPaid.total} (${pct(sec.studentsPaid.pct,0)})</span></div>
+        <div class="row"><span>${sec.grade12.label}</span><span class="amount">${pct(sec.grade12.pct)} · ${fmt(sec.grade12.collected)} ريال</span></div>
+        <div class="row"><span>${sec.grades1011.label}</span><span class="amount">${pct(sec.grades1011.pct)} · ${fmt(sec.grades1011.collected)} ريال</span></div>
+        <div class="row"><span>خريجو 1447</span><span class="amount">${pct(sec.graduates1447.pct)} · سدد ${sec.graduates1447.paid}/${sec.graduates1447.students}</span></div>
+        <p class="note">المصدر: ${sec.source} بتاريخ ${sec.asOf}. ${sec.note}</p>
+      </div>`;
+  }
+
+  const dc=D.discounts;
+  $('discountsBody').innerHTML=`
+    <div class="grid2">
+      <div><div class="muted">إجمالي الطلبات</div><div class="amount" style="font-size:25px">${dc.total} طلب</div></div>
+      <div><div class="muted">قيمة الخصومات المعتمدة</div><div class="amount" style="font-size:25px">${fmt(dc.approvedAmount)} ريال</div></div>
+    </div>
+    ${Object.entries(dc.byResult).map(([k,v])=>`<div class="row"><span>${k}</span><span class="amount">${v}</span></div>`).join('')}
+    <div class="row"><span>معتمدة ولم يُسجل سدادها في الملف</span><span class="amount">${dc.unpaidApproved}</span></div>
+    <p class="note">آخر طلب مسجل بتاريخ ${dc.latestDate}. عدم تسجيل السداد في الملف لا يعني وحده عدم السداد الفعلي.</p>`;
+
+  $('goal').innerHTML=`
+    <div class="row"><div class="row-main"><b>${fmt(g.current)} من ${fmt(g.target)} ريال</b>
+      <div class="bar"><i style="width:${Math.min(100,g.progressPct)}%"></i></div>
+      <div class="muted">${pct(g.progressPct)} · ${g.targetLabel} · تنتهي الجولة ${g.end}</div></div></div>
+    <div class="row"><span>المتبقي للهدف</span><span class="amount">${fmt(g.remaining)} ريال</span></div>
+    <div class="row"><span>الأيام المتبقية شاملة اليوم</span><span class="amount">${g.daysRemaining} أيام</span></div>
+    <div class="row"><span>متوسط الجولة حتى الآن</span><span class="amount">${fmt(g.dailyAvgSoFar)} ريال / يوم</span></div>`;
+
+  $('projection').innerHTML=`
+    <div class="row"><span>سيناريو متوسط الجولة</span><span class="amount">${fmt(pr.scenarioRoundAvg)} ريال</span></div>
+    <div class="row"><span>سيناريو آخر 7 أيام مسجلة</span><span class="amount">${fmt(pr.scenarioLast7)} ريال</span></div>
+    <div class="row"><span>إجمالي الجولة السابقة</span><span class="amount">${fmt(pr.prevRoundTotal)} ريال</span></div>
+    <p class="note">${pr.assumptions} ${pr.priorYearNote}</p>`;
+
+  $('debt').innerHTML=`
+    <div class="row"><span>المديونية القائمة قبل الخصومات</span><span class="amount">${fmt(cs.debtOutstanding)} ريال</span></div>
+    <div class="row"><span>تراكمي الجولات 2–5</span><span class="amount">${fmt(D.cum25Sheet)} ريال (${pct(cumPct)})</span></div>
+    <p class="note">المديونية من ${cs.source} بتاريخ ${cs.asOf}. ${D.debtAudit?D.debtAudit.conclusion:''}</p>`;
+
+  $('efficiency').innerHTML='<h3>كفاءة المحصلين من المحفظة — الجولة الحالية</h3>'+
+    eff.map((x,i)=>`<div class="row"><div class="row-main">
+      <span class="rank">${i+1}</span><b>${x.name}</b>
+      <div class="bar"><i style="width:${Math.min(100,x.currentPct*18)}%"></i></div>
+      <div class="muted">محفظة تقريبية ${fmt(x.portfolio)} ريال · حصّل ${fmt(x.currentAmount)} ريال</div>
+    </div><div class="amount">${pct(x.currentPct,2)}</div></div>`).join('')+
+    `<p class="note">المحافظ مشتقة من لقطة ${cs.asOf}، لذلك النسب تقريبية.</p>`;
+
+  const pf=Object.entries(D.portfolio).sort((a,b)=>b[1].round4Pct-a[1].round4Pct);
+  $('portfolio').innerHTML='<h3>نسبة التحصيل من المحفظة — الجولة السابقة</h3>'+
+    pf.map(([name,v])=>`<div class="row"><div class="row-main"><b>${name}</b>
+      <div class="bar"><i style="width:${Math.min(100,v.round4Pct*18)}%"></i></div>
+      <div class="muted">محفظة تقريبية ${fmt(v.portfolio)} ريال · حصّل ${fmt(v.round4Amount)} ريال</div>
+    </div><div class="amount">${pct(v.round4Pct,2)}</div></div>`).join('');
+
+  const bn=cs.round4Bonus;
+  $('bonus').innerHTML=`
+    <div class="row"><span>مكافآت الجولة السابقة حسب السياسة</span><span class="amount">${fmt(bn.total)} ريال</span></div>
+    <div class="row"><span>الشرائح المحققة</span><span class="amount">${bn.tiersAchieved} من ${bn.tiersTotal}</span></div>
+    <div class="row"><span>فروقات مع المسجل في الملف</span><span class="amount">${bn.discrepancies} أشخاص</span></div>
+    <p class="note">تحتاج اعتماد مدير التحصيل. المصدر: ${cs.source} بتاريخ ${cs.asOf}.</p>`;
+
+  $('neartier').innerHTML=(D.nearTier.items||[]).map(x=>`
+    <div class="row"><div class="row-main"><b>${x.name}</b>
+      <div class="bar"><i style="width:${x.progressPct}%"></i></div>
+      <div class="muted">${pct(x.progressPct,0)} من الشريحة التالية ويتبقى ${fmt(x.remaining)} ريال</div>
+    </div></div>`).join('')+
+    `<p class="note">${D.nearTier.note} المصدر: ${D.nearTier.source} بتاريخ ${D.nearTier.asOf}.</p>`;
+
+  $('prioryear').innerHTML='<h3>المقارنة بالعام السابق</h3>'+D.comparison.filter(c=>c.thisYear>0).map(c=>{
+    const d=(c.thisYear/c.prevYear-1)*100;
+    return `<div class="row"><span>${c.period}</span>
+      <span class="muted">العام السابق ${fmt(c.prevYear)} ريال</span>
+      <span class="amount">${fmt(c.thisYear)} ريال <span class="${d>=0?'up':'down'}">${d>=0?'+':''}${pct(d)}</span></span></div>`;
+  }).join('');
+
+  $('daily').innerHTML='<h3>آخر أيام التحصيل المسجلة</h3>'+
+    [...D.daily].slice(-7).reverse().map(x=>`
+      <div class="row"><span>${x.date}</span>
+      <span class="muted">${Object.entries(x.byCollector).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n,v])=>n+' '+fmt(v)).join(' · ')}</span>
+      <span class="amount">${fmt(x.total)} ريال</span></div>`).join('');
+
+  const smax=Math.max(...D.stages.map(s=>s.amount),1);
+  $('stages').innerHTML=D.stages.map(s=>`
+    <div class="row"><div class="row-main"><b>${s.stage}</b>
+      <div class="bar"><i style="width:${s.amount/smax*100}%"></i></div>
+    </div><div class="amount">${fmt(s.amount)} ريال</div></div>`).join('');
+
+  $('limits').textContent=D.limits;
+}
+
+$('copy').onclick=async()=>{
+  if(!D)return;
+  const cur=D.rounds[D.rounds.length-1];
+  const sorted=[...cur.collectors].sort((a,b)=>b.amount-a.amount);
+  const sec=D.secondary;
+  const txt=[
+    'ملخص التحصيل للملاك',
+    'الجولة الحالية: '+fmt(cur.total)+' ريال ('+pct(D.roundGoal.progressPct)+' من الهدف المبدئي)',
+    'توقع الإغلاق: بين '+fmt(D.projection.scenarioRoundAvg)+' و'+fmt(D.projection.scenarioLast7)+' ريال',
+    'المديونية المتبقية: '+fmt(D.claudeSnapshot.debtOutstanding)+' ريال (لقطة '+D.claudeSnapshot.asOf+')',
+    ...(sec?['الثانوي: إنجاز السنة '+pct(sec.year.pct)+'، والعجز عن المستهدف '+fmt(sec.targetToDate.deficit)+' ريال']:[]),
+    'ترتيب المحصلين:',
+    ...sorted.map((c,i)=>(i+1)+'. '+c.name+': '+fmt(c.amount)+' ريال')
+  ].join('\n');
+  await navigator.clipboard.writeText(txt);
+  $('copy').textContent='تم النسخ';
+};
+</script>
+<script id="muse-countup-v1">
+(function(){
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var RE=/^(\s*)([+-]?)([\d,]+(?:\.\d+)?)(\s*%|\s*ر\.س|\s*ريال|\s*فاتورة|\s*فواتير|\s*طلبات|\s*طلب|\s*أصناف|\s*صنف)?(\s*)$/;
+var SEL='.n,.num,.big,.value,.amount,.sbig,.mval,.pv,.v,.spct,.pct,.count,.hero-num,.stat-num,.kpi-num';
+function fmt(v,dec,comma){
+  var s=Math.abs(v).toFixed(dec);
+  if(comma){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=p.join('.');}
+  return (v<0?'-':'')+s;
+}
+function animate(el,delay){
+  if(el.dataset.cuBusy)return;
+  var finalText=el.textContent;
+  var m=finalText.match(RE);
+  if(!m)return;
+  var raw=m[3],target=parseFloat(raw.replace(/,/g,''));
+  if(!isFinite(target))return;
+  if(m[2]==='-')target=-target;
+  var dec=(raw.split('.')[1]||'').length;
+  var comma=raw.indexOf(',')>-1;
+  var sign=m[2]==='+'?'+':'';
+  var dur=Math.abs(target)>=1000?1600:1100;
+  el.dataset.cuBusy='1';
+  el.textContent=m[1]+sign+fmt(0,dec,comma)+(m[4]||'')+m[5];
+  var start=null;
+  function step(ts){
+    if(start===null)start=ts;
+    var t=Math.min(Math.max((ts-start-delay)/dur,0),1);
+    var eased=1-Math.pow(1-t,4);
+    var v=target*eased;
+    el.textContent=m[1]+(v<0?'':sign)+fmt(v,dec,comma)+(m[4]||'')+m[5];
+    if(t<1)requestAnimationFrame(step);
+    else{el.textContent=finalText;el.dataset.cuDone=finalText;delete el.dataset.cuBusy;if(typeof queued!=='undefined')queued.delete(el);}
+  }
+  requestAnimationFrame(step);
+}
+var io=null;
+if('IntersectionObserver' in window){
+  io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){io.unobserve(en.target);animate(en.target,0);}
+    });
+  },{threshold:.35});
+}
+function eligible(el){
+  if(el.children.length||el.dataset.cuBusy)return false;
+  var txt=el.textContent;
+  if(el.dataset.cuDone===txt)return false;
+  var m=txt.match(RE);
+  if(!m)return false;
+  var raw=m[3],val=parseFloat(raw.replace(/,/g,''));
+  var plain=raw.indexOf(',')<0&&raw.indexOf('.')<0&&!m[4];
+  if(plain&&val>=1900&&val<=2100)return false; /* years */
+  if(plain&&Math.abs(val)<=31)return false; /* dates, ranks, small counts */
+  if(el.matches(SEL))return true;
+  var fs=parseFloat(window.getComputedStyle(el).fontSize)||0;
+  return fs>=15;
+}
+var queue=[],queued=new WeakSet(),scanTimer=null;
+function scan(){
+  scanTimer=null;
+  var els=document.body.querySelectorAll('span,div,td,th,strong,b,p,h1,h2,h3,li');
+  var found=[];
+  els.forEach(function(el){if(eligible(el)&&!queued.has(el))found.push(el);});
+  found.slice(0,80).forEach(function(el,i){
+    queued.add(el);
+    if(io)io.observe(el);else animate(el,Math.min(i,12)*60);
+  });
+}
+function schedule(){if(!scanTimer)scanTimer=setTimeout(scan,60);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule);
+else schedule();
+if('MutationObserver' in window){
+  new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      var t=muts[i].target;
+      var el=t.nodeType===1?t:t.parentElement;
+      if(el&&el.dataset&&el.dataset.cuBusy)continue;
+      schedule();return;
+    }
+  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+})();
+</script>
+</body>
+</html>
