@@ -62,5 +62,42 @@
   "collected": 115633,
   "discounts": 3260,
   "remaining": 1082191
- }
+ },
+ "girls": [
+  {
+   "name": "الروضة",
+   "total": 31725,
+   "collected": 2250,
+   "remaining": 29475,
+   "pct": 7.1
+  },
+  {
+   "name": "الابتدائي",
+   "total": 307133,
+   "collected": 9500,
+   "remaining": 297633,
+   "pct": 3.1
+  },
+  {
+   "name": "الابتدائي المدمج (بنين وبنات)",
+   "total": 92861,
+   "collected": 3250,
+   "remaining": 89611,
+   "pct": 3.5
+  },
+  {
+   "name": "المتوسط",
+   "total": 220372,
+   "collected": 23306,
+   "remaining": 197066,
+   "pct": 10.6
+  },
+  {
+   "name": "الثانوي",
+   "total": 910085,
+   "collected": 182420,
+   "remaining": 727665,
+   "pct": 20.0
+  }
+ ]
 }
