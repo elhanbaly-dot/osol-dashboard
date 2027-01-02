@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار رياضيات — الصف السادس</title>
+<style>body{font-family:system-ui,sans-serif;background:#f4f7f5;margin:0;padding:16px;color:#17251f}.card{max-width:640px;margin:auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 14px rgb(0 0 0/.06)}h1{font-size:24px}.q{font-size:20px;font-weight:700;line-height:1.7}button{display:block;width:100%;margin:8px 0;padding:14px;border:1px solid #d7e2dc;border-radius:12px;background:#fff;font-size:18px;text-align:right;cursor:pointer}button.sel{background:#0d7a66;color:#fff}.primary{background:#0d7a66;color:#fff;text-align:center;font-weight:700}.muted{color:#5b6b62}.big{font-size:44px;font-weight:800;text-align:center}</style></head>
+<body><div class="card" id="app"></div>
+<script>
+const Q=[
+["ما ناتج ٣/٤ + ١/٢ ؟",["١","٥/٤","٤/٦","٣/٨"],1],
+["ما ناتج ٢٫٥ × ٤ ؟",["٨","٩","١٠","١٢"],2],
+["٢٥٪ من ٨٠ يساوي:",["١٥","٢٠","٢٥","٤٠"],1],
+["ما العدد الأولي فيما يلي؟",["٩","١٥","١٧","٢١"],2],
+["محيط مربع طول ضلعه ٧ سم:",["١٤ سم","٢١ سم","٢٨ سم","٤٩ سم"],2],
+["مساحة مستطيل طوله ٩ سم وعرضه ٤ سم:",["١٣ سم²","٢٦ سم²","٣٦ سم²","٤٥ سم²"],2],
+["ما ناتج ١٢ ÷ ٣/٤ ؟",["٩","١٢","١٦","٤٨"],2],
+["أي كسر يكافئ ٦/٨ ؟",["٢/٣","٣/٤","٤/٥","٥/٦"],1],
+["إذا كان ٥ × س = ٤٥ فإن س =",["٧","٨","٩","١٠"],2],
+["ما قيمة ٣² + ٤ ؟",["١٠","١٣","١٨","٢٥"],1],
+["النسبة ٦ : ٩ في أبسط صورة:",["٢ : ٣","٣ : ٢","١ : ٣","٦ : ٩"],0],
+["ما ناتج ٧٫٣ − ٢٫٨ ؟",["٤٫٥","٥٫٥","٤٫١","٥٫١"],0],
+["حجم مكعب طول حرفه ٣ سم:",["٩ سم³","١٨ سم³","٢٧ سم³","٣٦ سم³"],2],
+["زاوية قياسها ٩٠° تسمى:",["حادة","قائمة","منفرجة","مستقيمة"],1],
+["ما العامل المشترك الأكبر للعددين ١٢ و١٨؟",["٣","٤","٦","٩"],2],
+["اشترى يزن ٣ أقلام بـ١٢ ريالًا، فكم ثمن ٥ أقلام؟",["١٥","١٨","٢٠","٢٤"],2],
+["ما ناتج ١٥٪ من ٢٠٠؟",["٢٠","٢٥","٣٠","٣٥"],2],
+["العدد ٤٫٠٧ يُقرأ:",["أربعة وسبعة أعشار","أربعة وسبعة أجزاء من مئة","أربعمئة وسبعة","سبعة وأربعة أعشار"],1],
+["مجموع زوايا المثلث:",["٩٠°","١٢٠°","١٨٠°","٣٦٠°"],2],
+["ما ناتج ٩٦ ÷ ٨ ؟",["١١","١٢","١٣","١٤"],1]];
+let i=0,ans=new Array(Q.length).fill(-1),start=Date.now();
+const app=document.getElementById('app');
+function show(){
+ if(i>=Q.length)return result();
+ app.innerHTML=`<p class="muted">محاكاة الاختبارات المركزية — رياضيات الصف السادس الابتدائي</p><h1>السؤال ${i+1} من ${Q.length}</h1><p class="q">${Q[i][0]}</p>`+
+ Q[i][1].map((o,j)=>`<button class="${ans[i]==j?'sel':''}" onclick="pick(${j})">${o}</button>`).join('')+
+ `<button class="primary" onclick="next()">${i==Q.length-1?'إنهاء وعرض النتيجة':'التالي'}</button>`+(i?`<button onclick="i--;show()">السابق</button>`:'');
+}
+function pick(j){ans[i]=j;show()}
+function next(){if(ans[i]<0)return alert('اختر إجابة أولًا');i++;show()}
+function result(){
+ const score=ans.filter((a,j)=>a==Q[j][2]).length,mins=Math.round((Date.now()-start)/60000);
+ const wrong=Q.map((q,j)=>ans[j]!=q[2]?`س${j+1}: ${q[0]} — الصحيحة: ${q[1][q[2]]}`:null).filter(Boolean);
+ app.innerHTML=`<h1>نتيجة يزن</h1><div class="big">${score} / ${Q.length}</div><p style="text-align:center">النسبة: ${score/Q.length*100}٪ · الوقت: ${mins} دقيقة</p>`+
+ (wrong.length?`<h2>الأسئلة التي تحتاج مراجعة</h2>`+wrong.map(w=>`<p>${w}</p>`).join(''):'<p>ممتاز، كل الإجابات صحيحة 🎉</p>')+
+ `<button class="primary" onclick="copyR(${score},${mins})">نسخ النتيجة وإرسالها</button>`;
+}
+function copyR(s,m){navigator.clipboard.writeText(`نتيجة يزن في اختبار رياضيات الصف السادس: ${s} من ${Q.length} (${s/Q.length*100}٪) في ${m} دقيقة`);alert('نُسخت النتيجة، الصقها وأرسلها')}
+show();
+</script></body></html>
