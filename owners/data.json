@@ -1,102 +1,78 @@
 {
  "dataUntil": "2027-01-01",
- "summary": {
-  "totalDue": 10936710,
-  "collected": 3446797,
-  "uncollected": 7376954,
-  "collectedApprox": 2231785,
-  "collectedActual": 1215012,
-  "prevBalances": 2329238,
-  "term1": 1980696,
-  "term2": 3067020
- },
+ "collected": 3622147,
+ "late": 4309934,
+ "rate": 31.5,
+ "term2": 3067020,
+ "achievements": [
+  {
+   "v": "+55.8%",
+   "t": "زيادة التحصيل عن العام الماضي منذ بدء فريق التحصيل",
+   "n": [
+    "من 18/10 حتى 17/12",
+    "611,845 مقابل 392,739"
+   ]
+  },
+  {
+   "v": "+6.9%",
+   "t": "زيادة التحصيل عن العام الماضي منذ بداية العام",
+   "n": [
+    "من 1/8 حتى 17/12",
+    "2,018,203 مقابل 1,888,296"
+   ]
+  },
+  {
+   "v": "20.0%",
+   "t": "ثانوي البنات بالقويعية، أعلى نسبة تحصيل بين المراحل",
+   "n": [
+    "من 18/10/2026",
+    "182,420 من 910,085"
+   ]
+  }
+ ],
+ "months": [
+  {
+   "name": "أغسطس 2026",
+   "v": 1058760,
+   "approx": true,
+   "live": false
+  },
+  {
+   "name": "سبتمبر 2026",
+   "v": 770755,
+   "approx": true,
+   "live": false
+  },
+  {
+   "name": "أكتوبر 2026",
+   "v": 705736,
+   "approx": true,
+   "live": false
+  },
+  {
+   "name": "نوفمبر 2026",
+   "v": 399544,
+   "approx": true,
+   "live": false
+  },
+  {
+   "name": "ديسمبر 2026",
+   "v": 687352,
+   "approx": false,
+   "live": false
+  }
+ ],
  "branches": [
   {
    "name": "القويعية",
-   "total": 3108132,
-   "collected": 431959,
-   "remaining": 2676173,
-   "pct": 13.9
+   "late": 1351301,
+   "collected": 431959
   },
   {
    "name": "المزاحمية",
-   "total": 5260637,
-   "collected": 559857,
-   "remaining": 4700780,
-   "pct": 10.6
+   "late": 2958633,
+   "collected": 559857
   }
  ],
- "stages": [
-  {
-   "name": "الروضة",
-   "total": 52975,
-   "collected": 3250,
-   "remaining": 49725,
-   "pct": 6.1
-  },
-  {
-   "name": "الابتدائي",
-   "total": 1928136,
-   "collected": 165577,
-   "remaining": 1762559,
-   "pct": 8.6
-  },
-  {
-   "name": "المتوسط",
-   "total": 1011912,
-   "collected": 95966,
-   "remaining": 915946,
-   "pct": 9.5
-  },
-  {
-   "name": "الثانوي",
-   "total": 5375745,
-   "collected": 727023,
-   "remaining": 4648722,
-   "pct": 13.5
-  }
- ],
- "graduates": {
-  "due": 1201084,
-  "collected": 115633,
-  "discounts": 3260,
-  "remaining": 1082191
- },
- "girls": [
-  {
-   "name": "الروضة",
-   "total": 31725,
-   "collected": 2250,
-   "remaining": 29475,
-   "pct": 7.1
-  },
-  {
-   "name": "الابتدائي",
-   "total": 307133,
-   "collected": 9500,
-   "remaining": 297633,
-   "pct": 3.1
-  },
-  {
-   "name": "الابتدائي المدمج (بنين وبنات)",
-   "total": 92861,
-   "collected": 3250,
-   "remaining": 89611,
-   "pct": 3.5
-  },
-  {
-   "name": "المتوسط",
-   "total": 220372,
-   "collected": 23306,
-   "remaining": 197066,
-   "pct": 10.6
-  },
-  {
-   "name": "الثانوي",
-   "total": 910085,
-   "collected": 182420,
-   "remaining": 727665,
-   "pct": 20.0
-  }
- ]
+ "gradRemaining": 1082191
 }
