@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار رياضيات مركزي محاكي — الصف السادس</title>
+<style>body{font-family:system-ui,sans-serif;background:#f4f6f8;margin:0;padding:16px;color:#17251f}.card{max-width:680px;margin:auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 14px rgb(0 0 0/.06)}h1{font-size:26px;margin:4px 0}.badge{display:inline-block;background:#e6f2ee;color:#0d7a66;padding:4px 12px;border-radius:99px;font-weight:700}button{display:block;width:100%;margin:8px 0;padding:14px;border:1px solid #d7e2dc;border-radius:12px;background:#fff;font-size:18px;text-align:right;cursor:pointer}button.sel{background:#0d7a66;color:#fff}.primary{background:#0d7a66;color:#fff;text-align:center;font-weight:700}input{width:100%;box-sizing:border-box;padding:14px;border:1px solid #d7e2dc;border-radius:12px;font-size:18px}.muted{color:#5b6b62}.big{font-size:44px;font-weight:800;text-align:center}.bar{display:flex;justify-content:space-between;font-weight:700}</style></head>
+<body><div class="card" id="app"></div>
+<script>
+const MCQ=[["قيمة (8-3)×4+2 =", ["18", "22", "26", "42"], 1], ["الكسر العشري لـ 7/10 =", ["0.07", "0.7", "7.0", "1.7"], 1], ["نسبة 4:3، إذا كان الأول 20 فالثاني:", ["12", "15", "16", "24"], 1], ["3س = 27، س =", ["6", "8", "9", "12"], 2], ["50% من 140 =", ["50", "60", "70", "90"], 2], ["زاويتان متتامتان إحداهما 48° فالأخرى:", ["42°", "52°", "132°", "90°"], 0], ["مساحة مربع ضلعه 11 سم =", ["22 سم²", "44 سم²", "111 سم²", "121 سم²"], 3], ["حجم مكعب حرفه 3 سم =", ["9 سم³", "18 سم³", "27 سم³", "81 سم³"], 2], ["وسيط {1,3,6,8,10} =", ["3", "6", "8", "5"], 1], ["احتمال ظهور صورة عند رمي عملة:", ["1/4", "1/2", "1", "0"], 1]];
+const NUM=[["متوسط (10,20,30,40) =", 25, ""], ["محيط دائرة نصف قطرها 7 سم (ط≈3.14) =", 43.96, "سم"], ["اشترى 5 كتب بـ 12 ريالاً للواحد، الإجمالي =", 60, "ريالاً"], ["مساحة مستطيل طوله 15 وعرضه 4 =", 60, "م²"]];
+let ans=new Array(10).fill(-1),nums=new Array(4).fill(''),left=3600,timer,name='البطل يزن الحنبلي';
+const app=document.getElementById('app');
+function head(){return `<div style="background:#12283f;color:#fff;border-radius:12px;padding:16px;margin:-8px -8px 16px"><b style="font-size:22px">اختبار رياضيات مركزي محاكي</b><div>الصف السادس الابتدائي</div></div>`}
+function startScreen(){app.innerHTML=head()+`<div style="background:linear-gradient(135deg,#0a7a5c,#12283f);color:#fff;border-radius:16px;padding:24px;text-align:center"><span class="badge">الاختبارات المركزية - نواتج التعلم</span><h1>نموذج اختبار مركزي محاكي — رياضيات (سادس ابتدائي)</h1><p>أهلًا بك يا البطل يزن الحنبلي! مستعد للتفوق اليوم؟ 🌟</p><p>اختبار تفاعلي شامل يقيس المهارات الأساسية مع تصحيح فوري، شرح للحلول، وحفظ تلقائي للنتيجة.</p></div><div style="display:flex;gap:8px;margin:16px 0"><div style="flex:1;border:1px solid #d7e2dc;border-radius:12px;padding:12px;text-align:center"><b style="font-size:28px">60</b><div>دقيقة (الزمن)</div></div><div style="flex:1;border:1px solid #d7e2dc;border-radius:12px;padding:12px;text-align:center;background:#e6f7f1"><b style="font-size:28px;color:#0a7a5c">20</b><div>درجة كلية</div></div><div style="flex:1;border:1px solid #d7e2dc;border-radius:12px;padding:12px;text-align:center"><b style="font-size:28px">14</b><div>سؤالًا متنوعًا</div></div></div><label>اسم الطالب الثلاثي *</label>
+<input id="nm" value="${name}"><button class="primary" onclick="begin()">ابدأ الاختبار الآن ←</button>
+<button onclick="teacher()">لوحة المعلم (عرض النتائج)</button>`}
+function begin(){name=document.getElementById('nm').value||name;timer=setInterval(()=>{left--;const e=document.getElementById('tm');if(e)e.textContent=fmt();if(left<=0)finish()},1000);quiz()}
+function fmt(){return Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
+function answered(){return ans.filter(a=>a>=0).length+nums.filter(n=>n!=='').length}
+function quiz(){
+ app.innerHTML=head()+`<div class="bar"><span>${name}</span><span id="tm">${fmt()}</span><span>تمت الإجابة على: ${answered()} / 14</span></div>
+ <h2>السؤال الأول: اختيار من متعدد (10 درجات)</h2>`+
+ MCQ.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b></p>`+q[1].map((o,j)=>`<button class="${ans[i]==j?'sel':''}" onclick="ans[${i}]=${j};quiz()">${'أبجد'[j]}) ${o}</button>`).join('')).join('')+
+ `<h2>السؤال الثاني: إكمال الفراغات (4 درجات)</h2>`+
+ NUM.slice(0,2).map((q,i)=>`<p><b>${11+i}. ${q[0]}</b></p><input type="number" step="any" placeholder="اكتب الناتج الرقمي..." value="${nums[i]}" onchange="nums[${i}]=this.value;quiz()"> ${q[2]}`).join('')+
+ `<h2>السؤال الثالث: مسائل تطبيقية (6 درجات)</h2>`+
+ NUM.slice(2).map((q,i)=>`<p><b>${13+i}. ${q[0]}</b></p><input type="number" step="any" placeholder="اكتب الناتج الرقمي..." value="${nums[i+2]}" onchange="nums[${i+2}]=this.value;quiz()"> ${q[2]}`).join('')+
+ `<p class="muted">راجع إجاباتك قبل الإرسال.</p><button class="primary" onclick="finish()">إرسال الإجابات وعرض النتيجة</button>`;
+}
+function finish(){
+ clearInterval(timer);
+ let score=ans.filter((a,i)=>a==MCQ[i][2]).length;
+ nums.forEach((n,i)=>{if(Math.abs(parseFloat(n)-NUM[i][1])<0.01)score+= i<2?2:3});
+ const wrong=[];
+ MCQ.forEach((q,i)=>{if(ans[i]!=q[2])wrong.push(`س${i+1}: ${q[0]} — الصحيحة: ${q[1][q[2]]}`)});
+ NUM.forEach((q,i)=>{if(Math.abs(parseFloat(nums[i])-q[1])>=0.01)wrong.push(`س${11+i}: ${q[0]} — الصحيحة: ${q[1]} ${q[2]}`)});
+ let R=JSON.parse(localStorage.getItem('yazanResults')||'[]');R.push({name,score,pct:score/20*100,date:new Date().toLocaleString('ar')});localStorage.setItem('yazanResults',JSON.stringify(R));app.innerHTML=head()+`<h2>نتيجة ${name}</h2><div class="big">${score} / 20</div><p style="text-align:center">النسبة: ${score/20*100}٪</p>`+
+ (wrong.length?`<h2>شرح الأسئلة التي تحتاج مراجعة</h2>`+wrong.map(w=>`<p>${w}</p>`).join(''):'<p>ممتاز، كل الإجابات صحيحة 🎉</p>')+
+ `<button class="primary" onclick="copyR(${score})">نسخ النتيجة وإرسالها للمعلم</button>`;
+}
+function copyR(s){navigator.clipboard.writeText(`نتيجة ${name} في اختبار رياضيات مركزي محاكي — الصف السادس: ${s} من 20 (${s/20*100}٪)`);alert('نُسخت النتيجة، الصقها وأرسلها')}
+function teacher(){let R=JSON.parse(localStorage.getItem('yazanResults')||'[]');let avg=R.length?(R.reduce((a,r)=>a+r.score,0)/R.length).toFixed(1):0;let top=R.length?Math.max(...R.map(r=>r.score)):0;
+app.innerHTML=head()+`<h2>لوحة المعلم</h2><p>عدد الطلاب المختبرين: <b>${R.length}</b></p><p>متوسط الدرجات (من 20): <b>${avg}</b></p><p>أعلى درجة محققة: <b>${top}</b></p>`+
+R.map((r,i)=>`<p>${i+1}. ${r.name} — ${r.score} / 20 (${r.pct}٪) — ${r.date}</p>`).join('')+
+`<button class="primary" onclick="navigator.clipboard.writeText(JSON.stringify(R));alert('نُسخت النتائج')">نسخ النتائج</button><button onclick="startScreen()">رجوع</button>`}
+startScreen();
+</script></body></html>
