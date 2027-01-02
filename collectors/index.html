@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تطبيق المحصل</title>
 <meta name="claude:search" content="شاشة جوال للمحصل تعرض بداية الجولة ونهايتها وما حصّله ومكافأته بأرقام كبيرة متحركة، وتبويب لفتح صفحات ملف الإكسل الخاص به.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,date=no"><meta name="theme-color" content="#0b5d43">
-<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="تحصيلي"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="تحصيلي"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><script>if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))document.querySelector("link[rel=manifest]").remove()</script>
 <style>
 @font-face{font-family:OwnNum;src:url(digits.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -34,8 +34,8 @@ nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--card);border-top:1p
 nav button{flex:1;max-width:270px;height:60px;border:0;border-radius:18px;background:none;color:var(--mut);font-family:inherit;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;gap:9px}nav svg{width:25px;height:25px}nav [aria-selected=true]{background:#0b6b4c;color:#fff}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e0a83c;outline-offset:2px}[hidden]{display:none!important}
 .ln{white-space:nowrap}.ln.w{white-space:normal;text-wrap:balance}
-#code{width:100%;height:64px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);text-align:center;font:900 30px OwnNum,sans-serif;letter-spacing:.2em;direction:ltr;margin:14px 0}.go{width:100%;height:60px;border:0;border-radius:16px;background:#0b6b4c;color:#fff;font-family:inherit;font-weight:800;font-size:20px}
-.steps{font-size:18px;line-height:1.9;margin:10px 0 16px}.alt{background:none;border:0;color:var(--mut);font-family:inherit;font-size:16px;min-height:48px;margin-top:8px}
+#code,#lk{width:100%;height:64px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);text-align:center;font:900 30px OwnNum,sans-serif;letter-spacing:.2em;direction:ltr;margin:14px 0}.go{width:100%;height:60px;border:0;border-radius:16px;background:#0b6b4c;color:#fff;font-family:inherit;font-weight:800;font-size:20px}
+#lk{font-size:16px;letter-spacing:0}.steps{font-size:18px;line-height:1.9;margin:10px 0 16px}.alt{background:none;border:0;color:var(--mut);font-family:inherit;font-size:16px;min-height:48px;margin-top:8px}
 @media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}.mb i{transition:none}}
 </style></head><body>
 <header><h1 id="hi">تطبيق المحصل</h1><div class="sub" id="rn">جارٍ التحميل…</div></header>
@@ -81,22 +81,29 @@ function show(d){
  $('files').innerHTML='<h2>ملفاتي في الإكسل</h2>'+d.tabs.map(t=>link(t[0],t[1],ic(t[0]))).join('')+link('الملف كامل',null,'all','all');
  document.querySelector('nav').hidden=false;(document.fonts?document.fonts.ready:Promise.resolve()).then(play)}
 for(const t of['nums','files'])$('t-'+t).onclick=()=>{for(const q of['nums','files']){$(q).hidden=q!==t;$('t-'+q).setAttribute('aria-selected',q===t)}scrollTo(0,0);fit()};
-const API='https://script.google.com/macros/s/AKfycbyXjNt-fmGW1YF7K7JZ0i8B85CIoVBDu3Fx4MHPGz4HJziPlshH6Dn_cWzN7TkwXyDH/exec',K='mohasel.token',C='mohasel.last',S={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+const API='https://script.google.com/macros/s/AKfycbyXjNt-fmGW1YF7K7JZ0i8B85CIoVBDu3Fx4MHPGz4HJziPlshH6Dn_cWzN7TkwXyDH/exec',S={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+const isKey=k=>/^[A-Za-z0-9]{16}$/.test(k||''),hk=location.hash.slice(1);if(isKey(hk))S.set('mohasel.key',hk);
+/* الآيفون يفتح الأيقونة على رابط الصفحة نفسه، والأندرويد يحتفظ بالمفتاح في تخزين المتصفح */
+const KEY=isKey(hk)?hk:S.get('mohasel.key'),K='mohasel.token.'+KEY,C='mohasel.last.'+KEY;
+addEventListener('hashchange',()=>location.reload());
 const call=o=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0;return r.json()});
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
-const MSG={code:'الكود غير صحيح، راجعه وحاول مرة أخرى.',used:'الكود مستخدم على جوال آخر. اطلب كودًا جديدًا من مدير التحصيل.',wait:'محاولات كثيرة. حاول لاحقًا أو كلّم مدير التحصيل.',server:'الخدمة غير متاحة الآن، حاول بعد قليل.'};
+const MSG={code:'الكود غير صحيح، راجعه وحاول مرة أخرى.',used:'الرابط مفعّل على 3 جوالات. اطلب رابطًا جديدًا من مدير التحصيل.',link:'الرابط غير صالح. اطلب رابطك من مدير التحصيل.',wait:'محاولات كثيرة. حاول بعد ساعة.',server:'الخدمة غير متاحة الآن، حاول بعد قليل.'};
 let inst=null;
 function card(html){document.querySelector('nav').hidden=true;$('files').hidden=true;$('nums').hidden=false;$('nums').innerHTML='<div class="k">'+html+'</div>';fit()}
 function codeForm(){$('hi').textContent='تطبيق المحصل';$('rn').textContent='مدارس أجيال المعرفة';
- card('<div class="kl">اكتب الكود الشخصي</div><div class="kn">مرة واحدة فقط</div><form id="cf"><input id="code" aria-label="الكود الشخصي" inputmode="numeric" autocomplete="off" maxlength="4"><button class="go">دخول</button></form><div class="kn" id="er" role="alert"></div>');
+ card('<div class="kl">اكتب الكود</div><div class="kn">مرة واحدة فقط</div><form id="cf"><input id="code" aria-label="الكود" inputmode="numeric" autocomplete="off" maxlength="4"><button class="go">دخول</button></form><div class="kn" id="er" role="alert"></div>');
  $('cf').onsubmit=async e=>{e.preventDefault();const b=document.querySelector('.go'),c=$('code').value.replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632).replace(/\D/g,'');if(c.length!==4){$('er').textContent='الكود مكوّن من 4 أرقام.';return}
-  b.disabled=true;b.textContent='جارٍ الدخول…';try{const r=await call({code:c});if(r.ok){S.set(K,r.token);load();return}$('er').textContent=MSG[r.error]||MSG.server}catch{$('er').textContent='تعذر الاتصال، تأكد من الإنترنت.'}b.disabled=false;b.textContent='دخول'}}
+  b.disabled=true;b.textContent='جارٍ الدخول…';try{const r=await call({key:KEY,code:c});if(r.ok){S.set(K,r.token);load();return}$('er').textContent=MSG[r.error]||MSG.server}catch{$('er').textContent='تعذر الاتصال، تأكد من الإنترنت.'}b.disabled=false;b.textContent='دخول'}}
+function noKey(){$('hi').textContent='تطبيق المحصل';$('rn').textContent='مدارس أجيال المعرفة';
+ card('<div class="kl">افتح رابطك الخاص</div><div class="steps">افتح الرابط الذي وصلك من مدير التحصيل، أو الصقه هنا.</div><form id="lf"><input id="lk" aria-label="الرابط الخاص" autocomplete="off"><button class="go">متابعة</button></form><div class="kn" id="er" role="alert"></div>');
+ $('lf').onsubmit=e=>{e.preventDefault();const k=$('lk').value.trim().split('#').pop();if(isKey(k)){S.set('mohasel.key',k);location.hash=k}else $('er').textContent='الرابط غير مكتمل.'}}
 function install(){$('hi').textContent='تطبيق المحصل';$('rn').textContent='مدارس أجيال المعرفة';
  card('<div class="kl">ثبّت التطبيق أولاً</div><div class="steps">'+(ios?'افتح الصفحة من سفاري، واضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية». بعدها افتح التطبيق من أيقونته واكتب الكود.':'اضغط الزر، أو افتح قائمة المتصفح ⋮ ثم «تثبيت التطبيق». بعدها افتحه من أيقونته واكتب الكود.')+'</div>'+(ios?'':'<button class="go" id="in">تثبيت التطبيق</button><button class="alt" id="sk">المتابعة من المتصفح</button>'));
  if(!ios){$('in').onclick=()=>{if(inst){inst.prompt();inst=null}else document.querySelector('.steps').textContent='افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'};$('sk').onclick=codeForm}}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});
 let busy=false,at=0;
-async function load(){const t=S.get(K);if(!t){app?codeForm():install();return}if(busy)return;busy=true;
+async function load(){if(!isKey(KEY)){noKey();return}const t=S.get(K);if(!t){app?codeForm():install();return}if(busy)return;busy=true;
  const old=S.get(C);if(old&&!at){try{show(JSON.parse(old))}catch{}}
  try{const r=await call({token:t});if(r.ok){const s=JSON.stringify(r.data),same=s===S.get(C);S.set(C,s);if(!same||!at&&!old)show(r.data);at=Date.now()}
   else if(r.error==='auth'){S.del(K);S.del(C);at=0;codeForm()}else if(!old)card('<div class="kl">'+MSG.server+'</div>')}
