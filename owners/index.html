@@ -66,9 +66,9 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;re
  const stageCards=d.stages.map(x=>`<div class="stage"><div class="sname">${x.name}</div><div><span class="spct">${x.pct}%</span></div><div class="vbar"><div class="vfill" style="height:${Math.max(x.pct,3)}%"></div></div><div class="sbig">${fmt(x.collected)}</div><div class="slabel">المحصّل</div><div class="srow"><span>إجمالي المستحقات</span><b>${fmt(x.total)}</b></div><div class="srow"><span>المتبقي للتحصيل</span><b class="amber">${fmt(x.remaining)}</b></div></div>`).join('');
  document.getElementById('updated').textContent='البيانات حتى تاريخ: '+d.dataUntil;
  document.getElementById('app').innerHTML=`
- <div class="hero"><div class="label">${icon(I.wallet)} إجمالي رسوم العام الدراسي الحالي 1448 (2026/2027)</div><div class="big">${fmt(s.totalDue)}</div></div>
- <div class="hero"><div class="label green">${icon(I.chart)} الرسوم المحصّلة من العام الدراسي الحالي</div><div class="big">${fmt(s.collected)}</div><div class="note">من بداية العام الدراسي إلى تاريخ التحديث</div></div>
- <div class="hero"><div class="label">${icon(I.wallet)} الرسوم المتبقية</div><div class="big">${fmt(s.uncollected)}</div><div class="note">الرصيد المتبقي على طلاب العام الحالي، العام الدراسي كاملًا، جميع المراحل</div></div>
+ <div class="hero"><div class="label">${icon(I.wallet)} إجمالي المستحقات (رسوم العام الحالي 1448 والأرصدة السابقة)</div><div class="big">${fmt(s.totalDue)}</div></div>
+ <div class="hero"><div class="label green">${icon(I.chart)} إجمالي المبالغ المحصّلة</div><div class="big">${fmt(s.collected)}</div><div class="note">من بداية العام الدراسي إلى تاريخ التحديث</div></div>
+ <div class="hero"><div class="label">${icon(I.wallet)} المستحقات غير المحصّلة</div><div class="big">${fmt(s.uncollected)}</div><div class="note">الرصيد المتبقي على طلاب العام الحالي، العام الدراسي كاملًا، جميع المراحل</div></div>
  <div class="grid">
   <div class="card"><div class="label">نسبة التحصيل</div><div class="num green">${rate.toFixed(1)}%</div></div>
  </div>
@@ -79,10 +79,10 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;re
   <div class="row"><span>رسوم الفصل الدراسي الثاني</span><b>${fmt(s.term2)}</b></div>
   <div class="note">تحصيلها مرتبط باستمرار الطالب في الفصل الدراسي الثاني</div>
  </div>
- <h2>${icon(I.pin)} المستحقات والتحصيل</h2>
+ <h2>${icon(I.pin)} المستحقات والتحصيل</h2><div class="note" style="margin:-6px 4px 14px">البيانات من 18/10/2026، بداية عمل فريق التحصيل</div>
  <div class="grid">${d.branches.map(b=>`<div class="card"><div class="label teal">${b.name}</div><div class="row"><span>إجمالي المستحقات</span><b>${fmt(b.total)}</b></div><div class="row"><span>المحصّل</span><b class="green">${fmt(b.collected)}</b></div><div class="row"><span>المتبقي للتحصيل</span><b class="amber">${fmt(b.remaining)}</b></div><div class="bar"><div class="fill" style="width:${b.pct}%"></div></div><div class="note">نسبة التحصيل ${b.pct}%</div></div>`).join('')}</div>
- <h2>${icon(I.layers)} المراحل الدراسية</h2><div class="board">${stageCards}</div>
- <h2>${icon(I.layers)} مدارس البنات</h2>
+ <h2>${icon(I.layers)} المراحل الدراسية</h2><div class="note" style="margin:-6px 4px 14px">البيانات من 18/10/2026، بداية عمل فريق التحصيل</div><div class="board">${stageCards}</div>
+ <h2>${icon(I.layers)} مدارس البنات</h2><div class="note" style="margin:-6px 4px 14px">البيانات من 18/10/2026، بداية عمل فريق التحصيل</div>
  <div class="card">${(d.girls||[]).map(g=>`<div class="row"><span>${g.name}</span><b>${fmt(g.collected)}</b></div><div class="note" style="text-align:right">إجمالي المستحقات ${fmt(g.total)} · نسبة التحصيل ${g.pct}%</div>`).join('')}</div>
  <h2>${icon(I.cap)} الخريجون</h2>
  <div class="card"><div class="label" style="text-align:right">خريجو العام الدراسي 1447 (الصف الثالث الثانوي)</div>

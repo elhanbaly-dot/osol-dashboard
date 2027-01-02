@@ -1,29 +1,28 @@
 {
- "dataUntil": "2026-12-31",
+ "dataUntil": "2027-01-01",
  "summary": {
-  "totalDue": 10940710,
+  "totalDue": 10936710,
   "collected": 3446797,
-  "discounts": 112959,
-  "uncollected": 7380954,
+  "uncollected": 7376954,
   "collectedApprox": 2231785,
   "collectedActual": 1215012,
-  "prevBalances": 2330738,
-  "term1": 1983196,
+  "prevBalances": 2329238,
+  "term1": 1980696,
   "term2": 3067020
  },
  "branches": [
   {
    "name": "القويعية",
    "total": 3108132,
-   "collected": 431459,
-   "remaining": 2676673,
+   "collected": 431959,
+   "remaining": 2676173,
    "pct": 13.9
   },
   {
    "name": "المزاحمية",
    "total": 5260637,
-   "collected": 556357,
-   "remaining": 4704280,
+   "collected": 559857,
+   "remaining": 4700780,
    "pct": 10.6
   }
  ],
@@ -38,9 +37,9 @@
   {
    "name": "الابتدائي",
    "total": 1928136,
-   "collected": 164077,
-   "remaining": 1764059,
-   "pct": 8.5
+   "collected": 165577,
+   "remaining": 1762559,
+   "pct": 8.6
   },
   {
    "name": "المتوسط",
@@ -52,8 +51,8 @@
   {
    "name": "الثانوي",
    "total": 5375745,
-   "collected": 724523,
-   "remaining": 4651222,
+   "collected": 727023,
+   "remaining": 4648722,
    "pct": 13.5
   }
  ],
