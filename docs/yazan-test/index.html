@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار يزن – رياضيات الصف السادس</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#142b45;font-family:Tahoma,Arial,sans-serif}
+.wrap{max-width:760px;margin:22px auto;padding:14px}.hero{background:linear-gradient(120deg,#087f65,#142d4d);color:white;padding:28px 22px;border-radius:20px}
+h1{font-size:clamp(24px,5vw,36px);margin:0 0 10px}.muted{opacity:.85}.panel{background:white;border-radius:18px;padding:22px;margin-top:16px;box-shadow:0 5px 22px #18324b12}
+input{width:100%;padding:15px;border:1px solid #ccd5df;border-radius:12px;font-size:18px;margin:10px 0}
+button{border:0;background:#07966f;color:#fff;padding:14px 20px;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer}
+button.secondary{background:#173452}button:disabled{opacity:.5}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{flex:1;min-width:110px;background:#ffffff20;padding:12px;border-radius:12px;text-align:center}
+.q{border:1px solid #e2e8ee;padding:17px;border-radius:14px;margin:14px 0}.q h3{margin:0 0 12px;font-size:18px}.opt{display:block;padding:11px;border:1px solid #d9e0e7;border-radius:10px;margin:8px 0;cursor:pointer}.opt:has(input:checked){border-color:#07966f;background:#eaf8f3}.opt input{width:auto;margin:0 8px 0 0}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center}.bar{height:8px;background:#e6ebef;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;background:#07966f;width:0}
+.hidden{display:none}.score{font-size:52px;font-weight:bold;color:#078462}.small{color:#68798a;font-size:14px}.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+</style></head>
+<body><main class="wrap">
+<section class="hero"><div class="muted">اختبار رياضيات مركزي – الصف السادس الابتدائي</div><h1>أهلًا يا بطل يزن! ⭐</h1><div>اختبار تفاعلي لقياس مهاراتك الأساسية. اقرأ جيدًا واختر الإجابة.</div>
+<div class="stats"><div class="stat"><b>14</b><br>سؤالًا</div><div class="stat"><b>20</b><br>درجة</div><div class="stat"><b>60</b><br>دقيقة</div></div></section>
+<section class="panel" id="start"><h2>جاهز للتحدي؟</h2><label for="student">اسم الطالب</label><input id="student" value="يزن محمد الحنبلي" autocomplete="name"><p class="small">لن تظهر الإجابات الصحيحة إلا بعد تسليم الاختبار.</p><button id="begin">ابدأ الاختبار الآن ←</button></section>
+<section class="panel hidden" id="exam"><div class="top"><b id="counter">السؤال 1 من 14</b><b id="clock">60:00</b></div><div class="bar"><span id="progress"></span></div><form id="quiz"></form><div class="top"><button type="button" class="secondary" id="prev">السابق</button><button type="button" id="next">التالي</button></div><p class="small">يمكنك الرجوع للأسئلة قبل التسليم.</p><button type="button" id="submit">إنهاء الاختبار وتسليم الإجابات</button></section>
+<section class="panel hidden" id="result"><h2>نتيجة اختبار يزن</h2><div class="score" id="score"></div><h3 id="grade"></h3><p id="summary"></p><div id="details"></div><div class="result-actions"><button id="share">مشاركة النتيجة</button><button class="secondary" onclick="location.reload()">إعادة الاختبار</button></div><p class="small">تُحفظ النتيجة على جهاز الطالب، ويمكنه مشاركة تقريرها مع ولي الأمر.</p></section>
+</main>
+<script>
+const questions=[
+["ما ناتج ٣٤٥ + ٢٧٨؟",["٦١٣","٦٢٣","٦٣٣","٦٢١"],1],
+["ما قيمة ٧ × (٨ + ٢)؟",["٥٦","٧٠","٦٦","٨٠"],1],
+["ما الكسر المكافئ للكسر ٣/٤؟",["٦/٨","٤/٦","٥/٨","٦/٧"],0],
+["العدد ٠٫٥ يساوي الكسر ١/٢.",["صح","خطأ"],0],
+["ما ناتج ٩٦٠ ÷ ١٢؟",["٧٠","٨٠","٩٠","٦٠"],1],
+["محيط مربع طول ضلعه ٩ سم يساوي؟",["١٨ سم","٢٧ سم","٣٦ سم","٨١ سم"],2],
+["أي الأعداد التالية أعداد أولية؟ (اختر كل الإجابات الصحيحة)",["٧","٩","١١","١٥"],[0,2]],
+["ما مساحة مستطيل طوله ٨ سم وعرضه ٥ سم؟",["١٣ سم²","٢٦ سم²","٤٠ سم²","٣٠ سم²"],2],
+["العدد ١/٤ أكبر من العدد ١/٢.",["صح","خطأ"],1],
+["إذا كان ثمن القلم ٧ ريالات، فكم ثمن ٦ أقلام؟",["٣٥ ريالًا","٤٢ ريالًا","٤٩ ريالًا","٣٦ ريالًا"],1],
+["ما العدد العشري الذي يمثل الكسر ٣/١٠؟",["٠٫٠٣","٠٫٣","٣٫٠","٠٫٣٠"],1],
+["ما المتوسط الحسابي للأعداد ٦، ٨، ١٠؟",["٦","٨","١٠","٢٤"],1],
+["إذا كانت الساعة ٣:٤٥، فكم تصبح بعد ٣٥ دقيقة؟",["٤:١٠","٤:٢٠","٤:٣٥","٥:٢٠"],1],
+["ما قيمة التعبير ٤٨ - ٦ × ٥؟",["٢١٠","١٨","٤٢","٢٤٠"],1]
+];
+let answers=Array(questions.length).fill(null),idx=0,remaining=3600,timer;
+const $=id=>document.getElementById(id);
+function render(){ $('counter').textContent=`السؤال ${idx+1} من 14`; $('progress').style.width=((idx+1)/14*100)+'%';
+const [q,opts,key]=questions[idx];$('quiz').innerHTML=`<div class="q"><h3>${idx+1}. ${q}</h3>${opts.map((o,i)=>`<label class="opt"><input type="${Array.isArray(key)?'checkbox':'radio'}" name="answer" value="${i}" ${Array.isArray(answers[idx])?answers[idx].includes(i)?'checked':'':answers[idx]===i?'checked':''}> ${o}</label>`).join('')}</div>`;
+$('prev').disabled=idx===0;$('next').textContent=idx===13?'مراجعة السؤال الأول':'التالي';}
+function read(){const selected=[...document.querySelectorAll('#quiz input:checked')].map(x=>+x.value);answers[idx]=Array.isArray(questions[idx][2])?selected:(selected.length?selected[0]:null);}
+$('begin').onclick=()=>{if(!$('student').value.trim()){alert('اكتب اسم الطالب أولًا');return} $('start').classList.add('hidden');$('exam').classList.remove('hidden');render();timer=setInterval(()=>{remaining--;let m=Math.floor(remaining/60),s=remaining%60;$('clock').textContent=`${m}:${String(s).padStart(2,'0')}`;if(remaining<=0)finish()},1000)};
+$('prev').onclick=()=>{read();idx--;render()};$('next').onclick=()=>{read();idx=(idx+1)%14;render()};$('submit').onclick=()=>{read();if(answers.some(a=>a===null||(Array.isArray(a)&&!a.length))&&!confirm('هناك أسئلة لم تتم الإجابة عنها. هل تريد التسليم؟'))return;finish()};
+function finish(){clearInterval(timer);let earned=0,review=[];questions.forEach(([q,opts,key],i)=>{let a=answers[i],ok=Array.isArray(key)?Array.isArray(a)&&key.length===a.length&&key.every(x=>a.includes(x)):a===key;if(ok)earned++;review.push(`<p><b>${i+1}. ${ok?'✓':'✗'}</b> ${q}<br><span class="small">الإجابة الصحيحة: ${Array.isArray(key)?key.map(k=>opts[k]).join('، '):opts[key]}</span></p>`)});let points=Math.round(earned/14*200)/10;let name=$('student').value.trim();$('exam').classList.add('hidden');$('result').classList.remove('hidden');$('score').textContent=`${points} / 20`;$('grade').textContent=points>=18?'ممتاز 🌟':points>=16?'جيد جدًا 👏':points>=12?'جيد 👍':points>=10?'مقبول':'يحتاج إلى تدريب أكثر';$('summary').textContent=`الطالب: ${name} — الإجابات الصحيحة: ${earned} من 14 — النسبة: ${Math.round(earned/14*100)}٪`;$('details').innerHTML=review.join('');window.resultText=`نتيجة اختبار الرياضيات\nالطالب: ${name}\nالدرجة: ${points} من 20\nالصحيحة: ${earned} من 14\nالنسبة: ${Math.round(earned/14*100)}٪`; }
+$('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'نتيجة اختبار يزن',text:window.resultText});else{await navigator.clipboard.writeText(window.resultText);alert('تم نسخ النتيجة، أرسلها إلى ولي الأمر.')}}catch(e){}};
+</script></body></html>
