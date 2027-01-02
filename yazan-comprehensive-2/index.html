@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43"><title>الاختبار الشامل في الرياضيات - يزن</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172b4d;font-family:Tahoma,Arial,sans-serif;line-height:1.8}.wrap{max-width:850px;margin:auto;padding:18px}.hero{background:linear-gradient(135deg,#102a43,#176b87);color:white;border-radius:20px;padding:24px;margin:10px 0 18px}.hero h1{margin:0 0 8px;font-size:25px}.muted{opacity:.85;font-size:14px}.bar{height:8px;background:#dce5ee;border-radius:20px;overflow:hidden;margin:14px 0}.bar span{display:block;height:100%;width:0;background:#16a085;transition:.2s}.q{background:white;border:1px solid #e3eaf1;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #102a4309}.q h3{font-size:17px;margin:0 0 12px}.num{color:#16809a;font-weight:bold}.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:7px 0;border:1px solid #e2e8f0;border-radius:11px;cursor:pointer}.opt:has(input:checked){background:#eaf5f7;border-color:#16809a}.opt input{margin-top:7px;accent-color:#16809a}.hint{margin-top:10px}.hint summary{color:#147d92;cursor:pointer;font-size:14px}.hint p{margin:5px 0;color:#526579;font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.btn{border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:bold;cursor:pointer}.primary{background:#087e8b;color:white}.secondary{background:#e4ebf2;color:#18344d}#result{display:none;background:white;border-radius:18px;padding:22px;margin:20px 0;border:2px solid #168b83}#result h2{margin-top:0}.score{font-size:34px;font-weight:bold;color:#087e8b}.small{font-size:13px;color:#62758a}.feedback{margin:12px 0;padding:12px;border-radius:10px;background:#f4f7fa}.correct{border-right:4px solid #15966c}.wrong{border-right:4px solid #d97757}footer{text-align:center;color:#718096;font-size:12px;padding:20px}
+</style></head>
+<body><main class="wrap">
+<header class="hero"><h1>الاختبار الشامل في رياضيات الصف السادس</h1><div>اختبار مراجعة شامل للفصلين الدراسيين</div><p class="muted">20 سؤالًا · اختيار من متعدد وأسئلة متعددة الإجابات · تصحيح تلقائي</p><div class="bar"><span id="progress"></span></div><div class="muted" id="count">تمت الإجابة عن 0 من 20 سؤالًا</div></header>
+<div id="quiz"></div>
+<div class="actions"><button class="btn primary" id="submit">إنهاء الاختبار وإظهار النتيجة</button><button class="btn secondary" id="reset">إعادة المحاولة</button></div>
+<section id="result"></section>
+<footer>بالتوفيق يا يزن 🌟</footer></main>
+<script>
+const questions = [
+["إذا كانت 5س + 7 = 42، فما قيمة س؟",["5","7","8","9"],1,"اعزل الحد الذي يحتوي على س، ثم اقسم على معاملها."],
+["ما قيمة 4³ − 2⁴؟",["32","40","48","56"],2,"احسب كل قوة أولًا ثم نفّذ عملية الطرح."],
+["قاعدة الدالة: اضرب العدد في 3 ثم اطرح 2. ما الناتج عندما يكون المدخل 8؟",["18","20","22","26"],2,"طبّق الضرب أولًا ثم الطرح."],
+["ما الوسيط للبيانات: 4، 7، 9، 12، 15، 18؟",["9","10.5","12","11"],1,"عندما يكون عدد القيم زوجيًا، استخدم القيمتين في المنتصف."],
+["متوسط 4 أعداد يساوي 15. إذا كانت ثلاثة منها 12 و14 و18، فما العدد الرابع؟",["14","15","16","18"],2,"حوّل المتوسط إلى مجموع كلي ثم اطرح مجموع الأعداد المعروفة."],
+["احسب: 12.5 + 3.75 − 4.2",["11.95","12.05","12.15","12.25"],1,"رتّب الفواصل العشرية في أعمدة قبل الحساب."],
+["اشترى متجر 2.5 كجم من التفاح، وسعر الكيلوجرام 8.4 ريالات. كم دفع؟",["20 ريالًا","21 ريالًا","22 ريالًا","24 ريالًا"],1,"اضرب سعر الوحدة في عدد الكيلوجرامات."],
+["ما ناتج 7.2 ÷ 0.3؟",["2.4","12","24","240"],2,"حوّل المقسوم عليه إلى عدد كلي بتحريك الفاصلة في العددين بالمقدار نفسه."],
+["ما أبسط صورة للكسر 45/60؟",["2/3","3/4","4/5","5/6"],1,"ابحث عن أكبر عدد يقسم البسط والمقام دون باقٍ."],
+["احسب: 5/6 − 1/4",["7/12","4/10","2/3","3/12"],0,"وحّد المقامين قبل إجراء عملية الطرح."],
+["ما ناتج 1 1/2 × 2 2/3؟",["3","4","4 1/2","5"],1,"حوّل العددين الكسريين إلى كسرين غير فعليين."],
+["لدى أحمد 3 1/2 لتر من العصير، ويريد تعبئته في زجاجات سعة كل منها 1/2 لتر. كم زجاجة يحتاج؟",["5","6","7","8"],2,"قسّم كمية العصير الكلية على سعة الزجاجة الواحدة."],
+["في فصل 18 طالبًا و24 طالبة. ما نسبة عدد الطلاب إلى عدد الطالبات في أبسط صورة؟",["2 : 3","3 : 4","4 : 3","3 : 5"],1,"اقسم طرفي النسبة على العامل المشترك الأكبر."],
+["إذا كان ثمن 6 دفاتر 27 ريالًا، فما ثمن 10 دفاتر بالسعر نفسه؟",["40 ريالًا","42 ريالًا","45 ريالًا","48 ريالًا"],2,"احسب سعر الدفتر الواحد ثم اضربه في 10."],
+["حصل طالب على 42 درجة من 60. ما نسبته المئوية؟",["60%","65%","70%","75%"],2,"حوّل الكسر إلى عدد عشري ثم إلى نسبة مئوية."],
+["صندوق يحتوي على 3 كرات حمراء و2 زرقاء و5 خضراء. اختر كل العبارات الصحيحة.",["احتمال الزرقاء 1/5","احتمال الحمراء 3/10","احتمال الخضراء 1/2","احتمال الصفراء 1/10"],[0,1,2],"احتمال الحدث يساوي عدد النواتج المناسبة مقسومًا على عدد النواتج الكلية.",true],
+["إذا كانت زاويتان متكاملتين، فإن مجموع قياسيهما يساوي 180 درجة.",["صحيح","خطأ"],0,"تذكّر الفرق بين الزوايا المتتامة والمتكاملة.",false],
+["مستطيل محيطه 34 سم وطوله 10 سم. ما مساحته؟",["60 سم²","70 سم²","80 سم²","90 سم²"],1,"أوجد العرض من قانون المحيط، ثم احسب المساحة."],
+["صندوق على شكل منشور مستطيل أبعاده 9 سم و4 سم و5 سم. ما حجمه؟",["160 سم³","170 سم³","180 سم³","190 سم³"],2,"اضرب الطول في العرض في الارتفاع."],
+["إذا قطع جسم مسافة 180 كيلومترًا في 3 ساعات بسرعة ثابتة، فإن سرعته 60 كيلومترًا في الساعة.",["صحيح","خطأ"],0,"قارن المسافة بالزمن باستخدام مفهوم المعدل.",false]
+];
+const host=document.getElementById('quiz');
+questions.forEach((q,i)=>{const multi=q[6]===true,tf=q[6]===false;const d=document.createElement('section');d.className='q';d.innerHTML='<h3><span class="num">السؤال '+(i+1)+'</span> — '+q[0]+'</h3>'+q[1].map((o,j)=>'<label class="opt"><input type="'+(multi?'checkbox':'radio')+'" name="q'+i+'" value="'+j+'"><span>'+String.fromCharCode(1571+j)+'. '+o+'</span></label>').join('')+'<details class="hint"><summary>تلميح</summary><p>'+q[3]+'</p></details>';host.appendChild(d)});
+function update(){let n=0;questions.forEach((q,i)=>{if(document.querySelectorAll('[name="q'+i+'"]:checked').length)n++});document.getElementById('count').textContent='تمت الإجابة عن '+n+' من 20 سؤالًا';document.getElementById('progress').style.width=(n/20*100)+'%'}
+host.addEventListener('change',update);
+document.getElementById('submit').onclick=()=>{let score=0,details='';questions.forEach((q,i)=>{const chosen=[...document.querySelectorAll('[name="q'+i+'"]:checked')].map(x=>+x.value);const key=Array.isArray(q[2])?q[2]:[q[2]];const ok=chosen.length===key.length&&key.every(x=>chosen.includes(x));if(ok)score++;details+='<div class="feedback '+(ok?'correct':'wrong')+'"><b>السؤال '+(i+1)+': '+(ok?'إجابة صحيحة':'إجابة غير صحيحة')+'</b><div>'+(Array.isArray(q[2])?'الإجابات الصحيحة: '+key.map(x=>q[1][x]).join('، '):'الإجابة الصحيحة: '+q[1][q[2]])+'</div></div>'});const r=document.getElementById('result');r.style.display='block';r.innerHTML='<h2>نتيجة يزن</h2><div class="score">'+score+' / 20</div><p>'+(score>=18?'ممتاز جدًا!':score>=15?'أداء جيد جدًا، استمر.':score>=10?'بداية جيدة، نحتاج مراجعة بعض المهارات.':'نحتاج إلى مراجعة هادئة وتدريب إضافي.')+'</p><p>النسبة: '+(score*5)+'%</p><hr>'+details;r.scrollIntoView({behavior:'smooth'})};
+document.getElementById('reset').onclick=()=>{document.querySelectorAll('input').forEach(x=>x.checked=false);document.getElementById('result').style.display='none';update();window.scrollTo({top:0,behavior:'smooth'})};
+update();
+</script></body></html>
