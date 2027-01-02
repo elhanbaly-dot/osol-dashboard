@@ -1,43 +1,40 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار رياضيات مركزي محاكي — الصف السادس</title>
-<style>body{font-family:system-ui,sans-serif;background:#f4f6f8;margin:0;padding:16px;color:#17251f}.card{max-width:680px;margin:auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 14px rgb(0 0 0/.06)}h1{font-size:26px;margin:4px 0}.badge{display:inline-block;background:#e6f2ee;color:#0d7a66;padding:4px 12px;border-radius:99px;font-weight:700}button{display:block;width:100%;margin:8px 0;padding:14px;border:1px solid #d7e2dc;border-radius:12px;background:#fff;font-size:18px;text-align:right;cursor:pointer}button.sel{background:#0d7a66;color:#fff}.primary{background:#0d7a66;color:#fff;text-align:center;font-weight:700}input{width:100%;box-sizing:border-box;padding:14px;border:1px solid #d7e2dc;border-radius:12px;font-size:18px}.muted{color:#5b6b62}.big{font-size:44px;font-weight:800;text-align:center}.bar{display:flex;justify-content:space-between;font-weight:700}</style></head>
-<body><div class="card" id="app"></div>
-<script>
-const MCQ=[["قيمة 6 + 4 × 5 =", ["50", "26", "30", "20"], 1], ["الكسر العشري لـ 3/5 =", ["0.35", "0.6", "0.53", "1.6"], 1], ["نسبة 2:5، إذا كان الثاني 25 فالأول:", ["5", "8", "10", "12"], 2], ["س + 14 = 30، س =", ["14", "16", "24", "44"], 1], ["25% من 80 =", ["15", "20", "25", "40"], 1], ["زاويتان متكاملتان إحداهما 70° فالأخرى:", ["20°", "90°", "110°", "130°"], 2], ["مساحة مستطيل 9×6 =", ["15 سم²", "30 سم²", "54 سم²", "63 سم²"], 2], ["حجم متوازي مستطيلات 3×4×5 =", ["12 سم³", "20 سم³", "60 سم³", "120 سم³"], 2], ["منوال {2,4,4,6,8} =", ["2", "4", "6", "8"], 1], ["احتمال اختيار حرف متحرك من كلمة (باب)؟", ["1/3", "2/3", "1/2", "0"], 0]];
-const NUM=[["متوسط (5,9,13) =", 9, ""], ["محيط مربع ضلعه 7 سم =", 28, "سم"], ["ثمن 3 أقلام بـ 4.5 ريال للواحد =", 13.5, "ريالاً"], ["مساحة مثلث قاعدته 10 وارتفاعه 6 =", 30, "م²"]];
-let ans=new Array(10).fill(-1),nums=new Array(4).fill(''),left=3600,timer,name='البطل يزن الحنبلي';
-const app=document.getElementById('app');
-function head(){return `<div style="background:#12283f;color:#fff;border-radius:12px;padding:16px;margin:-8px -8px 16px"><b style="font-size:22px">اختبار رياضيات مركزي محاكي</b><div>الصف السادس الابتدائي</div></div>`}
-function startScreen(){app.innerHTML=head()+`<div style="background:linear-gradient(135deg,#0a7a5c,#12283f);color:#fff;border-radius:16px;padding:24px;text-align:center"><span class="badge">الاختبارات المركزية - نواتج التعلم</span><h1>نموذج اختبار مركزي محاكي — رياضيات (سادس ابتدائي)</h1><p>أهلًا بك يا البطل يزن الحنبلي! مستعد للتفوق اليوم؟ 🌟</p><p>اختبار تفاعلي شامل يقيس المهارات الأساسية مع تصحيح فوري، شرح للحلول، وحفظ تلقائي للنتيجة.</p></div><div style="display:flex;gap:8px;margin:16px 0"><div style="flex:1;border:1px solid #d7e2dc;border-radius:12px;padding:12px;text-align:center"><b style="font-size:28px">60</b><div>دقيقة (الزمن)</div></div><div style="flex:1;border:1px solid #d7e2dc;border-radius:12px;padding:12px;text-align:center;background:#e6f7f1"><b style="font-size:28px;color:#0a7a5c">20</b><div>درجة كلية</div></div><div style="flex:1;border:1px solid #d7e2dc;border-radius:12px;padding:12px;text-align:center"><b style="font-size:28px">14</b><div>سؤالًا متنوعًا</div></div></div><label>اسم الطالب الثلاثي *</label>
-<input id="nm" value="${name}"><button class="primary" onclick="begin()">ابدأ الاختبار الآن ←</button>
-<button onclick="teacher()">لوحة المعلم (عرض النتائج)</button>`}
-function begin(){name=document.getElementById('nm').value||name;timer=setInterval(()=>{left--;const e=document.getElementById('tm');if(e)e.textContent=fmt();if(left<=0)finish()},1000);quiz()}
-function fmt(){return Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
-function answered(){return ans.filter(a=>a>=0).length+nums.filter(n=>n!=='').length}
-function quiz(){
- app.innerHTML=head()+`<div class="bar"><span>${name}</span><span id="tm">${fmt()}</span><span>تمت الإجابة على: ${answered()} / 14</span></div>
- <h2>السؤال الأول: اختيار من متعدد (10 درجات)</h2>`+
- MCQ.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b></p>`+q[1].map((o,j)=>`<button class="${ans[i]==j?'sel':''}" onclick="ans[${i}]=${j};quiz()">${'أبجد'[j]}) ${o}</button>`).join('')).join('')+
- `<h2>السؤال الثاني: إكمال الفراغات (4 درجات)</h2>`+
- NUM.slice(0,2).map((q,i)=>`<p><b>${11+i}. ${q[0]}</b></p><input type="number" step="any" placeholder="اكتب الناتج الرقمي..." value="${nums[i]}" onchange="nums[${i}]=this.value;quiz()"> ${q[2]}`).join('')+
- `<h2>السؤال الثالث: مسائل تطبيقية (6 درجات)</h2>`+
- NUM.slice(2).map((q,i)=>`<p><b>${13+i}. ${q[0]}</b></p><input type="number" step="any" placeholder="اكتب الناتج الرقمي..." value="${nums[i+2]}" onchange="nums[${i+2}]=this.value;quiz()"> ${q[2]}`).join('')+
- `<p class="muted">راجع إجاباتك قبل الإرسال.</p><button class="primary" onclick="finish()">إرسال الإجابات وعرض النتيجة</button>`;
-}
-function finish(){
- clearInterval(timer);
- let score=ans.filter((a,i)=>a==MCQ[i][2]).length;
- nums.forEach((n,i)=>{if(Math.abs(parseFloat(n)-NUM[i][1])<0.01)score+= i<2?2:3});
- const wrong=[];
- MCQ.forEach((q,i)=>{if(ans[i]!=q[2])wrong.push(`س${i+1}: ${q[0]} — الصحيحة: ${q[1][q[2]]}`)});
- NUM.forEach((q,i)=>{if(Math.abs(parseFloat(nums[i])-q[1])>=0.01)wrong.push(`س${11+i}: ${q[0]} — الصحيحة: ${q[1]} ${q[2]}`)});
- let R=JSON.parse(localStorage.getItem('yazanResults')||'[]');R.push({name,score,pct:score/20*100,date:new Date().toLocaleString('ar')});localStorage.setItem('yazanResults',JSON.stringify(R));app.innerHTML=head()+`<h2>نتيجة ${name}</h2><div class="big">${score} / 20</div><p style="text-align:center">النسبة: ${score/20*100}٪</p>`+
- (wrong.length?`<h2>شرح الأسئلة التي تحتاج مراجعة</h2>`+wrong.map(w=>`<p>${w}</p>`).join(''):'<p>ممتاز، كل الإجابات صحيحة 🎉</p>')+
- `<button class="primary" onclick="copyR(${score})">نسخ النتيجة وإرسالها للمعلم</button>`;
-}
-function copyR(s){navigator.clipboard.writeText(`نتيجة ${name} في اختبار رياضيات مركزي محاكي — الصف السادس: ${s} من 20 (${s/20*100}٪)`);alert('نُسخت النتيجة، الصقها وأرسلها')}
-function teacher(){let R=JSON.parse(localStorage.getItem('yazanResults')||'[]');let avg=R.length?(R.reduce((a,r)=>a+r.score,0)/R.length).toFixed(1):0;let top=R.length?Math.max(...R.map(r=>r.score)):0;
-app.innerHTML=head()+`<h2>لوحة المعلم</h2><p>عدد الطلاب المختبرين: <b>${R.length}</b></p><p>متوسط الدرجات (من 20): <b>${avg}</b></p><p>أعلى درجة محققة: <b>${top}</b></p>`+
-R.map((r,i)=>`<p>${i+1}. ${r.name} — ${r.score} / 20 (${r.pct}٪) — ${r.date}</p>`).join('')+
-`<button class="primary" onclick="navigator.clipboard.writeText(JSON.stringify(R));alert('نُسخت النتائج')">نسخ النتائج</button><button onclick="startScreen()">رجوع</button>`}
-startScreen();
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار يزن الثاني – رياضيات الصف السادس</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#17324d;font-family:Tahoma,Arial,sans-serif}.wrap{max-width:760px;margin:20px auto;padding:14px}.hero{background:linear-gradient(120deg,#087f65,#142d4d);color:#fff;padding:26px 22px;border-radius:20px}.hero h1{font-size:clamp(25px,5vw,35px);margin:12px 0}.stats{display:flex;gap:9px;margin-top:18px}.stat{flex:1;text-align:center;background:#ffffff20;border-radius:12px;padding:12px}.panel{background:#fff;padding:20px;border-radius:17px;margin-top:15px;box-shadow:0 5px 22px #18324b10}input[type=text]{width:100%;padding:14px;border:1px solid #cbd5df;border-radius:11px;font-size:17px;margin:9px 0 15px}button{border:0;border-radius:11px;background:#07966f;color:white;font-size:16px;font-weight:bold;padding:13px 18px;cursor:pointer}button.alt{background:#173452}button:disabled{opacity:.45}.hidden{display:none}.muted{color:#69798a;font-size:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.bar{height:8px;background:#e5ebef;border-radius:10px;margin:13px 0;overflow:hidden}.bar span{display:block;height:100%;background:#07966f;width:0}.q{border:1px solid #e0e7ed;padding:16px;border-radius:13px;margin:14px 0}.q h3{margin:0 0 12px;font-size:18px}.opt{display:block;padding:11px;border:1px solid #d8e0e7;border-radius:10px;margin:8px 0;cursor:pointer}.opt:has(input:checked){border-color:#07966f;background:#eaf8f3}.opt input{margin-left:8px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.score{font-size:48px;font-weight:bold;color:#078462}.history{padding:12px;border-bottom:1px solid #e5e9ed}.pill{display:inline-block;background:#e9f7f1;color:#087653;padding:5px 9px;border-radius:20px;font-size:13px}
+</style></head><body><main class="wrap">
+<section class="hero"><div>تحدي جديد • رياضيات الصف السادس الابتدائي</div><h1>اختبار يزن الثاني ⭐</h1><div>أسئلة جديدة ومتنوعة، مختلفة عن الاختبار الأول. ركّز واقرأ كل سؤال بهدوء.</div><div class="stats"><div class="stat"><b>14</b><br>سؤالًا</div><div class="stat"><b>20</b><br>درجة</div><div class="stat"><b>60</b><br>دقيقة</div></div></section>
+<section class="panel" id="start"><h2>جاهز للتحدي يا يزن؟</h2><label>اسم الطالب</label><input id="student" type="text" value="يزن محمد الحنبلي"><p class="muted">هذا اختبار جديد. لن تظهر الإجابات الصحيحة إلا بعد التسليم.</p><button id="begin">ابدأ الاختبار ←</button><div id="historyBox"></div></section>
+<section class="panel hidden" id="exam"><div class="top"><b id="counter"></b><b id="clock">60:00</b></div><div class="bar"><span id="progress"></span></div><form id="quiz"></form><div class="actions"><button type="button" class="alt" id="prev">السابق</button><button type="button" id="next">التالي</button></div><button type="button" id="submit">تسليم الاختبار</button><p class="muted">يمكنك الرجوع للأسئلة قبل التسليم.</p></section>
+<section class="panel hidden" id="result"><h2>نتيجة يزن</h2><div class="score" id="score"></div><h3 id="grade"></h3><p id="summary"></p><div id="details"></div><div class="actions"><button id="share">مشاركة النتيجة مع ولي الأمر</button><button class="alt" onclick="location.reload()">العودة</button></div><p class="muted">يحفظ هذا الإصدار سجل المحاولات على هذا الجهاز والمتصفح، ويمكن مشاركة كل نتيجة عبر واتساب.</p></section>
+</main><script>
+const qs=[
+["ما ناتج ٤٧٦ + ١٨٩؟",["٦٥٥","٦٦٥","٦٧٥","٦٦٣"],1],
+["احسب ٩ × (١٢ - ٥).",["٥٣","٦٣","٧٢","٤٥"],1],
+["أي كسر يساوي ٢/٥؟",["٤/١٠","٣/٥","٢/١٠","٥/٢"],0],
+["العدد ٢٫٧ أكبر من العدد ٢٫٠٧.",["صح","خطأ"],0],
+["ما ناتج ١٢٦٠ ÷ ١٥؟",["٧٤","٨٤","٩٤","٨٠"],1],
+["محيط مستطيل طوله ١٢ سم وعرضه ٧ سم؟",["١٩ سم","٣٨ سم","٨٤ سم","٤٢ سم"],1],
+["اختر مضاعفات العدد ٦ من القائمة.",["١٢","١٤","١٨","٢٥"],[0,2]],
+["ما مساحة مربع طول ضلعه ٧ سم؟",["١٤ سم²","٢٨ سم²","٤٩ سم²","٢١ سم²"],2],
+["العدد ٠٫٤ يساوي ٤/١٠.",["صح","خطأ"],0],
+["اشترت سارة ٣ دفاتر، ثمن الواحد ٨ ريالات، وقلماً بـ٥ ريالات. كم دفعت؟",["٢٤","٢٩","٣٤","١٣"],1],
+["قرّب العدد ٦٨٤٢ إلى أقرب مئة.",["٦٨٠٠","٦٩٠٠","٦٨٤٠","٧٠٠٠"],0],
+["ما الوسيط للأعداد ٣، ٩، ٥، ٧، ١؟",["٣","٥","٧","٩"],1],
+["بدأت رحلة الساعة ٨:٣٥ واستغرقت ساعة و٤٥ دقيقة. متى انتهت؟",["٩:٨٠","١٠:١٠","١٠:٢٠","١١:٢٠"],2],
+["ما قيمة ٧٢ ÷ ٨ + ٦ × ٣؟",["٣٦","٣٣","٢٧","٤٥"],2]
+];
+let answers=Array(qs.length).fill(null),i=0,left=3600,tick=null,resultText="";
+const el=id=>document.getElementById(id);
+function history(){let h=[];try{h=JSON.parse(localStorage.getItem("yazanMathAttemptsV2")||"[]")}catch(e){};el("historyBox").innerHTML=h.length?'<h3>سجل المحاولات على هذا الجهاز</h3>'+h.slice().reverse().map(x=>'<div class="history"><b>'+x.date+'</b><br>'+x.score+' من 20 — '+x.percent+'٪</div>').join(""):'<p class="muted">لا توجد محاولات سابقة لهذا الاختبار على هذا الجهاز.</p>'}
+function render(){el("counter").textContent="السؤال "+(i+1)+" من 14";el("progress").style.width=((i+1)/14*100)+"%";let [q,opts,key]=qs[i];el("quiz").innerHTML='<div class="q"><h3>'+(i+1)+'. '+q+'</h3>'+opts.map((o,j)=>'<label class="opt"><input type="'+(Array.isArray(key)?"checkbox":"radio")+'" name="ans" value="'+j+'" '+(Array.isArray(answers[i])?answers[i].includes(j)?"checked":"":answers[i]===j?"checked":"")+'>'+o+'</label>').join("")+'</div>';el("prev").disabled=i===0;el("next").textContent=i===13?"مراجعة السؤال الأول":"التالي"}
+function read(){let s=[...document.querySelectorAll("#quiz input:checked")].map(x=>+x.value);answers[i]=Array.isArray(qs[i][2])?s:(s.length?s[0]:null)}
+el("begin").onclick=()=>{if(!el("student").value.trim())return alert("اكتب اسم الطالب");el("start").classList.add("hidden");el("exam").classList.remove("hidden");render();tick=setInterval(()=>{left--;el("clock").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left<=0)finish()},1000)};
+el("prev").onclick=()=>{read();i--;render()};el("next").onclick=()=>{read();i=(i+1)%14;render()};el("submit").onclick=()=>{read();if(answers.some(a=>a===null||(Array.isArray(a)&&!a.length))&&!confirm("هناك أسئلة بلا إجابة. هل تريد التسليم؟"))return;finish()};
+function finish(){if(!tick&&el("exam").classList.contains("hidden"))return;clearInterval(tick);let correct=0,detail="";qs.forEach(([q,o,k],n)=>{let a=answers[n],ok=Array.isArray(k)?Array.isArray(a)&&a.length===k.length&&k.every(v=>a.includes(v)):a===k;if(ok)correct++;detail+='<p><b>'+(n+1)+'. '+(ok?"✓ صحيح":"✗ غير صحيح")+'</b> — '+q+'<br><span class="muted">الإجابة الصحيحة: '+(Array.isArray(k)?k.map(v=>o[v]).join("، "):o[k])+'</span></p>'});let score=Math.round(correct/14*200)/10,percent=Math.round(correct/14*100),name=el("student").value.trim(),date=new Date().toLocaleString("ar-SA");let record={date,score,percent,correct};let h=[];try{h=JSON.parse(localStorage.getItem("yazanMathAttemptsV2")||"[]")}catch(e){}h.push(record);localStorage.setItem("yazanMathAttemptsV2",JSON.stringify(h));resultText="نتيجة اختبار يزن الثاني\nالطالب: "+name+"\nالدرجة: "+score+" من 20\nالصحيحة: "+correct+" من 14\nالنسبة: "+percent+"٪\nالتاريخ: "+date;el("exam").classList.add("hidden");el("result").classList.remove("hidden");el("score").textContent=score+" / 20";el("grade").textContent=score>=18?"ممتاز 🌟":score>=16?"جيد جدًا 👏":score>=12?"جيد 👍":score>=10?"مقبول":"يحتاج إلى تدريب أكثر";el("summary").textContent="الطالب: "+name+" — "+correct+" إجابة صحيحة من 14 — النسبة "+percent+"٪";el("details").innerHTML=detail}
+el("share").onclick=async()=>{try{if(navigator.share)await navigator.share({title:"نتيجة اختبار يزن",text:resultText});else{await navigator.clipboard.writeText(resultText);alert("تم نسخ النتيجة")}}catch(e){}};
+history();
 </script></body></html>
