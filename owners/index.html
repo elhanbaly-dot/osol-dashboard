@@ -55,6 +55,29 @@ svg{width:25px;height:25px;vertical-align:-6px;stroke:currentColor;fill:none;str
 @media(prefers-color-scheme:dark){.mrow{border-color:#2a3831}.mname,.mmeta b{color:#e8f2ec}.mbar{background:#2a3831}}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}.trio .card{margin:0;padding:22px 10px}.trio .num{font-size:clamp(28px,5vw,42px)}@media(max-width:700px){.trio{grid-template-columns:1fr}}h2+.agrid{margin-top:0}.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}@media(max-width:700px){.agrid{grid-template-columns:1fr}}
 .ac{background:linear-gradient(145deg,#0b5d43,#0e7a57);color:#fff;border-radius:24px;border-top:5px solid #e0a83c;padding:20px 14px;text-align:center;box-shadow:0 6px 18px #0b5d4330}.av{font-size:42px;font-weight:900;direction:ltr;color:#ffe2a0}.at{font-size:16.5px;font-weight:800;line-height:1.6;margin:4px 0 8px}.an{font-size:14.5px;line-height:1.8;color:#dff5e9}
+
+/* أرقام كبيرة متحركة */
+.k{position:relative;overflow:hidden;container-type:inline-size;background:#fff;border-radius:26px;box-shadow:0 6px 22px #0b5d4314;padding:24px 14px 22px;margin-bottom:14px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.k .kl{font-size:19px;font-weight:800;color:#3d574c;line-height:1.5}.k .kn{font-size:15.5px;color:#63776e;line-height:1.7;margin-top:4px}
+.kv{display:block;direction:ltr;white-space:nowrap;font-weight:900;font-size:min(19vw,76px);font-size:min(19.5cqi,104px);line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#0b5d43;margin:4px 0}
+.kv.s{font-size:min(15vw,60px);font-size:min(17cqi,76px)}
+.k.g{background:linear-gradient(140deg,#084734,#0b6b4c 55%,#12946a);box-shadow:0 12px 30px #0b5d4355}.k.g .kl{color:#fff}.k.g .kn{color:#dff5e9}.k.g .kv{color:#ffe09a}
+.k.o{background:linear-gradient(140deg,#8a4b08,#b86d12 60%,#d48a24);box-shadow:0 12px 30px #b7791f4d}.k.o .kl,.k.o .kv{color:#fff}.k.o .kn{color:#fff1d6}
+.k.g::after,.k.o::after{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,#ffffff2e,transparent);transform:translateX(-130%);pointer-events:none}
+.k.in.g::after,.k.in.o::after{animation:sh 5.5s 1.6s ease-in-out infinite}@keyframes sh{0%{transform:translateX(-130%)}32%,100%{transform:translateX(330%)}}
+.k.rise{opacity:0;transform:translateY(34px) scale(.96)}.k.rise.in{opacity:1;transform:none;transition:opacity .6s,transform .8s cubic-bezier(.2,1.25,.4,1)}
+.kv.pop{animation:pop .5s ease-out}@keyframes pop{40%{transform:scale(1.07)}}
+.od{display:inline-flex;height:1.2em;overflow:hidden;vertical-align:top}.od span{display:block;height:1.2em}.od .r{will-change:transform}.od .r i{display:block;height:1.2em;font-style:normal;text-align:center}
+.ring{position:relative;width:min(78%,270px);margin:10px auto 4px;container-type:inline-size}.ring svg{display:block;width:100%;height:auto;transform:rotate(-90deg);stroke:none;vertical-align:0}.ring circle{fill:none;stroke-width:11;stroke:#e3eee8}.ring .f{stroke:#0e9a62;stroke-linecap:round;stroke-dasharray:var(--p) 100;transition:stroke-dasharray 1.9s cubic-bezier(.2,.8,.2,1)}
+.ring .kv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;font-size:58px;font-size:25cqi}
+.wait .ring .f{stroke-dasharray:0 100}
+.ks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}.ks .k{margin:0;display:flex;flex-direction:column;justify-content:center}.ks+.k{margin-top:14px}.k2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.ks,.k2{grid-template-columns:1fr}}
+h2{font-size:25px;text-align:center}.kt{font-size:24px;font-weight:900;color:#0e7a7a;margin-bottom:8px}.k hr{border:0;border-top:1px solid #e3eee8;margin:12px 8%}
+.m{padding:13px 4px;border-bottom:1px solid #eef3f0}.m:last-of-type{border:0}.m .t{font-size:17.5px;font-weight:800;color:#3d574c}.m .kv{font-size:min(12.5vw,50px);font-size:min(13cqi,58px);color:#0b7a4b;margin:0}
+.mb{height:14px;background:#e6eeea;border-radius:99px;overflow:hidden;margin-top:6px}.mb i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#0b7a4b,#2fc981);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}.wait .mb i{width:0}
+.am{color:#a8650d!important}
+@media(prefers-color-scheme:dark){h2{color:#dcebe3}.k:not(.g):not(.o){background:#1a2420}.k .kl,.m .t{color:#dcebe3}.k .kn{color:#a9bdb3}.k:not(.g):not(.o) .kv{color:#45d78c}.k:not(.g):not(.o) .kv.am{color:#f0b254!important}.ring circle{stroke:#2a3831}.ring .f{stroke:#35c47c}.kt{color:#4fc7c7}.m,.k hr{border-color:#2a3831}.mb{background:#2a3831}}
+@media(prefers-reduced-motion:reduce){.k.in::after{animation:none!important}.k.rise{opacity:1;transform:none}}
 </style></head><body>
 <header><h1>مؤشرات تحصيل الرسوم الدراسية</h1><div class="sub">مجلس الإدارة والملاك · مدارس أجيال المعرفة</div><div class="sub" id="updated">جارٍ التحميل…</div></header>
 <div class="wrap" id="app"></div>
@@ -63,103 +86,43 @@ const fmt=n=>Math.round(n||0).toLocaleString('en-US');
 const pct=(a,b)=>b?(a/b*100):0;
 const icon=p=>`<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`;
 const I={wallet:'M3 7a2 2 0 0 1 2-2h13v3M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1zM16 14h.01',chart:'M3 3v18h18M7 15l4-5 3 3 5-7',pin:'M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11zM12 12h.01',layers:'M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5',cap:'M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5'};
+/* أرقام دوّارة: كل خانة تدور ثم تستقر، وبعدها يُعاد النص الأصلي كما هو */
+function roll(el,delay){
+ const txt=el.dataset.v||(el.dataset.v=el.textContent); if(el.dataset.b)return; el.dataset.b=1; el.setAttribute('aria-label',txt);
+ const od=document.createElement('span'),rs=[]; od.className='od'; od.setAttribute('aria-hidden','true');
+ [...txt].forEach(c=>{const x=document.createElement('span');
+  if(c>='0'&&c<='9'){x.className='r';const n=10*(1+rs.length%2)+ +c;for(let q=0;q<=n;q++){const t=document.createElement('i');t.textContent=q%10;x.append(t)}rs.push([x,n])}else x.textContent=c;
+  od.append(x)});
+ el.replaceChildren(od);
+ const last=rs.length-1;
+ const an=rs.map(([x,n],q)=>x.animate([{transform:'translateY(0)'},{transform:`translateY(${-n*1.2}em)`}],{duration:1300+q*130,delay,easing:'cubic-bezier(.16,.84,.24,1)',fill:'both'}));
+ const done=()=>{if(!el.dataset.b)return;delete el.dataset.b;el.textContent=txt;el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),520)};
+ if(last<0)done();else{an[last].onfinish=done;setTimeout(done,delay+1300+last*130+400)}
+}
+function play(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window)||!Element.prototype.animate)return;
+ const go=(c,d)=>c.querySelectorAll('.kv').forEach((e,q)=>roll(e,d+q*110));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');e.target.classList.remove('wait');go(e.target,150)}),{threshold:.12});
+ document.querySelectorAll('.k').forEach(c=>{c.classList.add('rise','wait');io.observe(c);
+  c.addEventListener('click',()=>{c.classList.add('wait');void c.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.remove('wait')));go(c,0)})});
+}
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
  const mx=Math.max(...d.months.map(x=>x.v)),sum=d.months.reduce((a,x)=>a+x.v,0);
  document.getElementById('updated').textContent='البيانات حتى تاريخ: '+d.dataUntil;
  document.getElementById('app').innerHTML=`
- <div class="trio"><div class="card"><div class="label">إجمالي المبالغ المحصّلة</div><div class="num green">${fmt(d.collected)}</div><div class="note">منذ 1/8/2026</div></div>
- <div class="card"><div class="label">المتأخرات المستحقة الآن</div><div class="num amber">${fmt(d.late)}</div><div class="note">حتى نهاية الفصل الأول</div></div>
- <div class="card"><div class="label">نسبة تحصيل العام الحالي</div><div class="num green">${d.rate.toFixed(1)}%</div><div class="note">من رسوم العام والأرصدة السابقة</div></div></div>
- <div class="card"><div class="row"><span>المتبقي من رسوم الفصل الدراسي الثاني</span><b>${fmt(d.term2)}</b></div></div>
- ${d.achievements.length?`<h2>إنجازات المرحلة الثانوية</h2><div class="agrid">${d.achievements.map(a=>`<div class="ac"><div class="av">${a.v}</div><div class="at">${a.t}</div><div class="an">${a.n.join('<br>')}</div></div>`).join('')}</div>`:''}
- <h2>التحصيل الشهري</h2><div class="card">${d.months.map(x=>`<div class="mrow"><div class="mhead"><span class="mname">${x.name}${x.approx?' <small class="na">(تقريبي)</small>':''}${x.live?' <small class="na">(حتى تاريخه)</small>':''}</span><span class="mval">${fmt(x.v)}</span></div><div class="mbar"><div class="mfill" style="width:${(x.v/mx*100).toFixed(1)}%"></div></div></div>`).join('')}<div class="row"><span>المجموع</span><b>${fmt(sum)}</b></div><div class="note">من جميع المصادر</div></div>
- <h2>الفروع</h2><div class="grid">${d.branches.map(b=>`<div class="card"><div class="label teal">${b.name}</div><div class="row"><span>المتأخرات المستحقة الآن</span><b>${fmt(b.late)}</b></div><div class="row"><span>المحصّل منذ بدء فريق التحصيل</span><b>${fmt(b.collected)}</b></div></div>`).join('')}</div>
- <div class="card"><div class="row"><span>الرصيد المتبقي على خريجي 1447 (غير مشمول في المتأخرات)</span><b>${fmt(d.gradRemaining)}</b></div></div>
+ <div class="ks">
+ <div class="k g"><div class="kl">إجمالي المبالغ المحصّلة</div><b class="kv">${fmt(d.collected)}</b><div class="kn">منذ 1/8/2026</div></div>
+ <div class="k o"><div class="kl">المتأخرات المستحقة الآن</div><b class="kv">${fmt(d.late)}</b><div class="kn">حتى نهاية الفصل الأول</div></div>
+ <div class="k"><div class="kl">نسبة تحصيل العام الحالي</div><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53"/><circle class="f" cx="60" cy="60" r="53" pathLength="100" style="--p:${d.rate}"/></svg><b class="kv">${d.rate.toFixed(1)}%</b></div><div class="kn">من رسوم العام والأرصدة السابقة</div></div></div>
+ <div class="k"><div class="kl">المتبقي من رسوم الفصل الدراسي الثاني</div><b class="kv">${fmt(d.term2)}</b></div>
+ ${d.achievements.length?`<h2>إنجازات المرحلة الثانوية</h2><div class="ks">${d.achievements.map(a=>`<div class="k g"><b class="kv">${a.v}</b><div class="kl">${a.t}</div><div class="kn">${a.n.join('<br>')}</div></div>`).join('')}</div>`:''}
+ <h2>التحصيل الشهري</h2><div class="k">${[...d.months].reverse().map(x=>`<div class="m"><div class="t">${x.name}${x.approx?' <small class="na">(تقريبي)</small>':''}${x.live?' <small class="na">(حتى تاريخه)</small>':''}</div><b class="kv">${fmt(x.v)}</b><div class="mb"><i style="--w:${(x.v/mx*100).toFixed(1)}%"></i></div></div>`).join('')}</div>
+ <div class="k g"><div class="kl">مجموع التحصيل الشهري</div><b class="kv">${fmt(sum)}</b><div class="kn">من جميع المصادر</div></div>
+ <h2>الفروع</h2><div class="k2">${d.branches.map(b=>`<div class="k"><div class="kt">${b.name}</div><div class="kl">المتأخرات المستحقة الآن</div><b class="kv s am">${fmt(b.late)}</b><hr><div class="kl">المحصّل منذ بدء فريق التحصيل</div><b class="kv s">${fmt(b.collected)}</b></div>`).join('')}</div>
+ <div class="k"><div class="kl">الرصيد المتبقي على خريجي 1447</div><b class="kv">${fmt(d.gradRemaining)}</b><div class="kn">غير مشمول في المتأخرات</div></div>
  <div class="small">مدارس أجيال المعرفة</div>`;
+ play();
 }).catch(()=>{document.getElementById('app').innerHTML='<div class="card">تعذر تحميل البيانات، حدّث الصفحة.</div>'});
-</script><script id="muse-countup-v1">
-(function(){
-if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var RE=/^(\s*)([+-]?)([\d,]+(?:\.\d+)?)(\s*%|\s*ر\.س|\s*ريال|\s*فاتورة|\s*فواتير|\s*طلبات|\s*طلب|\s*أصناف|\s*صنف)?(\s*)$/;
-var SEL='.n,.num,.big,.value,.amount,.sbig,.mval,.pv,.v,.spct,.pct,.count,.hero-num,.stat-num,.kpi-num';
-function fmt(v,dec,comma){
-  var s=Math.abs(v).toFixed(dec);
-  if(comma){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=p.join('.');}
-  return (v<0?'-':'')+s;
-}
-function animate(el,delay){
-  if(el.dataset.cuBusy)return;
-  var finalText=el.textContent;
-  var m=finalText.match(RE);
-  if(!m)return;
-  var raw=m[3],target=parseFloat(raw.replace(/,/g,''));
-  if(!isFinite(target))return;
-  if(m[2]==='-')target=-target;
-  var dec=(raw.split('.')[1]||'').length;
-  var comma=raw.indexOf(',')>-1;
-  var sign=m[2]==='+'?'+':'';
-  var dur=Math.abs(target)>=1000?1600:1100;
-  el.dataset.cuBusy='1';
-  el.textContent=m[1]+sign+fmt(0,dec,comma)+(m[4]||'')+m[5];
-  var start=null;
-  function step(ts){
-    if(start===null)start=ts;
-    var t=Math.min(Math.max((ts-start-delay)/dur,0),1);
-    var eased=1-Math.pow(1-t,4);
-    var v=target*eased;
-    el.textContent=m[1]+(v<0?'':sign)+fmt(v,dec,comma)+(m[4]||'')+m[5];
-    if(t<1)requestAnimationFrame(step);
-    else{el.textContent=finalText;el.dataset.cuDone=finalText;delete el.dataset.cuBusy;if(typeof queued!=='undefined')queued.delete(el);}
-  }
-  requestAnimationFrame(step);
-}
-var io=null;
-if('IntersectionObserver' in window){
-  io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){io.unobserve(en.target);animate(en.target,0);}
-    });
-  },{threshold:.35});
-}
-function eligible(el){
-  if(el.children.length||el.dataset.cuBusy)return false;
-  var txt=el.textContent;
-  if(el.dataset.cuDone===txt)return false;
-  var m=txt.match(RE);
-  if(!m)return false;
-  var raw=m[3],val=parseFloat(raw.replace(/,/g,''));
-  var plain=raw.indexOf(',')<0&&raw.indexOf('.')<0&&!m[4];
-  if(plain&&val>=1900&&val<=2100)return false; /* years */
-  if(plain&&Math.abs(val)<=31)return false; /* dates, ranks, small counts */
-  if(el.matches(SEL))return true;
-  var fs=parseFloat(window.getComputedStyle(el).fontSize)||0;
-  return fs>=15;
-}
-var queue=[],queued=new WeakSet(),scanTimer=null;
-function scan(){
-  scanTimer=null;
-  var els=document.body.querySelectorAll('span,div,td,th,strong,b,p,h1,h2,h3,li');
-  var found=[];
-  els.forEach(function(el){if(eligible(el)&&!queued.has(el))found.push(el);});
-  found.slice(0,80).forEach(function(el,i){
-    queued.add(el);
-    if(io)io.observe(el);else animate(el,Math.min(i,12)*60);
-  });
-}
-function schedule(){if(!scanTimer)scanTimer=setTimeout(scan,60);}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule);
-else schedule();
-if('MutationObserver' in window){
-  new MutationObserver(function(muts){
-    for(var i=0;i<muts.length;i++){
-      var t=muts[i].target;
-      var el=t.nodeType===1?t:t.parentElement;
-      if(el&&el.dataset&&el.dataset.cuBusy)continue;
-      schedule();return;
-    }
-  }).observe(document.body,{childList:true,subtree:true,characterData:true});
-}
-})();
 </script>
 <button id="ajyal-install-btn" type="button" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99;background:#0b5d43;color:#fff;border:0;border-radius:999px;padding:14px 26px;font-family:inherit;font-size:17px;font-weight:800;box-shadow:0 8px 24px rgba(11,93,67,.35);cursor:pointer;align-items:center;gap:8px">تثبيت التطبيق</button>
 <div id="ajyal-install-help" style="display:none;position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:99;background:#fff;color:#17352a;border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.9;box-shadow:0 10px 30px rgba(0,0,0,.25);width:min(92vw,420px);text-align:center"></div>
